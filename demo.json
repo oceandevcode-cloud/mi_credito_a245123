@@ -1,0 +1,55 @@
+{
+  "rolInicial": "gerente",
+  "roles": {
+    "gerente": {
+      "nombre": "Gerente",
+      "alcance": "Toda la cartera"
+    },
+    "promotor": {
+      "nombre": "Promotor",
+      "alcance": "Mi cartera",
+      "responsable": "Ana Ruiz",
+      "banco": "Choapas"
+    }
+  },
+  "bancos": ["Choapas", "Agua Dulce"],
+  "festivos": [
+    "2026-12-25",
+    "2027-01-01"
+  ],
+  "productos": [
+    {
+      "nombre": "Diario",
+      "plazos": [
+        28
+      ],
+      "cada": 1,
+      "cuotas": [
+        50
+      ]
+    },
+    {
+      "nombre": "Semanal",
+      "plazos": [
+        10,
+        12
+      ],
+      "cada": 7,
+      "cuotas": [
+        155,
+        134
+      ]
+    },
+    {
+      "nombre": "Bisemanal",
+      "plazos": [
+        10,
+        12
+      ],
+      "cada": 14,
+      "cuotas": [
+        155
+      ]
+    }
+  ]
+}
