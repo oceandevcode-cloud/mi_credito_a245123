@@ -41,7 +41,7 @@ const SECTION_CONFIG: Record<SectionKey, SectionConfig> = {
   banks: {
     path: '/banks',
     icon: 'banks',
-    label: () => 'Bancos',
+    label: () => 'Sucursales',
   },
 };
 

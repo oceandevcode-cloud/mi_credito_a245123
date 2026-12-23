@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: '%s · MiCrédito',
   },
   description:
-    'Gestión de cartera de crédito: clientes, solicitudes, cobros, ejecutivos, productos y bancos.',
+    'Gestión de cartera de crédito: clientes, solicitudes, cobros, ejecutivos, productos y sucursales.',
 };
 
 export const viewport: Viewport = {

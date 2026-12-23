@@ -1,7 +1,9 @@
 'use client';
 
 import { PageHeaderCommon } from '@/components/common/PageHeaderCommon';
+import { ROLE_CODES } from '@/constants/common/roles';
 import { ManagerPortfolioSummary } from '@/components/portfolio/ManagerPortfolioSummary';
+import { PortfolioHeader } from '@/components/portfolio/PortfolioHeader';
 import { PortfolioHero } from '@/components/portfolio/PortfolioHero';
 import { PortfolioStats } from '@/components/portfolio/PortfolioStats';
 import { PortfolioTable } from '@/components/portfolio/PortfolioTable';
@@ -19,7 +21,7 @@ export function PortfolioView() {
   } = usePortfolioFilters();
 
   const summary = summarizePortfolio(portfolio, today);
-  const isManager = roleId === 'manager';
+  const isManager = roleId === ROLE_CODES.MANAGER;
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const visibleCredits = portfolio.filter(credit => {
@@ -54,6 +56,7 @@ export function PortfolioView() {
         title={role.scopeLabel}
         description={`${role.scope.promoterName}, banco ${role.scope.bank}.`}
       />}
+      {isManager && <PortfolioHeader count={portfolio.length} />}
       {isManager ? <ManagerPortfolioSummary summary={summary} /> : (
         <>
           <PortfolioHero summary={summary} today={today} />

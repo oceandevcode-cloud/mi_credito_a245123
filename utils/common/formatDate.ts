@@ -25,18 +25,28 @@ const numericDateFormatter = new Intl.DateTimeFormat('es-MX', {
   timeZone: 'UTC',
 });
 
+function safeDate(value: string): Date | null {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
 export function formatShortDate(date: string): string {
-  return shortDateFormatter.format(new Date(date));
+  const parsed = safeDate(date);
+  return parsed ? shortDateFormatter.format(parsed) : '—';
 }
 
 export function formatMediumDate(date: string): string {
-  return mediumDateFormatter.format(new Date(date));
+  const parsed = safeDate(date);
+  return parsed ? mediumDateFormatter.format(parsed) : '—';
 }
 
 export function formatLongDate(date: string): string {
-  return longDateFormatter.format(new Date(date));
+  const parsed = safeDate(date);
+  return parsed ? longDateFormatter.format(parsed) : '—';
 }
 
 export function formatNumericDate(date: string): string {
-  return numericDateFormatter.format(new Date(date));
+  const parsed = safeDate(date);
+  return parsed ? numericDateFormatter.format(parsed) : '—';
 }

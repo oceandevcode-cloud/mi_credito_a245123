@@ -1,0 +1,68 @@
+.dashboardPanel {
+  overflow: hidden;
+}
+
+.directoryIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 32px 22px;
+  background: #171918;
+  color: #ffffff;
+}
+
+.directoryKicker {
+  margin: 0 0 4px;
+  color: var(--color-maize);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.directoryTitle {
+  margin: 0;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+.directoryDescription {
+  margin: 8px 0 0;
+  color: #b8c2bc;
+  font-size: 14px;
+}
+
+.directoryCount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-left: 24px;
+  border-left: 1px solid rgb(255 255 255 / 25%);
+}
+
+.directoryCount strong {
+  color: var(--color-maize);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.directoryCount span {
+  color: #b8c2bc;
+  font-size: 12px;
+}
+
+.dashboardPanel :global(table thead th) {
+  background: #eef1e7;
+}
+
+@media (max-width: 720px) {
+  .dashboardPanel > :first-child {
+    padding: 20px;
+  }
+
+  .directoryIntro {
+    padding: 20px;
+  }
+}

@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { findSectionKeyByPath, getVisibleSections, isSectionAllowed } from '@/constants/common/sections';
+import { ROLE_CODES } from '@/constants/common/roles';
 import { useCreditApp } from '@/hooks/common/useCreditApp';
 import { classNames } from '@/utils/common/classNames';
 import { PaymentDialog } from '@/components/payments/PaymentDialog';
@@ -31,8 +32,8 @@ export function AppShell({ children }: AppShellProps) {
 
   const visibleSections = getVisibleSections(role);
   const fullHeightSection =
-    sectionKey === 'payments' || (roleId === 'manager' && sectionKey === 'portfolio');
-  const isManagerPortfolio = roleId === 'manager' && sectionKey === 'portfolio';
+    sectionKey === 'payments' || (roleId === ROLE_CODES.MANAGER && sectionKey === 'portfolio');
+  const isManagerPortfolio = roleId === ROLE_CODES.MANAGER && sectionKey === 'portfolio';
 
   return (
     <div className={classNames(styles.shell, fullHeightSection && styles.viewportShell, isManagerPortfolio && styles.managerCanvas)}>

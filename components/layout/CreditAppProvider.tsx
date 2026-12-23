@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useReducer, useState, type ReactNode } from 'react';
-import { DEFAULT_ROLE_ID, ROLES } from '@/constants/common/roles';
+import { DEFAULT_ROLE_ID, ROLE_CODES, ROLES } from '@/constants/common/roles';
 import { findSectionKeyByPath, isSectionAllowed } from '@/constants/common/sections';
 import { DEMO_CATALOG, DEMO_TODAY } from '@/data/demoData';
 import { CreditAppContext, type CreditAppContextValue, type Notice } from '@/hooks/common/creditAppContext';
@@ -41,6 +41,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [noticeState, setNoticeState] = useState<(Notice & { pathname: string }) | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<Credit | null>(null);
   const [remoteCredits, setRemoteCredits] = useState<Credit[] | null>(null);
+  const [remotePromoters, setRemotePromoters] = useState<Promoter[] | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -78,8 +79,81 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     };
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadPromoters() {
+      const client = createClient();
+      const { data: roleRow, error: roleError } = await client
+        .from('roles')
+        .select('id')
+        .eq('code', ROLE_CODES.EXECUTIVE)
+        .maybeSingle();
+
+      if (roleError || !roleRow) {
+        if (!cancelled) setRemotePromoters([]);
+        return;
+      }
+
+      const { data: userRows, error: userError } = await client
+        .from('app_users')
+        .select('id')
+        .eq('role_id', roleRow.id)
+        .eq('active', true);
+
+      const userIds = (userRows ?? []).map(row => row.id);
+      if (userError || userIds.length === 0) {
+        if (!cancelled) setRemotePromoters([]);
+        return;
+      }
+
+      const { data, error } = await client
+        .from('employees')
+        .select('id,app_user_id,branch_id,employee_number,name,phone,curp,birth_date')
+        .in('app_user_id', userIds)
+        .eq('active', true)
+        .order('employee_number');
+
+      if (cancelled || error || !data) {
+        if (!cancelled) setRemotePromoters([]);
+        return;
+      }
+
+      const branchIds = Array.from(new Set(data.map(row => row.branch_id).filter(Boolean)));
+      const { data: branches } = branchIds.length
+        ? await client.from('branches').select('id,name').in('id', branchIds)
+        : { data: [] };
+      const branchNames = new Map((branches ?? []).map(branch => [branch.id, branch.name]));
+
+      const promoters: Promoter[] = data.map(row => {
+        return {
+          id: row.employee_number,
+          employeeNumber: row.employee_number,
+          name: row.name,
+          birthDate: row.birth_date ?? '',
+          curp: row.curp ?? 'Sin CURP',
+          phone: row.phone ?? 'Sin teléfono',
+          street: 'Sin domicilio',
+          neighborhood: '',
+          municipality: '',
+          postalCode: '',
+          branch: branchNames.get(row.branch_id) ?? 'Sin sucursal',
+          product: 'Sin asignar',
+        };
+      });
+
+      setRemotePromoters(promoters);
+    }
+
+    void loadPromoters();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const role = ROLES[roleId];
   const sourceCredits = remoteCredits ?? store.clients;
+  const sourcePromoters = remotePromoters ?? store.promoters;
   const { active: portfolio, requests } = remoteCredits
     ? { active: sourceCredits, requests: [] as Credit[] }
     : creditsForScope(sourceCredits, role.scope);
@@ -237,7 +311,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     portfolio,
     requests,
     payments,
-    promoters: store.promoters,
+    promoters: sourcePromoters,
     notice,
     paymentTarget,
     switchRole,
