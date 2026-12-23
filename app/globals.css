@@ -1,0 +1,134 @@
+/* Design tokens: "Nopal y papel" — grounded in southern Veracruz field lending. */
+:root {
+  color-scheme: light;
+
+  /* Color */
+  --color-canvas: #f3f2e9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef1e7;
+  --color-forest: #103a2c;
+  --color-forest-soft: #1a4a39;
+  --color-forest-line: #2c5c4a;
+  --color-leaf: #167a53;
+  --color-leaf-strong: #0e5d40;
+  --color-leaf-soft: #dcefe2;
+  --color-ink: #15251e;
+  --color-muted: #58685f;
+  --color-line: #dde2d5;
+  --color-line-strong: #c5cec0;
+  --color-maize: #f0b44a;
+  --color-maize-soft: #fcefd2;
+  --color-maize-ink: #7a4e08;
+  --color-chili: #c9482f;
+  --color-chili-soft: #fbe4dd;
+  --color-chili-ink: #8e2d1b;
+  --color-focus: #1c7a57;
+  --color-portfolio-healthy: #08745e;
+  --color-portfolio-overdue: #a33e4b;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-display: var(--font-gabarito), 'Segoe UI', system-ui, sans-serif;
+  --font-body: var(--font-instrument-sans), 'Segoe UI', system-ui, sans-serif;
+
+  /* Elevation */
+  --shadow-panel: 0 1px 2px rgba(21, 37, 30, 0.04), 0 10px 28px -20px rgba(21, 37, 30, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a,
+button,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-maize);
+  color: var(--color-forest);
+}
+
+/* The sticky mobile header must not cover headings or focused elements after anchor jumps. */
+@media (max-width: 1024px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

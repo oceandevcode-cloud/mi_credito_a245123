@@ -1,0 +1,416 @@
+/* Summary panel for the manager's portfolio: dark board with the balance health and a pending-payments card. */
+.summary {
+  --brand-black: #181714;
+  --brand-gold: #d8a744;
+  --brand-gold-bright: #e9b84f;
+  --brand-cream: #fbf6ea;
+  --brand-line: #e8dcc4;
+  --brand-red: #a3233e;
+
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 0.3fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 2.6vw, 32px);
+  min-height: 160px;
+  padding: 12px clamp(18px, 2.4vw, 28px);
+  overflow: hidden;
+  border: 1px solid #3b3426;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 150% at 12% 0%, #2b2822 0%, #1c1a17 52%, #141311 100%);
+  box-shadow: 0 18px 36px -26px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.watermark {
+  position: absolute;
+  top: 50%;
+  right: 42%;
+  width: clamp(130px, 16vw, 210px);
+  height: auto;
+  opacity: 0.08;
+  transform: translateY(-50%) rotate(-5deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.totalBlock {
+  position: relative;
+  min-width: 0;
+}
+
+.metricLabel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #e9e4da;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.metricLabel svg {
+  flex: 0 0 auto;
+  color: var(--brand-gold);
+}
+
+.totalAmount {
+  margin: 10px 0 7px;
+  color: var(--brand-gold-bright);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.3vw, 48px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.totalNote {
+  margin: 0;
+  color: #d6d0c4;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.health {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+  min-width: 0;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: clamp(128px, 10.6vw, 156px);
+  aspect-ratio: 1;
+}
+
+.ringSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack,
+.ringHealthy,
+.ringOverdue {
+  fill: none;
+  stroke-width: 11;
+}
+
+.ringTrack {
+  stroke: #3a352c;
+}
+
+.ringHealthy {
+  stroke: #e2ae47;
+  stroke-linecap: round;
+}
+
+.ringOverdue {
+  stroke: #ad2540;
+  stroke-linecap: round;
+}
+
+.ringCenter {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.05;
+}
+
+.ringCenter strong {
+  display: block;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.ringCenter span {
+  display: block;
+  max-width: 84px;
+  margin: 5px auto 0;
+  color: #c8c1b3;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.legend {
+  display: grid;
+  gap: 10px;
+  min-width: 148px;
+  margin: 0;
+}
+
+.legendItem {
+  min-width: 0;
+}
+
+.legendItem + .legendItem {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.legendItem dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e6e0d4;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.dotHealthy,
+.dotOverdue {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dotHealthy {
+  background: #e2ae47;
+}
+
+.dotOverdue {
+  background: #ad2540;
+}
+
+.legendItem dd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 0 0 17px;
+}
+
+.legendItem dd strong {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.legendItem dd span {
+  color: #b4ad9f;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pendingCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px clamp(16px, 2vw, 24px);
+  border: 1px solid var(--brand-line);
+  border-radius: 20px;
+  background: linear-gradient(160deg, #fdfaf1 0%, #f7efdd 100%);
+  box-shadow: 0 12px 28px -24px rgba(74, 56, 20, 0.35);
+}
+
+.pendingLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #3b3327;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.pendingIcon {
+  flex: 0 0 auto;
+  color: #c08b2b;
+}
+
+.pendingAmount {
+  margin: 4px 0 2px;
+  color: #1e1b15;
+  font-family: var(--font-display);
+  font-size: clamp(27px, 2.7vw, 40px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.pendingNote {
+  margin: 0;
+  color: #7d705c;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 1120px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pendingCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label amount'
+      'note amount';
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 1px;
+    padding: 12px 20px;
+  }
+
+  .pendingLabel {
+    grid-area: label;
+  }
+
+  .pendingNote {
+    grid-area: note;
+  }
+
+  .pendingAmount {
+    grid-area: amount;
+    margin: 0;
+    font-size: clamp(26px, 3.4vw, 34px);
+  }
+}
+
+@media (max-width: 720px) {
+  .summary {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .watermark {
+    top: 40%;
+    right: 6%;
+    width: 132px;
+  }
+
+  .totalAmount {
+    margin: 7px 0 4px;
+    font-size: clamp(32px, 9.5vw, 42px);
+  }
+
+  .health {
+    gap: 14px;
+  }
+
+  .ring {
+    width: 104px;
+  }
+
+  .ringCenter strong {
+    font-size: 25px;
+  }
+
+  .ringCenter span {
+    max-width: 66px;
+    margin-top: 3px;
+    font-size: 9px;
+  }
+
+  .legend {
+    flex: 1;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .legendItem + .legendItem {
+    padding-top: 7px;
+  }
+
+  .legendItem dt {
+    font-size: 11px;
+  }
+
+  .legendItem dd {
+    gap: 6px;
+    margin: 3px 0 0 17px;
+  }
+
+  .legendItem dd strong {
+    font-size: 15px;
+  }
+
+  .legendItem dd span {
+    font-size: 10px;
+  }
+
+  .pendingCard {
+    padding: 11px 16px;
+    border-radius: 16px;
+  }
+
+  .pendingLabel {
+    font-size: 13px;
+  }
+
+  .pendingAmount {
+    font-size: clamp(26px, 8vw, 32px);
+  }
+
+  .pendingNote {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .board {
+    padding: 14px;
+  }
+
+  .ring {
+    width: 92px;
+  }
+
+  .ringCenter strong {
+    font-size: 23px;
+  }
+
+  .ringCenter span {
+    max-width: 58px;
+    font-size: 8.5px;
+  }
+
+  .legendItem dd span {
+    display: none;
+  }
+
+  .pendingCard {
+    padding-inline: 14px;
+  }
+}

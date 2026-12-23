@@ -1,0 +1,120 @@
+.shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--color-canvas);
+}
+
+.managerCanvas {
+  background: #f7f1e4;
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.viewportShell {
+  height: 100dvh;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.viewportShell .workspace {
+  min-height: 0;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-4) clamp(20px, 4vw, 48px) var(--space-8);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.viewportMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--space-3) clamp(12px, 3vw, 36px);
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+}
+
+.skipLink {
+  position: absolute;
+  top: -80px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-forest);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  top: 12px;
+}
+
+.noticeRegion {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  max-width: min(420px, calc(100vw - 32px));
+}
+
+.notice {
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--color-leaf);
+  border-radius: var(--radius-md);
+  background: var(--color-forest);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  box-shadow: 0 18px 40px -18px rgba(16, 58, 44, 0.65);
+  animation: noticeIn 180ms ease-out;
+}
+
+.noticeError {
+  border-color: var(--color-chili);
+  background: var(--color-chili-ink);
+}
+
+@keyframes noticeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .viewportShell {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .noticeRegion {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}

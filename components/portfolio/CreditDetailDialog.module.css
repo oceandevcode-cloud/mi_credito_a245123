@@ -1,0 +1,69 @@
+.dialog {
+  width: min(100% - 24px, 460px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 4vw, 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-panel);
+}
+
+.dialog::backdrop {
+  background: rgb(16 58 44 / 55%);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.header h2 {
+  margin-bottom: var(--space-1);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.header .closeButton {
+  width: 44px;
+  padding: 0;
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+}
+
+.header .closeButton:hover {
+  background: var(--color-leaf-soft);
+}
+
+.reference,
+.details dt {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  overflow-wrap: anywhere;
+}
+
+.details dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+}

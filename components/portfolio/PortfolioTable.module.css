@@ -1,0 +1,1006 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 0 var(--space-6) var(--space-4);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Manager portfolio: warm cream canvas, white filter boxes, and credit cards. */
+.managerPanel {
+  --m-ink: #211b12;
+  --m-strong: #1f1911;
+  --m-muted: #83735c;
+  --m-card: #fffdf8;
+  --m-border: #e5d8bf;
+  --m-gold: #d4a13c;
+  --m-gold-strong: #b37f22;
+  --m-crimson: #a52a45;
+  --m-row: #fffdf9;
+  --m-row-border: #eee2cc;
+  --m-row-hover: #fffaf0;
+  --m-row-hover-border: #e7d6b2;
+  --m-overdue-bg: #fdf1f1;
+  --m-overdue-border: #f3d9db;
+  --m-overdue-hover: #fcebea;
+  --m-divider: #f0e5d2;
+  --m-focus: #9a6a14;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: visible;
+}
+
+.managerPanel.managerPanel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Toolbar */
+
+.managerToolbar {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(180px, 1.38fr) repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 0 12px;
+}
+
+.managerToolbar > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.managerToolbar .managerSearch {
+  width: 100%;
+  min-height: 46px;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid var(--m-border);
+  border-radius: 11px;
+  background: var(--m-card);
+  color: #b3863a;
+  box-shadow: 0 1px 2px rgba(74, 54, 18, 0.04);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.managerToolbar .managerSearch svg {
+  flex: 0 0 auto;
+  color: #b3863a;
+}
+
+.managerToolbar .managerSearch input {
+  min-height: 42px;
+  color: var(--m-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.managerToolbar .managerSearch input::placeholder {
+  color: #4e4332;
+  opacity: 1;
+}
+
+.managerToolbar .managerSearch:focus-within {
+  border-color: var(--m-gold);
+  box-shadow: 0 0 0 3px rgba(201, 154, 68, 0.22);
+}
+
+.managerToolbar .managerSearch input:focus-visible {
+  outline: none;
+}
+
+.managerToolbar .managerFilter {
+  min-height: 46px;
+  border: 1px solid var(--m-border);
+  border-radius: 11px;
+  background: var(--m-card);
+  box-shadow: 0 1px 2px rgba(74, 54, 18, 0.04);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.managerToolbar .managerFilter:hover {
+  border-color: #d6c29c;
+}
+
+.managerToolbar .managerFilter:focus-within {
+  border-color: var(--m-gold);
+  box-shadow: 0 0 0 3px rgba(201, 154, 68, 0.22);
+}
+
+.managerToolbar .managerSearch:has(input:focus-visible),
+.managerToolbar .managerFilter:has(:focus-visible) {
+  outline: 2px solid var(--m-focus);
+  outline-offset: 1px;
+}
+
+.managerToolbar .managerFilter select {
+  padding: 0 32px 0 14px;
+  color: #2b2419;
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.managerToolbar .managerFilter select:focus-visible {
+  outline: none;
+}
+
+.managerToolbar .managerFilter svg {
+  color: #8d7c61;
+}
+
+.managerToolbar .managerFilter > svg {
+  inset-inline-end: 13px;
+}
+
+.managerToolbar .managerFilter button {
+  flex-basis: 38px;
+  border-radius: 10px;
+  color: #8a5f16;
+  cursor: pointer;
+}
+
+.managerToolbar .managerFilter button:hover {
+  background: rgba(201, 154, 68, 0.16);
+}
+
+.managerToolbar .managerFilter button:focus-visible {
+  outline: 2px solid var(--m-focus);
+  outline-offset: -3px;
+  background: transparent;
+  color: #6f4a0d;
+}
+
+.managerToolbar .managerFilter[data-selected='true'] {
+  border-color: #d8bd87;
+  background: #fdf6e6;
+}
+
+.managerToolbar .managerFilter[data-selected='true'] select {
+  color: #7a5310;
+}
+
+/* Table shell */
+
+.managerTable {
+  min-height: 0;
+}
+
+/* Let the footer sit right under the last row; the list only scrolls when it has to. */
+.managerTable > div:first-of-type {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.managerTable table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 13px;
+}
+
+.managerTable thead th {
+  height: 42px;
+  padding: 0 8px;
+  border: 0;
+  background: #f0e5d0;
+  box-shadow: none;
+  color: #3a3022;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.managerTable thead th + th::before {
+  position: absolute;
+  top: 11px;
+  bottom: 11px;
+  left: 0;
+  width: 1px;
+  background: #e1d2b6;
+  content: '';
+}
+
+.managerTable thead th:nth-child(1) { width: 18%; }
+.managerTable thead th:nth-child(2) { width: 11%; }
+.managerTable thead th:nth-child(3) { width: 9%; }
+.managerTable thead th:nth-child(4) { width: 9.5%; }
+.managerTable thead th:nth-child(5) { width: 12.5%; }
+.managerTable thead th:nth-child(6) { width: 15%; }
+.managerTable thead th:nth-child(7) { width: 12%; }
+.managerTable thead th:nth-child(8) { width: 12.5%; }
+
+.managerTable thead th:first-child {
+  padding-left: 17px;
+  border-radius: 11px 0 0 11px;
+}
+
+.managerTable thead th:last-child {
+  padding-right: 13px;
+  border-radius: 0 11px 11px 0;
+}
+
+.thInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.thInner svg {
+  flex: 0 0 auto;
+  color: #7b6742;
+}
+
+.thInnerEnd {
+  justify-content: flex-end;
+}
+
+.managerTable .balanceHead {
+  text-align: right;
+}
+
+.managerTable table tbody tr.managerRow {
+  position: relative;
+  background: transparent;
+}
+
+.managerTable table tbody tr.managerRow:hover {
+  background: transparent;
+}
+
+.managerTable table tbody td {
+  padding: 12px 8px;
+  border: 0;
+  border-top: 1px solid var(--m-row-border);
+  border-bottom: 1px solid var(--m-row-border);
+  background: var(--m-row);
+  color: var(--m-ink);
+  vertical-align: middle;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.managerTable table tbody td:first-child {
+  padding-left: 17px;
+  border-left: 1px solid var(--m-row-border);
+  border-radius: 12px 0 0 12px;
+}
+
+.managerTable table tbody td:last-child {
+  padding-right: 13px;
+  border-right: 1px solid var(--m-row-border);
+  border-radius: 0 12px 12px 0;
+}
+
+.managerTable table tbody td:first-child::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--m-gold);
+  content: '';
+}
+
+.managerTable table tbody tr.managerRow[data-overdue='true'] td {
+  border-color: var(--m-overdue-border);
+  background: var(--m-overdue-bg);
+}
+
+.managerTable table tbody tr.managerRow[data-overdue='true'] td:first-child::before {
+  background: var(--m-crimson);
+}
+
+.managerTable table tbody tr.managerRow:is(:hover, :focus-within) td {
+  border-color: var(--m-row-hover-border);
+  background: var(--m-row-hover);
+}
+
+.managerTable table tbody tr.managerRow[data-overdue='true']:is(:hover, :focus-within) td {
+  border-color: #ecc8cb;
+  background: var(--m-overdue-hover);
+}
+
+/* Cells */
+
+.rowButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Extend the native button's pointer target across the whole row card. */
+.rowButton::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.rowButton:focus-visible {
+  outline: 3px solid var(--m-focus);
+  outline-offset: 4px;
+}
+
+.clientAvatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ecd9b0;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #f9e9c0 0%, #efd393 100%);
+  color: #45320f;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.clientInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.clientName {
+  display: block;
+  overflow: hidden;
+  color: var(--m-strong);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clientFolio {
+  display: block;
+  color: #56688c;
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.cellStrong {
+  display: block;
+  overflow: hidden;
+  color: #241e15;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.cellMuted {
+  display: block;
+  margin-top: 1px;
+  overflow: hidden;
+  color: var(--m-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.cellTerm {
+  font-variant-numeric: tabular-nums;
+}
+
+.vigenciaStart,
+.vigenciaEnd {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vigenciaStart {
+  color: #2c251b;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.vigenciaEnd {
+  color: #55493a;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.cellNext {
+  font-variant-numeric: tabular-nums;
+}
+
+.progressGroup {
+  display: block;
+  min-width: 0;
+}
+
+.progressText {
+  display: block;
+  color: #2b2419;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.progressTrack {
+  display: block;
+  width: 100%;
+  max-width: 92px;
+  height: 6px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: #eee2cb;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e0b052 0%, #c8912f 100%);
+}
+
+.regularizeAmount {
+  display: block;
+  margin-top: 1px;
+  overflow: hidden;
+  color: #7a5310;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.regularizeZero {
+  color: #7c6d57;
+  font-weight: 600;
+}
+
+.managerRow[data-overdue='true'] .regularizeAmount {
+  color: #9a2439;
+}
+
+.partialAmount {
+  display: block;
+  margin-top: 1px;
+  overflow: hidden;
+  color: #96631a;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusBlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+}
+
+.statusIcon {
+  flex: 0 0 auto;
+  color: #b8882f;
+}
+
+.statusCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.statusLabel {
+  color: var(--m-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.statusDetail {
+  color: #7c6d57;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.managerRow[data-overdue='true'] .statusIcon {
+  color: var(--m-crimson);
+}
+
+.managerRow[data-overdue='true'] .statusLabel {
+  color: #8e2233;
+}
+
+.managerRow[data-overdue='true'] .statusDetail {
+  color: #9c5e68;
+}
+
+
+.managerTable .cellBalance {
+  padding-right: 13px;
+  text-align: right;
+}
+
+.balanceBlock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.balanceValue {
+  color: #1d1810;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.balanceChevron {
+  flex: 0 0 auto;
+  color: #8f7d5c;
+}
+
+/* Footer and empty state */
+
+.managerTable > p {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 8px 4px 2px;
+  border: 0;
+  color: #6f6250;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.managerTable > div > p {
+  margin: 8px 0 0;
+  border: 1px dashed #dbc9a6;
+  border-radius: 12px;
+  background: var(--m-card);
+  color: #6f6250;
+}
+
+@media (max-width: 900px) {
+  .managerToolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .managerToolbar .managerSearch {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Compact the eight-column table before it turns into cards. */
+@media (max-width: 1320px) and (min-width: 1200px) {
+  .managerTable thead th {
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+
+  .managerTable thead th:first-child {
+    padding-left: 16px;
+  }
+
+  .managerTable thead th:last-child {
+    padding-right: 11px;
+  }
+
+  .managerTable thead th + th::before {
+    top: 12px;
+    bottom: 12px;
+  }
+
+  .thInner {
+    gap: 5px;
+  }
+
+  .thInner svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .managerTable table tbody td {
+    padding: 10px 6px;
+  }
+
+  .managerTable table tbody td:first-child {
+    padding-left: 16px;
+  }
+
+  .managerTable table tbody td:last-child {
+    padding-right: 11px;
+  }
+
+  .managerTable .clientAvatar {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .managerTable .rowButton {
+    gap: 8px;
+  }
+
+  .managerTable .clientName {
+    font-size: 12.5px;
+  }
+
+  .managerTable .cellStrong {
+    font-size: 12px;
+  }
+
+  .managerTable .cellMuted,
+  .managerTable .statusDetail {
+    font-size: 11px;
+  }
+
+  .managerTable .regularizeAmount {
+    margin-top: 1px;
+    font-size: 10px;
+  }
+
+  .managerTable .partialAmount {
+    margin-top: 1px;
+    font-size: 10px;
+  }
+
+  .managerTable .progressTrack {
+    max-width: 96px;
+  }
+
+  .managerTable .statusIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .managerTable .statusBlock {
+    gap: 6px;
+  }
+
+  .managerTable .balanceValue {
+    font-size: 12.5px;
+  }
+
+  .managerTable .balanceChevron {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Below 1200px the eight columns become a horizontal summary card per credit. */
+@media (max-width: 1199px) {
+  .managerTable table {
+    display: block;
+    width: 100%;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .managerTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .managerTable tbody {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+
+  .managerTable table tbody tr.managerRow {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px 12px;
+    margin: 0 0 10px;
+    padding: 14px 16px 14px 20px;
+    border-radius: 14px;
+    background: var(--m-row);
+    box-shadow: 0 0 0 1px var(--m-row-border), 0 1px 2px rgba(74, 54, 18, 0.03);
+    transition: background-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .managerTable table tbody tr.managerRow::before {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--m-gold);
+    content: '';
+  }
+
+  .managerTable table tbody tr.managerRow[data-overdue='true'] {
+    background: var(--m-overdue-bg);
+    box-shadow: 0 0 0 1px var(--m-overdue-border), 0 1px 2px rgba(120, 34, 51, 0.04);
+  }
+
+  .managerTable table tbody tr.managerRow[data-overdue='true']::before {
+    background: var(--m-crimson);
+  }
+
+  .managerTable table tbody tr.managerRow:hover {
+    background: var(--m-row-hover);
+    box-shadow: 0 0 0 1px var(--m-row-hover-border), 0 4px 14px -8px rgba(74, 54, 18, 0.22);
+  }
+
+  .managerTable table tbody tr.managerRow[data-overdue='true']:hover {
+    background: var(--m-overdue-hover);
+    box-shadow: 0 0 0 1px #ecc8cb, 0 4px 14px -8px rgba(120, 34, 51, 0.22);
+  }
+
+  .managerTable table tbody tr.managerRow td,
+  .managerTable table tbody tr.managerRow td:first-child,
+  .managerTable table tbody tr.managerRow td:last-child {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .managerTable table tbody tr.managerRow:is(:hover, :focus-within) td,
+  .managerTable table tbody tr.managerRow[data-overdue='true']:is(:hover, :focus-within) td {
+    border: 0;
+    background: transparent;
+  }
+
+  .managerTable table tbody tr.managerRow td:first-child::before {
+    content: none;
+  }
+
+  .managerTable table tbody tr.managerRow td[data-label]::before {
+    display: block;
+    margin-bottom: 3px;
+    color: #93836a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    content: attr(data-label);
+  }
+
+  .managerTable table tbody tr.managerRow td.cellClient { grid-column: 1 / span 5; grid-row: 1; align-self: center; }
+  .managerTable table tbody tr.managerRow td.cellStatus { grid-column: 6 / span 4; grid-row: 1; align-self: center; }
+  .managerTable table tbody tr.managerRow td.cellBalance { grid-column: 10 / span 3; grid-row: 1; align-self: center; justify-self: end; text-align: right; }
+  .managerTable table tbody tr.managerRow td.cellAssignment { grid-column: 1 / span 3; grid-row: 2; }
+  .managerTable table tbody tr.managerRow td.cellProduct { grid-column: 4 / span 2; grid-row: 2; }
+  .managerTable table tbody tr.managerRow td.cellTerm { grid-column: 6 / span 2; grid-row: 2; }
+  .managerTable table tbody tr.managerRow td.cellNext { grid-column: 8 / span 2; grid-row: 2; }
+  .managerTable table tbody tr.managerRow td.cellProgress { grid-column: 10 / span 3; grid-row: 2; }
+
+  .managerTable table tbody tr.managerRow td.cellClient::before,
+  .managerTable table tbody tr.managerRow td.cellStatus::before,
+  .managerTable table tbody tr.managerRow td.cellBalance::before {
+    display: none;
+  }
+
+  .managerTable .clientName {
+    font-size: 13.5px;
+  }
+
+  .managerTable > p {
+    padding: 8px 2px 2px;
+  }
+}
+
+@media (max-width: 720px) {
+  .toolbar {
+    padding: 0 var(--space-4) var(--space-3);
+  }
+
+  .managerToolbar {
+    gap: 8px;
+    padding: 0 0 10px;
+  }
+}
+
+/* Small screens: client and balance on top, status and progress, then a two-column detail grid. */
+@media (max-width: 640px) {
+  .managerTable table tbody tr.managerRow {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 11px 8px;
+    margin-bottom: 8px;
+    padding: 13px 12px 13px 16px;
+  }
+
+  .managerTable table tbody tr.managerRow::before {
+    top: 11px;
+    bottom: 11px;
+  }
+
+  .managerTable table tbody tr.managerRow td.cellClient { grid-column: 1 / span 8; grid-row: 1; align-self: center; }
+  .managerTable table tbody tr.managerRow td.cellBalance { grid-column: 9 / span 4; grid-row: 1; align-self: center; justify-self: end; padding: 0; border: 0; text-align: right; }
+  .managerTable table tbody tr.managerRow td.cellStatus {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    align-self: stretch;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--m-divider);
+  }
+  .managerTable table tbody tr.managerRow td.cellProgress {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+    align-self: stretch;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--m-divider);
+  }
+  .managerTable table tbody tr.managerRow td.cellAssignment { grid-column: 1 / span 6; grid-row: 3; }
+  .managerTable table tbody tr.managerRow td.cellProduct { grid-column: 7 / span 6; grid-row: 3; }
+  .managerTable table tbody tr.managerRow td.cellTerm { grid-column: 1 / span 6; grid-row: 4; }
+  .managerTable table tbody tr.managerRow td.cellNext { grid-column: 7 / span 6; grid-row: 4; }
+
+  .managerTable table tbody tr.managerRow[data-overdue='true'] td.cellStatus,
+  .managerTable table tbody tr.managerRow[data-overdue='true'] td.cellProgress {
+    border-bottom-color: var(--m-overdue-border);
+  }
+
+  .managerTable table tbody tr.managerRow td.cellProgress::before {
+    display: none;
+  }
+
+  .managerTable .clientAvatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14.5px;
+  }
+
+  .managerTable .balanceValue {
+    font-size: 14px;
+  }
+
+  .managerTable > p {
+    padding: 8px 4px 2px;
+  }
+}
+
+@media (max-width: 540px) {
+  .managerToolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .managerToolbar .managerSearch {
+    grid-column: 1 / -1;
+  }
+
+  .managerToolbar > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .managerToolbar {
+    gap: 7px;
+  }
+
+  .managerToolbar .managerSearch {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+
+  .managerToolbar .managerFilter {
+    min-height: 44px;
+  }
+
+  .managerToolbar .managerFilter select {
+    padding: 0 28px 0 11px;
+    font-size: 13px;
+  }
+
+  .managerToolbar .managerFilter > svg {
+    inset-inline-end: 10px;
+  }
+
+  .managerTable table tbody tr.managerRow {
+    gap: 10px 8px;
+    padding: 12px 11px 12px 15px;
+  }
+
+  .managerTable table tbody tr.managerRow td.cellClient { grid-column: 1 / span 7; }
+  .managerTable table tbody tr.managerRow td.cellBalance { grid-column: 8 / span 5; }
+
+  .managerTable .clientAvatar {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .managerTable .clientName {
+    font-size: 13px;
+  }
+
+  .managerTable .clientFolio {
+    font-size: 11px;
+  }
+
+  .managerTable .cellStrong {
+    font-size: 12px;
+  }
+
+  .managerTable .cellMuted {
+    font-size: 11px;
+  }
+
+  .managerTable .statusLabel {
+    font-size: 12px;
+  }
+
+  .managerTable .statusDetail {
+    font-size: 10.5px;
+  }
+
+  .managerTable .statusIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .managerTable .statusBlock {
+    gap: 5px;
+  }
+
+  .managerTable .balanceValue {
+    font-size: 13px;
+  }
+
+  .managerTable .balanceChevron {
+    width: 15px;
+    height: 15px;
+  }
+
+  .managerTable table tbody tr.managerRow td[data-label]::before {
+    font-size: 9.5px;
+  }
+}
