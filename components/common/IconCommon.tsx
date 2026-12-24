@@ -17,6 +17,7 @@ const ICON_PATHS: Record<IconName, string> = {
   close: 'm6 6 12 12M18 6 6 18',
   edit: 'm4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z M14 7l3 3',
   trash: 'M4 7h16m-10 4v6m4-6v6M9 7V4h6v3m-9 0 1 14h10l1-14',
+  send: 'M3 11.5 21 3l-7 18-3.5-7.5L3 11.5z M10.5 13.5 21 3',
   chevronDown: 'm6 9 6 6 6-6',
   chevronRight: 'm9 6 6 6-6 6',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',

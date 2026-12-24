@@ -163,11 +163,17 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
 
       const { data: items } = await client
         .from('payment_application_items')
-        .select('id,application_id,credit_id,amount,payment_date,credits(credit_number)')
+        .select('id,application_id,credit_id,amount,payment_date')
         .eq('application_id', application.id)
         .order('created_at');
 
       if (cancelled) return;
+      const creditIds = (items ?? []).map(item => item.credit_id);
+      const { data: creditRows } = creditIds.length > 0
+        ? await client.from('credits').select('id,credit_number').in('id', creditIds)
+        : { data: [] };
+      const creditNumbers = new Map((creditRows ?? []).map(credit => [credit.id, credit.credit_number]));
+
       setPaymentApplication({
         id: application.id,
         status: application.status,
@@ -175,7 +181,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
           id: item.id,
           applicationId: item.application_id,
           creditId: item.credit_id,
-          creditNumber: item.credits?.[0]?.credit_number ?? '',
+          creditNumber: creditNumbers.get(item.credit_id) ?? '',
           amount: Number(item.amount),
           date: item.payment_date,
         })),

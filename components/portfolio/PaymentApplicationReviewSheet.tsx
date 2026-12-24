@@ -112,7 +112,7 @@ export function PaymentApplicationReviewSheet({
         </div>
 
         <div className={styles.footer}>
-          <ButtonCommon type="button" variant="primary" disabled={isSubmitting} onClick={() => void handleSubmit()}>
+          <ButtonCommon type="button" variant="primary" icon="send" disabled={isSubmitting} onClick={() => void handleSubmit()}>
             {isSubmitting ? 'Enviando…' : 'Enviar aplicación'}
             {!isSubmitting && ` · ${formatCurrency(total)}`}
           </ButtonCommon>

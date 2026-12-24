@@ -15,6 +15,7 @@ export type IconName =
   | 'close'
   | 'edit'
   | 'trash'
+  | 'send'
   | 'chevronDown'
   | 'chevronRight'
   | 'user'
