@@ -62,8 +62,7 @@ export function PaymentApplicationReviewSheet({
             <IconCommon name="arrowLeft" size={22} />
           </button>
           <div>
-            <h2 id="application-review-title">Mis cobros</h2>
-            <p>Aplicación de pagos</p>
+            <h2 id="application-review-title">Aplicación de pagos</h2>
           </div>
         </header>
 
