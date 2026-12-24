@@ -30,7 +30,7 @@ export function PortfolioHero({ summary, today }: PortfolioHeroProps) {
       </div>
 
       <div className={styles.mix}>
-        <p className={styles.mixLabel}>Saldo activo</p>
+        <p className={styles.mixLabel}>Cartera actual</p>
         <p className={styles.balance}>{formatCurrency(summary.totalBalance)}</p>
         <p className={styles.balanceNote}>
           {summary.totalCredits - summary.settledCredits} créditos activos
