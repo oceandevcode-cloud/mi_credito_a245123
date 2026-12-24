@@ -55,22 +55,22 @@ export function PaymentApplicationReviewSheet({
 
   return (
     <div className={styles.viewport} onClick={handleBackdropClick}>
-      <section className={styles.sheet} role="dialog" aria-modal="true" aria-labelledby="application-review-title">
-        <header className={styles.header}>
-          <button type="button" className={styles.back} onClick={onClose} aria-label="Regresar">
-            <IconCommon name="arrowLeft" size={28} />
-          </button>
-          <div>
-            <h2 id="application-review-title">Aplicación</h2>
+      <header className={styles.header}>
+        <button type="button" className={styles.back} onClick={onClose} aria-label="Regresar">
+          <IconCommon name="arrowLeft" size={28} />
+        </button>
+        <div>
+          <h2 id="application-review-title">Aplicación</h2>
+        </div>
+        <div className={styles.headerSummary} aria-label="Monto total">
+          <div className={styles.headerAmount}>
+            <span>Monto total</span>
+            <strong>{formatCurrency(total)}</strong>
           </div>
-          <div className={styles.headerSummary} aria-label="Monto total">
-            <div className={styles.headerAmount}>
-              <span>Monto total</span>
-              <strong>{formatCurrency(total)}</strong>
-            </div>
-          </div>
-        </header>
+        </div>
+      </header>
 
+      <section className={styles.sheet} role="dialog" aria-modal="true" aria-labelledby="application-review-title">
         <div className={styles.items}>
           {application.items.map(item => {
             const credit = credits.find(candidate => candidate.id === item.creditNumber);
