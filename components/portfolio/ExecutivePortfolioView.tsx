@@ -70,7 +70,7 @@ export function ExecutivePortfolioView({
     });
   }, [credits, paymentApplication, searchQuery, tab]);
 
-  if (reviewOpen && paymentApplication?.status === 'draft') {
+  if (reviewOpen && paymentApplication) {
     return (
       <PaymentApplicationReviewSheet
         application={paymentApplication}
