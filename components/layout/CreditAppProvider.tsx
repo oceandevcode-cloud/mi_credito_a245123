@@ -30,6 +30,11 @@ import {
   normalizePromoterDraft,
   validatePromoterForm,
 } from '@/utils/promoters/promoterValidation';
+import {
+  loadLocalPaymentApplication,
+  removeLocalPaymentApplication,
+  saveLocalPaymentApplication,
+} from '@/utils/storage/paymentApplicationDb';
 
 interface CreditAppProviderProps {
   children: ReactNode;
@@ -52,6 +57,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [currentEmployee, setCurrentEmployee] = useState<{ id: string; name: string; branch: string } | null>(null);
   const [paymentEditingItem, setPaymentEditingItem] = useState<PaymentApplicationItem | null>(null);
   const [paymentApplication, setPaymentApplication] = useState<PaymentApplication | null>(null);
+  const [paymentApplicationResolved, setPaymentApplicationResolved] = useState(false);
   const [roleResolved, setRoleResolved] = useState(false);
   const [catalog, setCatalog] = useState<{ products: CreditAppContextValue['products']; banks: string[]; holidays: string[] }>({
     products: [],
@@ -151,6 +157,17 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     async function loadPaymentApplication() {
       if (!currentEmployee?.id) {
         setPaymentApplication(null);
+        setPaymentApplicationResolved(true);
+        return;
+      }
+
+      setPaymentApplicationResolved(false);
+      const localDraft = await loadLocalPaymentApplication(currentEmployee.id);
+      if (localDraft?.status === 'draft' && localDraft.items.length > 0) {
+        if (!cancelled) {
+          setPaymentApplication(localDraft);
+          setPaymentApplicationResolved(true);
+        }
         return;
       }
 
@@ -159,11 +176,14 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .from('payment_applications')
         .select('id,status')
         .eq('employee_id', currentEmployee.id)
-        .in('status', ['draft', 'submitted'])
+        .eq('status', 'submitted')
         .maybeSingle();
 
       if (cancelled || !application) {
-        if (!cancelled) setPaymentApplication(null);
+        if (!cancelled) {
+          setPaymentApplication(null);
+          setPaymentApplicationResolved(true);
+        }
         return;
       }
 
@@ -192,6 +212,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
           date: item.payment_date,
         })),
       });
+      setPaymentApplicationResolved(true);
     }
 
     void loadPaymentApplication();
@@ -199,6 +220,16 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       cancelled = true;
     };
   }, [currentEmployee?.id]);
+
+  useEffect(() => {
+    if (!currentEmployee?.id || !paymentApplicationResolved) return;
+
+    if (paymentApplication?.status === 'draft' && paymentApplication.items.length > 0) {
+      void saveLocalPaymentApplication(currentEmployee.id, paymentApplication);
+    } else {
+      void removeLocalPaymentApplication(currentEmployee.id);
+    }
+  }, [currentEmployee?.id, paymentApplication, paymentApplicationResolved]);
 
   useEffect(() => {
     let cancelled = false;
@@ -510,9 +541,6 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
-    const client = createClient();
-    let applicationId = paymentApplication?.id;
-
     if (paymentApplication?.status === 'submitted') {
       showError('Ya existe una aplicación enviada al gerente. Espera su revisión.');
       return false;
@@ -523,16 +551,6 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       ?? null;
 
     if (existingItem) {
-      const { error: updateError } = await client
-        .from('payment_application_items')
-        .update({ amount })
-        .eq('id', existingItem.id);
-
-      if (updateError) {
-        showError('No fue posible actualizar el pago.');
-        return false;
-      }
-
       setPaymentApplication(previous => previous ? {
         ...previous,
         items: previous.items.map(item => (
@@ -545,70 +563,27 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return true;
     }
 
-    if (!applicationId) {
-      const { data: application, error: applicationError } = await client
-        .from('payment_applications')
-        .insert({
-          employee_id: currentEmployee.id,
-          status: 'draft',
-        })
-        .select('id,status')
-        .single();
-
-      if (applicationError || !application) {
-        showError('No fue posible crear la aplicación de pagos.');
-        return false;
-      }
-
-      applicationId = application.id;
-      setPaymentApplication({
-        id: application.id,
-        status: application.status,
-        items: [],
-      });
-    }
-
-    const { data: creditRow, error: creditError } = await client
-      .from('credits')
-      .select('id')
-      .eq('credit_number', currentCredit.id)
-      .maybeSingle();
-
-    if (creditError || !creditRow) {
-      showError('No se encontró el crédito en Supabase.');
-      return false;
-    }
-
-    const { data: item, error: itemError } = await client
-      .from('payment_application_items')
-      .insert({
-        application_id: applicationId,
-        credit_id: creditRow.id,
-        amount,
-        payment_date: input.date,
-      })
-      .select('id,application_id,credit_id,amount,payment_date')
-      .single();
-
-    if (itemError || !item) {
-      showError('No fue posible agregar el pago a la aplicación.');
-      return false;
-    }
-
+    const applicationId = paymentApplication?.id ?? (
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `local-${Date.now()}`
+    );
     const newItem: PaymentApplicationItem = {
-      id: item.id,
-      applicationId: item.application_id,
-      creditId: item.credit_id,
+      id: typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `local-item-${Date.now()}`,
+      applicationId,
+      creditId: currentCredit.id,
       creditNumber: currentCredit.id,
-      amount: Number(item.amount),
-      date: item.payment_date,
+      amount,
+      date: input.date,
     };
 
     setPaymentApplication(previous => previous ? {
       ...previous,
       items: [...previous.items, newItem],
     } : {
-      id: applicationId!,
+      id: applicationId,
       status: 'draft',
       items: [newItem],
     });
@@ -620,17 +595,6 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   async function removePaymentApplicationItem(itemId: string): Promise<boolean> {
     if (!paymentApplication || paymentApplication.status !== 'draft') {
       showError('La aplicación ya fue enviada al gerente.');
-      return false;
-    }
-
-    const { error } = await createClient()
-      .from('payment_application_items')
-      .delete()
-      .eq('id', itemId)
-      .eq('application_id', paymentApplication.id);
-
-    if (error) {
-      showError('No fue posible eliminar el pago.');
       return false;
     }
 
@@ -653,21 +617,68 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
-    const { error } = await createClient()
+    const client = createClient();
+    const { data: application, error: applicationError } = await client
+      .from('payment_applications')
+      .insert({
+        employee_id: currentEmployee?.id,
+        status: 'draft',
+      })
+      .select('id')
+      .single();
+
+    if (applicationError || !application) {
+      showError('No fue posible crear la aplicación de pagos.');
+      return false;
+    }
+
+    const creditNumbers = paymentApplication.items.map(item => item.creditNumber);
+    const { data: creditRows, error: creditsError } = await client
+      .from('credits')
+      .select('id,credit_number')
+      .in('credit_number', creditNumbers);
+
+    const creditIds = new Map((creditRows ?? []).map(credit => [credit.credit_number, credit.id]));
+    if (creditsError || creditIds.size !== creditNumbers.length) {
+      await client.from('payment_applications').delete().eq('id', application.id);
+      showError('No se encontraron todos los créditos de la aplicación.');
+      return false;
+    }
+
+    const { error: itemsError } = await client
+      .from('payment_application_items')
+      .insert(paymentApplication.items.map(item => ({
+        application_id: application.id,
+        credit_id: creditIds.get(item.creditNumber),
+        amount: item.amount,
+        payment_date: item.date,
+      })));
+
+    if (itemsError) {
+      await client.from('payment_applications').delete().eq('id', application.id);
+      showError('No fue posible guardar los pagos de la aplicación.');
+      return false;
+    }
+
+    const { error: submitError } = await client
       .from('payment_applications')
       .update({
         status: 'submitted',
         submitted_at: new Date().toISOString(),
       })
-      .eq('id', paymentApplication.id)
+      .eq('id', application.id)
       .eq('status', 'draft');
 
-    if (error) {
+    if (submitError) {
       showError('No fue posible enviar la aplicación al gerente.');
       return false;
     }
 
-    setPaymentApplication(previous => previous ? { ...previous, status: 'submitted' } : previous);
+    setPaymentApplication(previous => previous ? {
+      ...previous,
+      id: application.id,
+      status: 'submitted',
+    } : previous);
     showNotice('Aplicación de pagos enviada al gerente.', 'success');
     return true;
   }
