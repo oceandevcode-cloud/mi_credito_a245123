@@ -6,7 +6,15 @@ import { DEFAULT_ROLE_ID, ROLE_CODES, ROLES } from '@/constants/common/roles';
 import { findSectionKeyByPath, isSectionAllowed } from '@/constants/common/sections';
 import { CreditAppContext, type CreditAppContextValue, type Notice } from '@/hooks/common/creditAppContext';
 import { creditAppReducer, initialCreditAppStore } from '@/hooks/common/creditAppReducer';
-import type { Credit, Payment, PaymentInput, Promoter, PromoterDraft } from '@/types/credit';
+import type {
+  Credit,
+  Payment,
+  PaymentApplication,
+  PaymentApplicationItem,
+  PaymentInput,
+  Promoter,
+  PromoterDraft,
+} from '@/types/credit';
 import type { RoleId } from '@/types/roles';
 import { createClient } from '@/lib/supabase/client';
 import { AppLoader } from '@/components/common/AppLoader';
@@ -42,6 +50,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [remotePayments, setRemotePayments] = useState<Payment[] | null>(null);
   const [remotePromoters, setRemotePromoters] = useState<Promoter[] | null>(null);
   const [currentEmployee, setCurrentEmployee] = useState<{ id: string; name: string; branch: string } | null>(null);
+  const [paymentApplication, setPaymentApplication] = useState<PaymentApplication | null>(null);
   const [roleResolved, setRoleResolved] = useState(false);
   const [catalog, setCatalog] = useState<{ products: CreditAppContextValue['products']; banks: string[]; holidays: string[] }>({
     products: [],
@@ -128,6 +137,54 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadPaymentApplication() {
+      if (!currentEmployee?.id) {
+        setPaymentApplication(null);
+        return;
+      }
+
+      const client = createClient();
+      const { data: application } = await client
+        .from('payment_applications')
+        .select('id,status')
+        .eq('employee_id', currentEmployee.id)
+        .in('status', ['draft', 'submitted'])
+        .maybeSingle();
+
+      if (cancelled || !application) {
+        if (!cancelled) setPaymentApplication(null);
+        return;
+      }
+
+      const { data: items } = await client
+        .from('payment_application_items')
+        .select('id,application_id,credit_id,amount,payment_date')
+        .eq('application_id', application.id)
+        .order('created_at');
+
+      if (cancelled) return;
+      setPaymentApplication({
+        id: application.id,
+        status: application.status,
+        items: (items ?? []).map(item => ({
+          id: item.id,
+          applicationId: item.application_id,
+          creditId: item.credit_id,
+          amount: Number(item.amount),
+          date: item.payment_date,
+        })),
+      });
+    }
+
+    void loadPaymentApplication();
+    return () => {
+      cancelled = true;
+    };
+  }, [currentEmployee?.id]);
 
   useEffect(() => {
     let cancelled = false;
@@ -431,6 +488,36 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     }
 
     const client = createClient();
+    let applicationId = paymentApplication?.id;
+
+    if (paymentApplication?.status === 'submitted') {
+      showError('Ya existe una aplicación enviada al gerente. Espera su revisión.');
+      return false;
+    }
+
+    if (!applicationId) {
+      const { data: application, error: applicationError } = await client
+        .from('payment_applications')
+        .insert({
+          employee_id: currentEmployee.id,
+          status: 'draft',
+        })
+        .select('id,status')
+        .single();
+
+      if (applicationError || !application) {
+        showError('No fue posible crear la aplicación de pagos.');
+        return false;
+      }
+
+      applicationId = application.id;
+      setPaymentApplication({
+        id: application.id,
+        status: application.status,
+        items: [],
+      });
+    }
+
     const { data: creditRow, error: creditError } = await client
       .from('credits')
       .select('id')
@@ -442,22 +529,67 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
-    const { error: applicationError } = await client
-      .from('payment_applications')
+    const { data: item, error: itemError } = await client
+      .from('payment_application_items')
       .insert({
+        application_id: applicationId,
         credit_id: creditRow.id,
-        employee_id: currentEmployee.id,
         amount,
         payment_date: input.date,
-      });
+      })
+      .select('id,application_id,credit_id,amount,payment_date')
+      .single();
 
-    if (applicationError) {
-      showError('No fue posible enviar la aplicación de pago.');
+    if (itemError || !item) {
+      showError('No fue posible agregar el pago a la aplicación.');
       return false;
     }
 
+    setPaymentApplication(previous => previous ? {
+      ...previous,
+      items: [
+        ...previous.items,
+        {
+          id: item.id,
+          applicationId: item.application_id,
+          creditId: item.credit_id,
+          amount: Number(item.amount),
+          date: item.payment_date,
+        },
+      ],
+    } : previous);
     setPaymentTarget(null);
-    showNotice('Aplicación de pago enviada al gerente.', 'success');
+    showNotice('Pago agregado a la aplicación del día.', 'success');
+    return true;
+  }
+
+  async function submitPaymentApplication(): Promise<boolean> {
+    if (!paymentApplication || paymentApplication.items.length === 0) {
+      showError('Agrega al menos un pago antes de enviar la aplicación.');
+      return false;
+    }
+
+    if (paymentApplication.status === 'submitted') {
+      showError('La aplicación ya fue enviada al gerente.');
+      return false;
+    }
+
+    const { error } = await createClient()
+      .from('payment_applications')
+      .update({
+        status: 'submitted',
+        submitted_at: new Date().toISOString(),
+      })
+      .eq('id', paymentApplication.id)
+      .eq('status', 'draft');
+
+    if (error) {
+      showError('No fue posible enviar la aplicación al gerente.');
+      return false;
+    }
+
+    setPaymentApplication(previous => previous ? { ...previous, status: 'submitted' } : previous);
+    showNotice('Aplicación de pagos enviada al gerente.', 'success');
     return true;
   }
 
@@ -475,6 +607,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     promoters: sourcePromoters,
     notice,
     paymentTarget,
+    paymentApplication,
     switchRole,
     createPromoter,
     activateCreditRequest,
@@ -482,6 +615,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     closePaymentDialog,
     cancelPaymentDialog,
     registerPayment,
+    submitPaymentApplication,
   };
 
   return <CreditAppContext value={contextValue}>{children}</CreditAppContext>;

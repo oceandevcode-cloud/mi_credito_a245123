@@ -11,7 +11,18 @@ import { getCreditStatus, getPartialPaymentAmount, getScheduledEndDate } from '@
 import { summarizePortfolio } from '@/utils/portfolio/summarizePortfolio';
 
 export function PortfolioView() {
-  const { roleId, portfolio, banks, payments, products, holidays, today, openPaymentDialog } = useCreditApp();
+  const {
+    roleId,
+    portfolio,
+    banks,
+    payments,
+    products,
+    holidays,
+    today,
+    openPaymentDialog,
+    paymentApplication,
+    submitPaymentApplication,
+  } = useCreditApp();
   const {
     searchQuery, statusFilter, advisorFilter, branchFilter,
     setSearchQuery, setStatusFilter, setAdvisorFilter, setBranchFilter,
@@ -78,6 +89,8 @@ export function PortfolioView() {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onCollect={openPaymentDialog}
+          paymentApplication={paymentApplication}
+          onSubmitApplication={submitPaymentApplication}
         />
       )}
     </>

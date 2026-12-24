@@ -5,6 +5,7 @@ import type {
   Credit,
   CreditProduct,
   Payment,
+  PaymentApplication,
   PaymentInput,
   Promoter,
   PromoterDraft,
@@ -41,6 +42,8 @@ export interface CreditAppContextValue {
   closePaymentDialog: () => void;
   cancelPaymentDialog: () => void;
   registerPayment: (input: PaymentInput) => Promise<boolean>;
+  paymentApplication: PaymentApplication | null;
+  submitPaymentApplication: () => Promise<boolean>;
 }
 
 export const CreditAppContext = createContext<CreditAppContextValue | null>(null);

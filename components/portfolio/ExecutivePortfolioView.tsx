@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { Credit } from '@/types/credit';
+import type { Credit, PaymentApplication } from '@/types/credit';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import { formatCurrency } from '@/utils/common/formatCurrency';
@@ -20,6 +20,8 @@ interface ExecutivePortfolioViewProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   onCollect: (credit: Credit) => void;
+  paymentApplication: PaymentApplication | null;
+  onSubmitApplication: () => Promise<boolean>;
 }
 
 function initials(name: string): string {
@@ -40,6 +42,8 @@ export function ExecutivePortfolioView({
   searchQuery,
   onSearchChange,
   onCollect,
+  paymentApplication,
+  onSubmitApplication,
 }: ExecutivePortfolioViewProps) {
   const [tab, setTab] = useState<PortfolioTab>('due');
   const healthyShare = summary.totalBalance > 0
@@ -48,6 +52,7 @@ export function ExecutivePortfolioView({
   const overdueShare = summary.totalBalance > 0
     ? Math.round((summary.overdueBalance / summary.totalBalance) * 100)
     : 0;
+  const applicationTotal = paymentApplication?.items.reduce((total, item) => total + item.amount, 0) ?? 0;
 
   const visibleCredits = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -119,10 +124,29 @@ export function ExecutivePortfolioView({
         ))}
       </div>
 
+      {paymentApplication && (
+        <section className={styles.applicationBar} aria-label="Aplicación de pagos del día">
+          <div>
+            <strong>Aplicación del día</strong>
+            <span>
+              {paymentApplication.items.length} pagos · {formatCurrency(applicationTotal)}
+            </span>
+          </div>
+          {paymentApplication.status === 'draft' ? (
+            <ButtonCommon type="button" variant="primary" onClick={() => void onSubmitApplication()}>
+              Enviar aplicación
+            </ButtonCommon>
+          ) : (
+            <span className={styles.applicationSent}>Enviada al gerente</span>
+          )}
+        </section>
+      )}
+
       <section className={styles.cards} aria-label="Créditos de clientes">
         {visibleCredits.map(credit => {
           const status = getCreditStatus(credit, today);
           const isSettled = credit.balance <= 0;
+          const canCollect = !paymentApplication || paymentApplication.status === 'draft';
           const pendingAmount = getPendingAmount(credit);
 
           return (
@@ -147,7 +171,7 @@ export function ExecutivePortfolioView({
                   <span>Saldo actual</span>
                   <strong>{formatCurrency(credit.balance)}</strong>
                 </div>
-                {!isSettled && (
+                {!isSettled && canCollect && (
                   <ButtonCommon
                     type="button"
                     variant="ghost"
@@ -157,6 +181,9 @@ export function ExecutivePortfolioView({
                   >
                     Cobrar
                   </ButtonCommon>
+                )}
+                {!isSettled && !canCollect && (
+                  <span className={styles.collectDisabled}>Aplicación enviada</span>
                 )}
               </div>
             </article>

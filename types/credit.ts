@@ -95,6 +95,22 @@ export interface PaymentInput {
   method: PaymentMethod;
 }
 
+export type PaymentApplicationStatus = 'draft' | 'submitted' | 'accepted' | 'rejected';
+
+export interface PaymentApplicationItem {
+  id: string;
+  applicationId: string;
+  creditId: string;
+  amount: number;
+  date: string;
+}
+
+export interface PaymentApplication {
+  id: string;
+  status: PaymentApplicationStatus;
+  items: PaymentApplicationItem[];
+}
+
 export interface DemoCatalog {
   banks: string[];
   holidays: string[];

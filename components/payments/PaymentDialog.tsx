@@ -151,7 +151,7 @@ export function PaymentDialog() {
 
           <div className={styles.actions}>
             <ButtonCommon type="submit" variant="primary">
-              Confirmar cobro · {formatCurrency(pendingAmount)}
+              Agregar a aplicación · {formatCurrency(pendingAmount)}
             </ButtonCommon>
           </div>
         </form>

@@ -150,6 +150,43 @@
   color: var(--color-leaf);
 }
 
+.applicationBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #c5ddce;
+  border-radius: 14px;
+  background: #eaf4ed;
+  color: var(--color-leaf);
+}
+
+.applicationBar div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.applicationBar strong {
+  font-size: 14px;
+}
+
+.applicationBar span {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.applicationBar button {
+  flex: 0 0 auto;
+}
+
+.applicationSent {
+  flex: 0 0 auto;
+  color: var(--color-leaf) !important;
+  font-weight: 700;
+}
+
 .cards {
   display: grid;
   gap: 10px;
@@ -270,6 +307,14 @@
   background: #d9e9df;
 }
 
+.collectDisabled {
+  align-self: center;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: right;
+}
+
 .empty {
   padding: 28px 16px;
   border: 1px dashed var(--color-line-strong);
@@ -323,6 +368,15 @@
   .cardBottom {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
+  }
+
+  .applicationBar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .applicationBar button {
+    width: 100%;
   }
 
   .collectButton {
