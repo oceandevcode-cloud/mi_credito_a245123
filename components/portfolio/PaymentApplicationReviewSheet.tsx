@@ -98,7 +98,10 @@ export function PaymentApplicationReviewSheet({
                   </span>
                   <div className={styles.client}>
                     <strong>{credit?.name ?? item.creditNumber}</strong>
-                    <small>{credit?.id ?? 'Crédito'}</small>
+                    <small>
+                      {credit?.id ?? 'Crédito'}
+                      {credit?.product ? ` · ${credit.product}` : ''}
+                    </small>
                   </div>
                   <b>{formatCurrency(item.amount)}</b>
                 </div>
