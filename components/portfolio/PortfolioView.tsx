@@ -4,7 +4,6 @@ import { PageHeaderCommon } from '@/components/common/PageHeaderCommon';
 import { ROLE_CODES } from '@/constants/common/roles';
 import { ManagerPortfolioSummary } from '@/components/portfolio/ManagerPortfolioSummary';
 import { PortfolioHero } from '@/components/portfolio/PortfolioHero';
-import { PortfolioStats } from '@/components/portfolio/PortfolioStats';
 import { PortfolioTable } from '@/components/portfolio/PortfolioTable';
 import { usePortfolioFilters } from '@/hooks/portfolio/usePortfolioFilters';
 import { useCreditApp } from '@/hooks/common/useCreditApp';
@@ -58,7 +57,6 @@ export function PortfolioView() {
       {isManager ? <ManagerPortfolioSummary summary={summary} /> : (
         <>
           <PortfolioHero summary={summary} today={today} />
-          <PortfolioStats summary={summary} />
         </>
       )}
       <PortfolioTable
