@@ -124,7 +124,7 @@ export function PaymentDialog() {
               <p className={styles.currency}>Importe recibido · MXN</p>
             </div>
             <button type="button" className={styles.closeButton} aria-label="Cerrar" onClick={closePaymentDialog}>
-              <IconCommon name="close" size={18} />
+              <IconCommon name="close" size={25} />
             </button>
           </div>
 
