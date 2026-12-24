@@ -155,6 +155,11 @@
   color: #f2ca73;
 }
 
+.mobileBrand,
+.mobileProfile {
+  display: none;
+}
+
 @media (max-width: 1024px) {
   .sidebar {
     position: sticky;
@@ -172,7 +177,7 @@
   }
 
   .brand {
-    padding: 0;
+    display: none;
   }
 
   .brandLogo {
@@ -180,79 +185,68 @@
   }
 
   .brandCompact {
-    display: inline-flex;
+    display: none;
+  }
+
+  .brand {
+    padding: 0;
   }
 
   .menuToggle {
     display: none;
   }
 
-  .nav {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 50;
+  .mobileBrand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f0d287;
+    cursor: pointer;
+  }
+
+  .mobileBrandName {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 750;
+  }
+
+  .mobileProfile {
     display: block;
-    max-height: none;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    left: 12px;
+    display: none;
+    max-height: calc(100dvh - 90px);
     margin: 0;
-    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
-    overflow-x: auto;
+    padding: 12px;
+    overflow-y: auto;
     overscroll-behavior: contain;
-    background: #ffffff;
-    box-shadow: 0 -8px 24px rgba(16, 40, 29, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background: #14120f;
+    box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.8);
+  }
+
+  .nav.menuOpen {
+    display: block;
   }
 
   .navLabel {
-    display: none;
+    margin-bottom: 8px;
   }
 
   .navList {
-    display: flex;
-    gap: 4px;
-    margin: 0;
+    margin-bottom: var(--space-2);
   }
 
-  .navList li {
-    flex: 1 0 64px;
-  }
-
-  .navLink {
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-    min-height: 56px;
-    padding: 5px 4px;
-    border-radius: 10px;
-    color: #7b8a80;
-    font-size: 11px;
-    text-align: center;
-  }
-
-  .navLink svg {
-    color: #87968b;
-  }
-
-  .navLink[aria-current='page'] {
-    background: #edf4ee;
-    color: var(--color-leaf);
-  }
-
-  .navLink[aria-current='page']::before {
-    top: auto;
-    right: 22%;
-    bottom: 0;
-    left: 22%;
-    width: auto;
-    height: 3px;
-    border-radius: 3px 3px 0 0;
-  }
-
-  .navLink[aria-current='page'] svg {
-    color: var(--color-leaf);
-  }
-
-  .profileWrapper {
-    display: none;
+  .mobileProfile {
+    display: block;
   }
 }

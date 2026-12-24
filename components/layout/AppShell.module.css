@@ -118,8 +118,4 @@
     max-width: none;
   }
 
-  .main,
-  .viewportMain {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
-  }
 }

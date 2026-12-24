@@ -7,7 +7,12 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import styles from '@/components/layout/SidebarProfile.module.css';
 
-export function SidebarProfile() {
+interface SidebarProfileProps {
+  compact?: boolean;
+  onCompactClick?: () => void;
+}
+
+export function SidebarProfile({ compact = false, onCompactClick }: SidebarProfileProps) {
   const { role } = useCreditApp();
   const router = useRouter();
   const [employeeName, setEmployeeName] = useState('');
@@ -39,6 +44,20 @@ export function SidebarProfile() {
     await createClient().auth.signOut();
     router.replace('/login');
     router.refresh();
+  }
+
+  if (compact) {
+    return (
+      <button type="button" className={styles.compact} onClick={onCompactClick} aria-label="Abrir menú de usuario">
+        <span className={styles.compactCopy}>
+          <strong>{employeeName || role.name}</strong>
+          <span>{role.name}</span>
+        </span>
+        <span className={styles.compactAvatar} aria-hidden="true">
+          {getInitials(employeeName || role.name)}
+        </span>
+      </button>
+    );
   }
 
   return (
