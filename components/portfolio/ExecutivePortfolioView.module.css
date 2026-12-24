@@ -95,8 +95,7 @@
 
 .searchRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 58px;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .search {
@@ -128,49 +127,6 @@
   font-size: 16px;
 }
 
-.filterButton {
-  display: grid;
-  place-items: center;
-  min-height: 58px;
-  border: 1px solid var(--color-line);
-  border-radius: 15px;
-  background: var(--color-surface);
-  color: var(--color-leaf);
-  cursor: pointer;
-}
-
-.filterButton[aria-expanded='true'] {
-  border-color: var(--color-leaf);
-  background: var(--color-leaf-soft);
-}
-
-.filterPanel {
-  display: grid;
-  grid-template-columns: auto minmax(180px, 280px);
-  align-items: center;
-  justify-content: end;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-  background: var(--color-surface);
-}
-
-.filterPanel label {
-  color: var(--color-muted);
-  font-size: 13px;
-  font-weight: 650;
-}
-
-.filterPanel select {
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 9px;
-  background: #ffffff;
-  color: var(--color-ink);
-  font: inherit;
-}
 
 .tabs {
   display: grid;
@@ -363,10 +319,6 @@
     font-size: 10px;
   }
 
-  .filterPanel {
-    grid-template-columns: 1fr;
-    justify-content: stretch;
-  }
 
   .cardBottom {
     grid-template-columns: 1fr 1fr;

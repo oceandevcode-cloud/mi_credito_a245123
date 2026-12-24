@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { Credit, CreditProduct } from '@/types/credit';
+import type { Credit } from '@/types/credit';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import { formatCurrency } from '@/utils/common/formatCurrency';
@@ -20,7 +20,6 @@ interface ExecutivePortfolioViewProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   onCollect: (credit: Credit) => void;
-  products: CreditProduct[];
 }
 
 function initials(name: string): string {
@@ -41,11 +40,8 @@ export function ExecutivePortfolioView({
   searchQuery,
   onSearchChange,
   onCollect,
-  products,
 }: ExecutivePortfolioViewProps) {
   const [tab, setTab] = useState<PortfolioTab>('due');
-  const [productFilter, setProductFilter] = useState('');
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const healthyShare = summary.totalBalance > 0
     ? Math.round((summary.healthyBalance / summary.totalBalance) * 100)
     : 0;
@@ -61,10 +57,9 @@ export function ExecutivePortfolioView({
           tab === 'all' ||
           (tab === 'due' && credit.balance > 0) ||
           (tab === 'settled' && credit.balance <= 0);
-      const matchesProduct = !productFilter || credit.product === productFilter;
-      return matchesQuery && matchesTab && matchesProduct;
+      return matchesQuery && matchesTab;
     });
-  }, [credits, productFilter, searchQuery, tab]);
+  }, [credits, searchQuery, tab]);
 
   return (
     <div className={styles.view}>
@@ -73,7 +68,7 @@ export function ExecutivePortfolioView({
           <p>Cobranza de hoy</p>
           <div className={styles.amountRow}>
             <strong>{formatCurrency(summary.amountDueNow)}</strong>
-            <span>{summary.dueNowCount} por cobrar</span>
+            <span>{summary.dueNowCount}</span>
           </div>
         </div>
         <div className={styles.summaryMetric}>
@@ -103,31 +98,7 @@ export function ExecutivePortfolioView({
             onChange={event => onSearchChange(event.target.value)}
           />
         </label>
-        <button
-          type="button"
-          className={styles.filterButton}
-          aria-label="Filtrar por producto"
-          aria-expanded={filtersOpen}
-          onClick={() => setFiltersOpen(open => !open)}
-        >
-          <IconCommon name="settings" size={21} />
-        </button>
       </div>
-      {filtersOpen && (
-        <div className={styles.filterPanel}>
-          <label htmlFor="executive-product-filter">Producto</label>
-          <select
-            id="executive-product-filter"
-            value={productFilter}
-            onChange={event => setProductFilter(event.target.value)}
-          >
-            <option value="">Todos los productos</option>
-            {products.map(product => (
-              <option key={product.name} value={product.name}>{product.name}</option>
-            ))}
-          </select>
-        </div>
-      )}
 
       <div className={styles.tabs} role="tablist" aria-label="Filtrar cartera">
         {([
