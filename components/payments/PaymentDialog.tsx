@@ -20,18 +20,20 @@ export function PaymentDialog() {
 
     const viewport = window.visualViewport;
     const syncViewport = () => {
-      if (!viewport) return;
-      const keyboardOffset = Math.max(
-        0,
-        window.innerHeight - viewport.height - viewport.offsetTop,
-      );
-      dialog.style.setProperty('--keyboard-offset', `${keyboardOffset}px`);
-      dialog.style.setProperty('--sheet-height', `${Math.max(0, viewport.height - 12)}px`);
+      const visibleTop = viewport?.offsetTop ?? 0;
+      const visibleHeight = viewport?.height ?? window.innerHeight;
+      dialog.style.maxHeight = `${Math.max(0, Math.min(640, visibleHeight - 12))}px`;
+
+      window.requestAnimationFrame(() => {
+        const sheetHeight = dialog.getBoundingClientRect().height;
+        const sheetTop = Math.max(visibleTop, visibleTop + visibleHeight - sheetHeight);
+        dialog.style.setProperty('--sheet-top', `${sheetTop}px`);
+      });
     };
     const resetAfterKeyboard = () => {
       window.setTimeout(() => {
-        dialog.style.setProperty('--keyboard-offset', '0px');
-        dialog.style.setProperty('--sheet-height', 'calc(100dvh - 12px)');
+        dialog.style.maxHeight = 'min(640px, calc(100dvh - 12px))';
+        dialog.style.setProperty('--sheet-top', `${Math.max(0, window.innerHeight - dialog.getBoundingClientRect().height)}px`);
       }, 80);
     };
 
