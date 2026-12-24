@@ -62,7 +62,7 @@ export function PaymentApplicationReviewSheet({
             <IconCommon name="arrowLeft" size={28} />
           </button>
           <div>
-            <h2 id="application-review-title">Solicitud de pagos</h2>
+            <h2 id="application-review-title">Aplicación</h2>
           </div>
           <div className={styles.headerSummary} aria-label="Resumen de aplicación">
             <strong>{formatCurrency(total)}</strong>
