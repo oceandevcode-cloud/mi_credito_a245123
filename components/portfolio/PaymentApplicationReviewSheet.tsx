@@ -64,12 +64,11 @@ export function PaymentApplicationReviewSheet({
           <div>
             <h2 id="application-review-title">Aplicación de pagos</h2>
           </div>
+          <div className={styles.headerSummary} aria-label="Resumen de aplicación">
+            <strong>{formatCurrency(total)}</strong>
+            <span>{application.items.length} pagos</span>
+          </div>
         </header>
-
-        <section className={styles.totalCard} aria-label="Resumen de aplicación">
-          <strong>{formatCurrency(total)}</strong>
-          <em>{application.items.length} pagos registrados</em>
-        </section>
 
         <div className={styles.detailHeader}>
           <h3>Detalle de pagos</h3>

@@ -17,6 +17,10 @@
   margin: -10px 0 4px;
 }
 
+.header > div:nth-child(2) {
+  min-width: 0;
+}
+
 .header h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -35,8 +39,32 @@
   cursor: pointer;
 }
 
-.totalCard {
+.headerSummary {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: max-content;
+  margin-left: auto;
+  padding: 9px 12px;
+  border-radius: 22px;
+  background: #0f4534;
+  color: #ffffff;
+}
+
+.headerSummary strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.headerSummary span {
+  color: #f0ca73;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.totalCard {
+  display: none;
   align-items: center;
   gap: 12px;
   padding: 11px 18px;
