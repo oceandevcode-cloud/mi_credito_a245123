@@ -71,11 +71,6 @@ export function PaymentApplicationReviewSheet({
           </div>
         </header>
 
-        <div className={styles.detailHeader}>
-          <h3>Detalle de pagos</h3>
-          <span><i aria-hidden="true" /> Pendientes</span>
-        </div>
-
         <div className={styles.items}>
           {application.items.map(item => {
             const credit = credits.find(candidate => candidate.id === item.creditNumber);
