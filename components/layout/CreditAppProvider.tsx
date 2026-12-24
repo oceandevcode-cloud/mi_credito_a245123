@@ -595,20 +595,23 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
+    const newItem: PaymentApplicationItem = {
+      id: item.id,
+      applicationId: item.application_id,
+      creditId: item.credit_id,
+      creditNumber: currentCredit.id,
+      amount: Number(item.amount),
+      date: item.payment_date,
+    };
+
     setPaymentApplication(previous => previous ? {
       ...previous,
-      items: [
-        ...previous.items,
-        {
-          id: item.id,
-          applicationId: item.application_id,
-          creditId: item.credit_id,
-          creditNumber: currentCredit.id,
-          amount: Number(item.amount),
-          date: item.payment_date,
-        },
-      ],
-    } : previous);
+      items: [...previous.items, newItem],
+    } : {
+      id: applicationId,
+      status: 'draft',
+      items: [newItem],
+    });
     setPaymentTarget(null);
     setNoticeState(null);
     return true;
