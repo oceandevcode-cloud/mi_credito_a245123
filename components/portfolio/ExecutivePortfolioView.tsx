@@ -49,6 +49,7 @@ export function ExecutivePortfolioView({
 }: ExecutivePortfolioViewProps) {
   const [tab, setTab] = useState<PortfolioTab>('due');
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [reviewApplication, setReviewApplication] = useState<PaymentApplication | null>(null);
   const healthyShare = summary.totalBalance > 0
     ? Math.round((summary.healthyBalance / summary.totalBalance) * 100)
     : 0;
@@ -70,12 +71,17 @@ export function ExecutivePortfolioView({
     });
   }, [credits, paymentApplication, searchQuery, tab]);
 
-  if (reviewOpen && paymentApplication) {
+  const applicationForReview = paymentApplication ?? reviewApplication;
+
+  if (reviewOpen && applicationForReview) {
     return (
       <PaymentApplicationReviewSheet
-        application={paymentApplication}
+        application={applicationForReview}
         credits={credits}
-        onClose={() => setReviewOpen(false)}
+        onClose={() => {
+          setReviewOpen(false);
+          setReviewApplication(null);
+        }}
         onEdit={(credit, item) => {
           onEditApplicationItem(credit, item);
         }}
@@ -150,7 +156,14 @@ export function ExecutivePortfolioView({
               <strong>{formatCurrency(applicationTotal)}</strong>
               <span>{paymentApplication.items.length} pagos por enviar</span>
             </div>
-            <ButtonCommon type="button" variant="primary" onClick={() => setReviewOpen(true)}>
+            <ButtonCommon
+              type="button"
+              variant="primary"
+              onClick={() => {
+                setReviewApplication(paymentApplication);
+                setReviewOpen(true);
+              }}
+            >
               Revisar
             </ButtonCommon>
           </section>
