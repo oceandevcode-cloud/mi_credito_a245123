@@ -138,6 +138,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
 
       if (cancelled) return;
       setRoleId('promoter');
+      setPaymentApplicationResolved(false);
       setCurrentEmployee({
         id: employee.id,
         name: employee.name,
