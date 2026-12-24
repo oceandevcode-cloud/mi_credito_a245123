@@ -72,6 +72,7 @@ export default function LoginPage() {
             className={styles.visibilityButton}
             type="button"
             aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            aria-pressed={showPassword}
             onClick={() => setShowPassword(current => !current)}
           >
             <svg className={styles.eyeIcon} viewBox="0 0 24 24" aria-hidden="true">
