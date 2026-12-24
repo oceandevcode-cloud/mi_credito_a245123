@@ -59,7 +59,7 @@ export function PaymentApplicationReviewSheet({
       <section className={styles.sheet} role="dialog" aria-modal="true" aria-labelledby="application-review-title">
         <header className={styles.header}>
           <button type="button" className={styles.back} onClick={onClose} aria-label="Regresar">
-            <IconCommon name="arrowLeft" size={22} />
+            <IconCommon name="arrowLeft" size={28} />
           </button>
           <div>
             <h2 id="application-review-title">Aplicación de pagos</h2>
@@ -67,7 +67,6 @@ export function PaymentApplicationReviewSheet({
         </header>
 
         <section className={styles.totalCard} aria-label="Resumen de aplicación">
-          <span>Total por enviar</span>
           <strong>{formatCurrency(total)}</strong>
           <em>{application.items.length} pagos registrados</em>
         </section>
@@ -95,14 +94,14 @@ export function PaymentApplicationReviewSheet({
                 <div className={styles.itemBottom}>
                   <time dateTime={item.date}>{formatMediumDate(item.date)}</time>
                   <div className={styles.itemActions}>
+                    <button type="button" className={styles.remove} onClick={() => void handleRemove(item.id)} aria-label="Eliminar pago">
+                      <IconCommon name="trash" size={19} />
+                    </button>
                     {credit && (
                       <ButtonCommon type="button" variant="ghost" icon="edit" onClick={() => onEdit(credit, item)}>
                         Editar
                       </ButtonCommon>
                     )}
-                    <button type="button" className={styles.remove} onClick={() => void handleRemove(item.id)} aria-label="Eliminar pago">
-                      <IconCommon name="trash" size={19} />
-                    </button>
                   </div>
                 </div>
               </article>
