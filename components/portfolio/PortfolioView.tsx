@@ -2,8 +2,8 @@
 
 import { ROLE_CODES } from '@/constants/common/roles';
 import { ManagerPortfolioSummary } from '@/components/portfolio/ManagerPortfolioSummary';
-import { PortfolioHero } from '@/components/portfolio/PortfolioHero';
 import { PortfolioTable } from '@/components/portfolio/PortfolioTable';
+import { ExecutivePortfolioView } from '@/components/portfolio/ExecutivePortfolioView';
 import { usePortfolioFilters } from '@/hooks/portfolio/usePortfolioFilters';
 import { useCreditApp } from '@/hooks/common/useCreditApp';
 import type { Credit } from '@/types/credit';
@@ -49,27 +49,37 @@ export function PortfolioView() {
 
   return (
     <>
-      {isManager ? <ManagerPortfolioSummary summary={summary} /> : (
+      {isManager ? (
         <>
-          <PortfolioHero summary={summary} today={today} />
+          <ManagerPortfolioSummary summary={summary} />
+          <PortfolioTable
+            credits={visibleCredits}
+            totalCount={portfolio.length}
+            today={today}
+            managerFilters={{
+              advisors, banks, advisorFilter, branchFilter, setAdvisorFilter, setBranchFilter,
+            }}
+            lastPaymentDates={lastPaymentDates}
+            partialPayments={partialPayments}
+            getEndDate={getEndDate}
+            searchQuery={searchQuery}
+            statusFilter={statusFilter}
+            onSearchChange={setSearchQuery}
+            onStatusChange={setStatusFilter}
+            onCollect={openPaymentDialog}
+          />
         </>
+      ) : (
+        <ExecutivePortfolioView
+          credits={portfolio}
+          totalCount={portfolio.length}
+          summary={summary}
+          today={today}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onCollect={openPaymentDialog}
+        />
       )}
-      <PortfolioTable
-        credits={visibleCredits}
-        totalCount={portfolio.length}
-        today={today}
-        managerFilters={isManager ? {
-          advisors, banks, advisorFilter, branchFilter, setAdvisorFilter, setBranchFilter,
-        } : undefined}
-        lastPaymentDates={lastPaymentDates}
-        partialPayments={partialPayments}
-        getEndDate={getEndDate}
-        searchQuery={searchQuery}
-        statusFilter={statusFilter}
-        onSearchChange={setSearchQuery}
-        onStatusChange={setStatusFilter}
-        onCollect={openPaymentDialog}
-      />
     </>
   );
 }

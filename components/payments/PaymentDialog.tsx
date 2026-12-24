@@ -3,7 +3,6 @@
 import { useEffect, useRef, type FormEvent, type MouseEvent } from 'react';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
-import { SelectFieldCommon } from '@/components/common/SelectFieldCommon';
 import { TextFieldCommon } from '@/components/common/TextFieldCommon';
 import { useCreditApp } from '@/hooks/common/useCreditApp';
 import { formatCurrency } from '@/utils/common/formatCurrency';
@@ -35,7 +34,7 @@ export function PaymentDialog() {
     registerPayment({
       date: String(formData.get('date') ?? today),
       amount: Number(formData.get('amount')),
-      method: formData.get('method') === 'Transferencia' ? 'Transferencia' : 'Efectivo',
+      method: 'Efectivo',
     });
   }
 
@@ -53,34 +52,21 @@ export function PaymentDialog() {
     >
       {paymentTarget && (
         <form className={styles.form} onSubmit={handleSubmit} key={`${paymentTarget.id}-${paymentTarget.balance}`}>
+          <span className={styles.handle} aria-hidden="true" />
           <div className={styles.header}>
             <div>
-              <h2 id="payment-dialog-title" className={styles.title}>
-                Registrar pago
-              </h2>
-              <p className={styles.subtitle}>
-                {paymentTarget.name}, {paymentTarget.id}
-              </p>
+              <h2 id="payment-dialog-title" className={styles.title}>Registrar cobro</h2>
+              <p className={styles.subtitle}>{paymentTarget.name}</p>
+              <p className={styles.currency}>Importe recibido · MXN</p>
             </div>
             <button type="button" className={styles.closeButton} aria-label="Cerrar" onClick={closePaymentDialog}>
               <IconCommon name="close" size={18} />
             </button>
           </div>
 
-          <dl className={styles.summary}>
-            <div>
-              <dt>Pago moda pendiente</dt>
-              <dd>{formatCurrency(pendingAmount)}</dd>
-            </div>
-            <div>
-              <dt>Saldo actual</dt>
-              <dd>{formatCurrency(paymentTarget.balance)}</dd>
-            </div>
-          </dl>
-
           <div className={styles.fields}>
             <TextFieldCommon
-              label="Importe (MXN)"
+              label="Importe recibido"
               name="amount"
               type="number"
               inputMode="decimal"
@@ -88,13 +74,10 @@ export function PaymentDialog() {
               min="0.01"
               max={pendingAmount}
               defaultValue={pendingAmount}
+              className={styles.amountInput}
               required
             />
-            <TextFieldCommon label="Fecha de pago" name="date" type="date" defaultValue={today} required />
-            <SelectFieldCommon label="Método" name="method" defaultValue="Efectivo">
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia">Transferencia</option>
-            </SelectFieldCommon>
+            <input type="hidden" name="date" value={today} />
           </div>
 
           {notice?.tone === 'error' && (
@@ -104,9 +87,8 @@ export function PaymentDialog() {
           )}
 
           <div className={styles.actions}>
-            <ButtonCommon onClick={cancelPaymentDialog}>Cancelar</ButtonCommon>
             <ButtonCommon type="submit" variant="primary">
-              Registrar pago
+              Confirmar cobro · {formatCurrency(pendingAmount)}
             </ButtonCommon>
           </div>
         </form>

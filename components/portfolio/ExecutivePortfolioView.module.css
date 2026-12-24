@@ -1,0 +1,327 @@
+.view {
+  display: grid;
+  gap: 12px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #14513d;
+  color: #fff;
+  box-shadow: 0 14px 30px -24px rgb(11 45 31 / 70%);
+}
+
+.summaryMetric {
+  min-width: 0;
+}
+
+.summaryMetric p {
+  margin: 0 0 3px;
+  color: #f0ca73;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.summaryMetric > strong,
+.amountRow strong {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.amountRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.amountRow span {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 10%);
+  color: #d7e4dc;
+  font-size: 12px;
+}
+
+.health {
+  grid-column: 1 / -1;
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.healthLabels {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #d7e4dc;
+  font-size: 13px;
+}
+
+.healthLabels strong {
+  margin-left: 5px;
+  color: #9fe0b6;
+}
+
+.healthLabels span:last-child strong {
+  color: #f2a18d;
+}
+
+.healthBar {
+  display: flex;
+  height: 5px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 16%);
+}
+
+.healthBar span {
+  display: block;
+  height: 100%;
+}
+
+.healthyBar {
+  background: #9fe0b6;
+}
+
+.overdueBar {
+  background: #f2a18d;
+}
+
+.searchRow {
+  display: flex;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 0 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 15px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.search:focus-within {
+  border-color: var(--color-leaf);
+  box-shadow: 0 0 0 3px var(--color-leaf-soft);
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tabs button {
+  padding: 10px 8px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabs button.activeTab {
+  border-bottom-color: var(--color-leaf);
+  color: var(--color-leaf);
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  padding: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #e5efe8;
+  color: var(--color-leaf);
+  font-weight: 750;
+}
+
+.client {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.client strong {
+  overflow: hidden;
+  color: var(--color-ink);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.client span {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pendingStatus,
+.overdueStatus,
+.settledStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.pendingStatus,
+.overdueStatus {
+  color: #b66542;
+}
+
+.settledStatus {
+  color: var(--color-leaf);
+}
+
+.pendingStatus i,
+.overdueStatus i,
+.settledStatus i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cardBottom {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.8fr) minmax(120px, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+  margin-top: 14px;
+}
+
+.cardBottom div {
+  display: grid;
+  gap: 3px;
+}
+
+.cardBottom div span {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.cardBottom div strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.collectButton {
+  min-width: 130px;
+  min-height: 52px;
+  border: 1px solid #c5ddce;
+  border-radius: 13px;
+  background: #e5efe8;
+  color: var(--color-leaf);
+  font-weight: 750;
+}
+
+.collectButton:hover {
+  background: #d9e9df;
+}
+
+.empty {
+  padding: 28px 16px;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: 14px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.footer {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .summary {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .summaryMetric > strong,
+  .amountRow strong {
+    font-size: 28px;
+  }
+
+  .amountRow {
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cardBottom {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .collectButton {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .footer {
+    text-align: left;
+  }
+}
