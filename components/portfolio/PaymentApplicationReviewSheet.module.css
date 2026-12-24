@@ -1,0 +1,170 @@
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  background: rgb(10 32 24 / 55%);
+}
+
+.sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: min(620px, 100%);
+  max-height: min(720px, calc(100dvh - 12px));
+  margin: 0 auto;
+  padding: 12px 24px 24px;
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 32px 80px -28px rgb(10 30 22 / 60%);
+}
+
+.handle {
+  display: block;
+  width: 48px;
+  height: 5px;
+  margin: 0 auto 18px;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.header,
+.footer,
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.header {
+  margin-bottom: 18px;
+}
+
+.header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+}
+
+.header p,
+.item span,
+.item small,
+.footer span {
+  margin: 3px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.close {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.items {
+  display: grid;
+  gap: 8px;
+}
+
+.item {
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+.item > div:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.item strong {
+  color: var(--color-leaf);
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.item small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.itemActions button {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+
+.remove {
+  border: 0;
+  background: transparent;
+  color: #b66542;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.footer > div {
+  display: grid;
+  gap: 2px;
+}
+
+.footer strong {
+  color: var(--color-leaf);
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+@media (max-width: 560px) {
+  .sheet {
+    padding: 10px 18px 18px;
+  }
+
+  .item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .itemActions,
+  .itemActions button {
+    width: 100%;
+  }
+
+  .itemActions button {
+    flex: 1;
+  }
+
+  .footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .footer button {
+    width: 100%;
+  }
+}
