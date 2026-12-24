@@ -19,7 +19,7 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
 
-    const { error: signInError } = await signInWithEmployeeNumber(employeeNumber, password);
+    const { error: signInError } = await signInWithEmployeeNumber(employeeNumber.trim(), password.trim());
     if (signInError) {
       setError('Número de colaborador o contraseña incorrectos.');
       setLoading(false);
