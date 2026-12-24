@@ -5,7 +5,6 @@ import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import type { Credit, PaymentApplication } from '@/types/credit';
 import { formatCurrency } from '@/utils/common/formatCurrency';
-import { formatMediumDate } from '@/utils/common/formatDate';
 import styles from '@/components/portfolio/PaymentApplicationReviewSheet.module.css';
 
 interface PaymentApplicationReviewSheetProps {
@@ -91,7 +90,6 @@ export function PaymentApplicationReviewSheet({
                   <b>{formatCurrency(item.amount)}</b>
                 </div>
                 <div className={styles.itemBottom}>
-                  <time dateTime={item.date}>{formatMediumDate(item.date)}</time>
                   <div className={styles.itemActions}>
                     <button type="button" className={styles.remove} onClick={() => void handleRemove(item.id)} aria-label="Eliminar pago">
                       <IconCommon name="trash" size={19} />
