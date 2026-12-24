@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { signInWithEmployeeNumber } from '@/lib/auth/employeeLogin';
@@ -11,6 +11,7 @@ export default function LoginPage() {
   const [employeeNumber, setEmployeeNumber] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const touchToggleHandled = useRef(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -28,6 +29,10 @@ export default function LoginPage() {
 
     router.replace('/');
     router.refresh();
+  }
+
+  function togglePasswordVisibility() {
+    setShowPassword(current => !current);
   }
 
   return (
@@ -73,7 +78,18 @@ export default function LoginPage() {
             type="button"
             aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
             aria-pressed={showPassword}
-            onClick={() => setShowPassword(current => !current)}
+            onTouchEnd={event => {
+              event.preventDefault();
+              touchToggleHandled.current = true;
+              togglePasswordVisibility();
+            }}
+            onClick={() => {
+              if (touchToggleHandled.current) {
+                touchToggleHandled.current = false;
+                return;
+              }
+              togglePasswordVisibility();
+            }}
           >
             <svg className={styles.eyeIcon} viewBox="0 0 24 24" aria-hidden="true">
               {showPassword ? (
