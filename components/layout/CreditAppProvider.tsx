@@ -4,12 +4,12 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useReducer, useState, type ReactNode } from 'react';
 import { DEFAULT_ROLE_ID, ROLE_CODES, ROLES } from '@/constants/common/roles';
 import { findSectionKeyByPath, isSectionAllowed } from '@/constants/common/sections';
-import { DEMO_CATALOG, DEMO_TODAY } from '@/data/demoData';
 import { CreditAppContext, type CreditAppContextValue, type Notice } from '@/hooks/common/creditAppContext';
 import { creditAppReducer, initialCreditAppStore } from '@/hooks/common/creditAppReducer';
 import type { Credit, Payment, PaymentInput, Promoter, PromoterDraft } from '@/types/credit';
 import type { RoleId } from '@/types/roles';
 import { createClient } from '@/lib/supabase/client';
+import { AppLoader } from '@/components/common/AppLoader';
 import {
   activateCredit,
   creditsForScope,
@@ -41,8 +41,16 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [noticeState, setNoticeState] = useState<(Notice & { pathname: string }) | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<Credit | null>(null);
   const [remoteCredits, setRemoteCredits] = useState<Credit[] | null>(null);
+  const [remotePayments, setRemotePayments] = useState<Payment[] | null>(null);
   const [remotePromoters, setRemotePromoters] = useState<Promoter[] | null>(null);
   const [currentEmployee, setCurrentEmployee] = useState<{ name: string; branch: string } | null>(null);
+  const [roleResolved, setRoleResolved] = useState(false);
+  const [catalog, setCatalog] = useState<{ products: CreditAppContextValue['products']; banks: string[]; holidays: string[] }>({
+    products: [],
+    banks: [],
+    holidays: [],
+  });
+  const [catalogResolved, setCatalogResolved] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -50,7 +58,10 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     async function loadCurrentRole() {
       const client = createClient();
       const { data: { user } } = await client.auth.getUser();
-      if (!user) return;
+      if (!user) {
+        setRoleResolved(true);
+        return;
+      }
 
       const { data: appUser, error: appUserError } = await client
         .from('app_users')
@@ -58,7 +69,10 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .eq('id', user.id)
         .maybeSingle();
 
-      if (cancelled || appUserError || !appUser) return;
+      if (cancelled || appUserError || !appUser) {
+        if (!cancelled) setRoleResolved(true);
+        return;
+      }
 
       const { data: roleRow, error: roleError } = await client
         .from('roles')
@@ -66,15 +80,22 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .eq('id', appUser.role_id)
         .maybeSingle();
 
-      if (cancelled || roleError || !roleRow) return;
+      if (cancelled || roleError || !roleRow) {
+        if (!cancelled) setRoleResolved(true);
+        return;
+      }
 
       if (roleRow.code === ROLE_CODES.MANAGER) {
         setRoleId(ROLE_CODES.MANAGER);
         setCurrentEmployee(null);
+        setRoleResolved(true);
         return;
       }
 
-      if (roleRow.code !== ROLE_CODES.EXECUTIVE) return;
+      if (roleRow.code !== ROLE_CODES.EXECUTIVE) {
+        setRoleResolved(true);
+        return;
+      }
 
       const { data: employee, error: employeeError } = await client
         .from('employees')
@@ -83,7 +104,10 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .eq('active', true)
         .maybeSingle();
 
-      if (cancelled || employeeError || !employee) return;
+      if (cancelled || employeeError || !employee) {
+        if (!cancelled) setRoleResolved(true);
+        return;
+      }
 
       const { data: branch } = await client
         .from('branches')
@@ -97,6 +121,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         name: employee.name,
         branch: branch?.name ?? '',
       });
+      setRoleResolved(true);
     }
 
     void loadCurrentRole();
@@ -108,13 +133,63 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   useEffect(() => {
     let cancelled = false;
 
+    async function loadCatalog() {
+      const client = createClient();
+      const [{ data: products }, { data: terms }, { data: branches }, { data: holidays }] = await Promise.all([
+        client.from('products').select('id,name,frequency').eq('active', true).order('name'),
+        client.from('product_terms').select('product_id,term_count,interest_per_thousand').eq('active', true),
+        client.from('branches').select('name').eq('active', true).order('name'),
+        client.from('holidays').select('holiday_date').order('holiday_date'),
+      ]);
+
+      if (cancelled) return;
+
+      const termsByProduct = new Map<string, { term_count: number; interest_per_thousand: number }[]>();
+      for (const term of terms ?? []) {
+        const productTerms = termsByProduct.get(term.product_id) ?? [];
+        productTerms.push({
+          term_count: Number(term.term_count),
+          interest_per_thousand: Number(term.interest_per_thousand),
+        });
+        termsByProduct.set(term.product_id, productTerms);
+      }
+
+      setCatalog({
+        products: (products ?? []).map(product => {
+          const productTerms = termsByProduct.get(product.id) ?? [];
+          return {
+            name: product.name,
+            terms: productTerms.map(term => term.term_count),
+            intervalDays: product.frequency === 'daily' ? 1 : product.frequency === 'weekly' ? 7 : 14,
+            ratesPerThousand: productTerms.map(term => term.interest_per_thousand),
+          };
+        }),
+        banks: (branches ?? []).map(branch => branch.name),
+        holidays: (holidays ?? []).map(holiday => holiday.holiday_date),
+      });
+      setCatalogResolved(true);
+    }
+
+    void loadCatalog();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
     async function loadPortfolio() {
-      const { data, error } = await createClient()
+      const client = createClient();
+      const { data, error } = await client
         .from('cartera_general')
         .select('*')
         .order('credit_number');
 
-      if (cancelled || error || !data) return;
+      if (cancelled || error || !data) {
+        if (!cancelled) setRemoteCredits([]);
+        return;
+      }
 
       const credits: Credit[] = data.map(row => ({
         id: row.credit_number,
@@ -133,6 +208,24 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       }));
 
       setRemoteCredits(credits);
+
+      const { data: paymentRows } = await client
+        .from('payments')
+        .select('id,credit_id,amount,payment_date')
+        .order('payment_date', { ascending: false });
+      const creditsById = new Map(credits.map(credit => [credit.id, credit]));
+      setRemotePayments((paymentRows ?? []).map(row => {
+        const credit = creditsById.get(row.credit_id);
+        return {
+          id: row.id,
+          creditId: row.credit_id,
+          clientName: credit?.name ?? '',
+          date: row.payment_date,
+          amount: Number(row.amount ?? 0),
+          method: 'Efectivo' as const,
+          advisor: credit?.promoter ?? null,
+        };
+      }));
     }
 
     void loadPortfolio();
@@ -223,12 +316,15 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         },
       }
     : ROLES[roleId];
-  const sourceCredits = remoteCredits ?? store.clients;
-  const sourcePromoters = remotePromoters ?? store.promoters;
+  if (!roleResolved || !remoteCredits || !catalogResolved) {
+    return <AppLoader />;
+  }
+  const sourceCredits = remoteCredits;
+  const sourcePromoters = remotePromoters ?? [];
   const { active: portfolio, requests } = creditsForScope(sourceCredits, role.scope);
   const clients = filterByScope(sourceCredits, role.scope);
   const visibleClientIds = new Set(clients.map(client => client.id));
-  const payments = store.payments.filter(payment => visibleClientIds.has(payment.creditId));
+  const payments = (remotePayments ?? []).filter(payment => visibleClientIds.has(payment.creditId));
   const notice = noticeState && noticeState.pathname === pathname ? noticeState : null;
 
   function showNotice(message: string, tone: Notice['tone'], targetPathname: string = pathname) {
@@ -258,7 +354,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
-    const errors = validatePromoterForm(input, DEMO_TODAY);
+    const errors = validatePromoterForm(input, new Date().toISOString().slice(0, 10));
     const firstError = getFirstPromoterError(errors);
     if (firstError) {
       showError(firstError);
@@ -282,19 +378,19 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
-    const request = store.clients.find(credit => credit.id === creditId && credit.pending);
+    const request = sourceCredits.find(credit => credit.id === creditId && credit.pending);
     if (!request) {
       showError('La solicitud ya no está pendiente.');
       return false;
     }
 
-    const productPlan = DEMO_CATALOG.products.find(product => product.name === request.product);
+    const productPlan = catalog.products.find(product => product.name === request.product);
     if (!productPlan) {
       showError('No se encontró el producto del crédito.');
       return false;
     }
 
-    const activated = activateCredit(request, DEMO_TODAY, productPlan.intervalDays, DEMO_CATALOG.holidays);
+    const activated = activateCredit(request, new Date().toISOString().slice(0, 10), productPlan.intervalDays, catalog.holidays);
     dispatch({ type: 'credit/activated', payload: activated });
     showNotice(`Crédito ${creditId} activado. Ya se puede cobrar desde la cartera.`, 'success');
     return true;
@@ -317,12 +413,12 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   function registerPayment(input: PaymentInput): boolean {
     if (!paymentTarget) return false;
 
-    if (!isBusinessDay(input.date, DEMO_CATALOG.holidays)) {
+    if (!isBusinessDay(input.date, catalog.holidays)) {
       showError('Selecciona un día hábil, de lunes a viernes.');
       return false;
     }
 
-    const currentCredit = store.clients.find(credit => credit.id === paymentTarget.id) ?? paymentTarget;
+    const currentCredit = sourceCredits.find(credit => credit.id === paymentTarget.id) ?? paymentTarget;
     const pendingAmount = getPendingAmount(currentCredit);
     const amount = Number(input.amount);
     if (!Number.isFinite(amount) || amount <= 0 || amount > pendingAmount) {
@@ -332,17 +428,17 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
 
     const balance = Math.round((currentCredit.balance - amount) * 100) / 100;
     const remainingAmount = Math.round((pendingAmount - amount) * 100) / 100;
-    const productPlan = DEMO_CATALOG.products.find(product => product.name === currentCredit.product);
+    const productPlan = catalog.products.find(product => product.name === currentCredit.product);
     const dueDate =
       remainingAmount === 0 && currentCredit.dueDate
-        ? nextPaymentDate(currentCredit.dueDate, productPlan?.intervalDays ?? 1, DEMO_CATALOG.holidays)
+          ? nextPaymentDate(currentCredit.dueDate, productPlan?.intervalDays ?? 1, catalog.holidays)
         : currentCredit.dueDate;
 
     const installmentNumber =
       currentCredit.paymentNumber ??
-      store.payments.filter(payment => payment.creditId === currentCredit.id).length + 1;
+      payments.filter(payment => payment.creditId === currentCredit.id).length + 1;
     const payment: Payment = {
-      id: `PAY-${String(store.payments.length + 1).padStart(3, '0')}`,
+      id: `PAY-${String(payments.length + 1).padStart(3, '0')}`,
       creditId: currentCredit.id,
       clientName: currentCredit.name,
       date: input.date,
@@ -372,10 +468,10 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const contextValue: CreditAppContextValue = {
     roleId,
     role,
-    today: DEMO_TODAY,
-    products: DEMO_CATALOG.products,
-    banks: DEMO_CATALOG.banks,
-    holidays: DEMO_CATALOG.holidays,
+    today: new Date().toISOString().slice(0, 10),
+    products: catalog.products,
+    banks: catalog.banks,
+    holidays: catalog.holidays,
     clients,
     portfolio,
     requests,

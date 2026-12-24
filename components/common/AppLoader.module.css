@@ -1,0 +1,55 @@
+.loader {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(216 167 68 / 14%), transparent 23%),
+    #11120f;
+  color: #f7e6b5;
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.logoHalo {
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  border: 1px solid rgb(216 167 68 / 35%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(216 167 68 / 16%), transparent 68%);
+  box-shadow: 0 0 0 12px rgb(216 167 68 / 5%), 0 18px 60px rgb(0 0 0 / 30%);
+}
+
+.logo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgb(247 230 181 / 25%);
+  border-top-color: #d8a744;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+.content p {
+  margin: 0;
+  color: #bdb8a9;
+  font-size: 14px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

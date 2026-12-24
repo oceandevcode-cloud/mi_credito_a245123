@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { ClientDetailView } from '@/components/clients/ClientDetailView';
-import { SAMPLE_CREDITS } from '@/data/sampleCredits';
 import { buildDirectorySearch, parseDirectoryFilters } from '@/utils/clients/clientDirectory';
 
 interface ClientDetailPageProps {
@@ -19,10 +18,9 @@ function toSearchString(searchParams: Record<string, string | string[] | undefin
 
 export async function generateMetadata({ params }: Pick<ClientDetailPageProps, 'params'>): Promise<Metadata> {
   const { id } = await params;
-  const client = SAMPLE_CREDITS.find(credit => credit.id === id);
 
   return {
-    title: client ? client.name : 'Cliente no encontrado',
+    title: `Cliente ${id}`,
   };
 }
 
