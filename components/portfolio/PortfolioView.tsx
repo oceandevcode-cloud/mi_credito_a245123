@@ -78,6 +78,7 @@ export function PortfolioView() {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onCollect={openPaymentDialog}
+          products={products}
         />
       )}
     </>

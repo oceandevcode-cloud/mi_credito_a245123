@@ -28,6 +28,12 @@ export function PaymentDialog() {
       dialog.style.setProperty('--keyboard-offset', `${keyboardOffset}px`);
       dialog.style.setProperty('--sheet-height', `${Math.max(0, viewport.height - 12)}px`);
     };
+    const resetAfterKeyboard = () => {
+      window.setTimeout(() => {
+        dialog.style.setProperty('--keyboard-offset', '0px');
+        dialog.style.setProperty('--sheet-height', 'calc(100dvh - 12px)');
+      }, 80);
+    };
 
     if (paymentTarget && !dialog.open) {
       dialog.showModal();
@@ -39,11 +45,13 @@ export function PaymentDialog() {
     viewport?.addEventListener('resize', syncViewport);
     viewport?.addEventListener('scroll', syncViewport);
     window.addEventListener('resize', syncViewport);
+    dialog.querySelector<HTMLInputElement>('input[name="amount"]')?.addEventListener('blur', resetAfterKeyboard);
 
     return () => {
       viewport?.removeEventListener('resize', syncViewport);
       viewport?.removeEventListener('scroll', syncViewport);
       window.removeEventListener('resize', syncViewport);
+      dialog.querySelector<HTMLInputElement>('input[name="amount"]')?.removeEventListener('blur', resetAfterKeyboard);
     };
   }, [paymentTarget]);
 
