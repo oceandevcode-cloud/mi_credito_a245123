@@ -30,10 +30,6 @@ export default function LoginPage() {
     router.refresh();
   }
 
-  function togglePasswordVisibility() {
-    setShowPassword(current => !current);
-  }
-
   return (
     <main className={styles.page}>
       <form className={styles.card} onSubmit={handleSubmit}>
@@ -76,22 +72,7 @@ export default function LoginPage() {
             className={styles.visibilityButton}
             type="button"
             aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-            aria-pressed={showPassword}
-            onTouchStart={event => {
-              event.preventDefault();
-              event.stopPropagation();
-              togglePasswordVisibility();
-            }}
-            onMouseDown={event => {
-              event.preventDefault();
-              togglePasswordVisibility();
-            }}
-            onKeyDown={event => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                togglePasswordVisibility();
-              }
-            }}
+            onClick={() => setShowPassword(current => !current)}
           >
             <svg className={styles.eyeIcon} viewBox="0 0 24 24" aria-hidden="true">
               {showPassword ? (

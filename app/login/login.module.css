@@ -145,21 +145,14 @@
 }
 
 .visibilityButton {
-  position: relative;
-  z-index: 1;
-  flex: 0 0 54px;
   width: 54px;
-  min-width: 44px;
   height: 100%;
-  min-height: 44px;
   border: 0;
   background: transparent;
   color: #95691d;
   cursor: pointer;
   display: grid;
   place-items: center;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .eyeIcon {
