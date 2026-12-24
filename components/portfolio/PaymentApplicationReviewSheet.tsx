@@ -64,7 +64,10 @@ export function PaymentApplicationReviewSheet({
             <h2 id="application-review-title">Aplicación</h2>
           </div>
           <div className={styles.headerSummary} aria-label="Resumen de aplicación">
-            <strong>{formatCurrency(total)}</strong>
+            <div className={styles.headerAmount}>
+              <span>Monto total</span>
+              <strong>{formatCurrency(total)}</strong>
+            </div>
             <span>{application.items.length} pagos</span>
           </div>
         </header>
