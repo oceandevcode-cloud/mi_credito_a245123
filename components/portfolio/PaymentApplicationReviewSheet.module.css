@@ -11,10 +11,15 @@
 }
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 12px;
   margin: -10px 0 4px;
+  padding: 8px 0;
+  background: #f5f7f4;
 }
 
 .header > div:nth-child(2) {
@@ -244,7 +249,7 @@
 
 .footer button {
   width: 100%;
-  min-height: 50px;
+  min-height: 58px;
   border: 1px solid #1b5a43;
   border-radius: 14px;
   background: #0f4534;
