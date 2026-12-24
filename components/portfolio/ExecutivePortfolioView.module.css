@@ -260,6 +260,28 @@
   color: #f0ca73;
 }
 
+.applicationSubmittedBar {
+  position: fixed;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(620px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 13px 16px;
+  border: 1px solid #c7a04d;
+  border-radius: 14px;
+  background: #0f4534;
+  color: #f0ca73;
+  box-shadow: 0 16px 36px -16px rgb(10 45 31 / 70%);
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .applicationSent {
   flex: 0 0 auto;
   color: var(--color-leaf) !important;

@@ -160,6 +160,12 @@ export function ExecutivePortfolioView({
           </section>
         </>
       )}
+      {paymentApplication?.status === 'submitted' && (
+        <div className={styles.applicationSubmittedBar} role="status">
+          <IconCommon name="clock" size={19} />
+          <span>Aplicación pendiente de aprobación</span>
+        </div>
+      )}
       <section className={styles.cards} aria-label="Créditos de clientes">
         {visibleCredits.map(credit => {
           const status = getCreditStatus(credit, today);
@@ -211,9 +217,6 @@ export function ExecutivePortfolioView({
                   >
                     Cobrar
                   </ButtonCommon>
-                )}
-                {!isSettled && !canCollect && (
-                  <span className={styles.collectDisabled}>Aplicación enviada</span>
                 )}
               </div>
             </article>
