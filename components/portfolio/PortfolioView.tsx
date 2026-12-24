@@ -85,7 +85,6 @@ export function PortfolioView() {
       ) : (
         <ExecutivePortfolioView
           credits={portfolio}
-          totalCount={portfolio.length}
           summary={summary}
           today={today}
           searchQuery={searchQuery}

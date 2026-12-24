@@ -635,7 +635,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       ...previous,
       items: previous.items.filter(item => item.id !== itemId),
     } : previous);
-    showNotice('Pago eliminado de la aplicación.', 'success');
+    setNoticeState(null);
     return true;
   }
 

@@ -5,7 +5,6 @@ import type { Credit, PaymentApplication } from '@/types/credit';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import { formatCurrency } from '@/utils/common/formatCurrency';
-import { formatLongDate } from '@/utils/common/formatDate';
 import { getCreditStatus, getPendingAmount } from '@/utils/credits/credit';
 import type { PortfolioSummary } from '@/utils/portfolio/summarizePortfolio';
 import { PaymentApplicationReviewSheet } from '@/components/portfolio/PaymentApplicationReviewSheet';
@@ -15,7 +14,6 @@ type PortfolioTab = 'all' | 'due' | 'settled';
 
 interface ExecutivePortfolioViewProps {
   credits: Credit[];
-  totalCount: number;
   summary: PortfolioSummary;
   today: string;
   searchQuery: string;
@@ -39,7 +37,6 @@ function initials(name: string): string {
 
 export function ExecutivePortfolioView({
   credits,
-  totalCount,
   summary,
   today,
   searchQuery,
@@ -223,7 +220,6 @@ export function ExecutivePortfolioView({
           </div>
         )}
       </section>
-      <p className={styles.footer}>Mostrando {visibleCredits.length} de {totalCount} créditos · {formatLongDate(today)}</p>
     </div>
   );
 }
