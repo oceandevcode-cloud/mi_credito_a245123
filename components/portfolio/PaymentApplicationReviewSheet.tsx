@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import type { Credit, PaymentApplication } from '@/types/credit';
@@ -27,14 +27,6 @@ export function PaymentApplicationReviewSheet({
 }: PaymentApplicationReviewSheetProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const total = application.items.reduce((sum, item) => sum + item.amount, 0);
-
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, []);
 
   async function handleSubmit() {
     setIsSubmitting(true);

@@ -1,25 +1,13 @@
 .viewport {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  overflow: hidden;
-  background: rgb(10 32 24 / 55%);
+  min-height: 100%;
+  background: #f5f7f4;
 }
 
 .sheet {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
   width: min(620px, 100%);
-  max-height: min(720px, calc(100dvh - 12px));
   margin: 0 auto;
-  padding: 24px 24px 18px;
-  overflow-y: auto;
-  border-radius: 24px 24px 0 0;
-  background: #f5f7f4;
+  padding: 8px 0 18px;
   color: var(--color-ink);
-  box-shadow: 0 32px 80px -28px rgb(10 30 22 / 60%);
 }
 
 .header {
@@ -197,8 +185,6 @@
 }
 
 .footer {
-  position: sticky;
-  bottom: -18px;
   margin-top: 18px;
   padding-top: 14px;
   background: #f5f7f4;
@@ -212,7 +198,7 @@
 
 @media (max-width: 560px) {
   .sheet {
-    padding: 20px 18px 18px;
+    padding: 8px 0 18px;
   }
 
   .totalCard {

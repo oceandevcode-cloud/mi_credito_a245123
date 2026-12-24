@@ -72,6 +72,22 @@ export function ExecutivePortfolioView({
     });
   }, [credits, searchQuery, tab]);
 
+  if (reviewOpen && paymentApplication?.status === 'draft') {
+    return (
+      <PaymentApplicationReviewSheet
+        application={paymentApplication}
+        credits={credits}
+        onClose={() => setReviewOpen(false)}
+        onEdit={(credit, item) => {
+          setReviewOpen(false);
+          onEditApplicationItem(credit, item);
+        }}
+        onRemove={onRemoveApplicationItem}
+        onSubmit={onSubmitApplication}
+      />
+    );
+  }
+
   return (
     <div className={styles.view}>
       <section className={styles.summary} aria-label="Resumen de cartera">
@@ -143,20 +159,6 @@ export function ExecutivePortfolioView({
           </section>
         </>
       )}
-      {reviewOpen && paymentApplication?.status === 'draft' && (
-        <PaymentApplicationReviewSheet
-          application={paymentApplication}
-          credits={credits}
-          onClose={() => setReviewOpen(false)}
-          onEdit={(credit, item) => {
-            setReviewOpen(false);
-            onEditApplicationItem(credit, item);
-          }}
-          onRemove={onRemoveApplicationItem}
-          onSubmit={onSubmitApplication}
-        />
-      )}
-
       <section className={styles.cards} aria-label="Créditos de clientes">
         {visibleCredits.map(credit => {
           const status = getCreditStatus(credit, today);
