@@ -179,15 +179,21 @@ export function ExecutivePortfolioView({
                   {isSettled ? 'Cobrado' : status === 'overdue' ? 'Vencido' : 'Pendiente'}
                 </span>
               </div>
-              <div className={styles.cardBottom}>
+              <div className={`${styles.cardBottom} ${applicationItem ? styles.cardBottomCollected : ''}`}>
                 <div>
-                  <span>Cuota</span>
+                  <span>Pago moda</span>
                   <strong>{formatCurrency(pendingAmount)}</strong>
                 </div>
                 <div>
                   <span>Saldo actual</span>
                   <strong>{formatCurrency(credit.balance)}</strong>
                 </div>
+                {applicationItem && (
+                  <div>
+                    <span>Recaudado</span>
+                    <strong>{formatCurrency(applicationItem.amount)}</strong>
+                  </div>
+                )}
                 {!isSettled && canCollect && applicationItem && (
                   <ButtonCommon
                     type="button"
