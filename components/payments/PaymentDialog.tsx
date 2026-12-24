@@ -28,6 +28,7 @@ export function PaymentDialog() {
         const sheetHeight = dialog.getBoundingClientRect().height;
         const sheetTop = Math.max(visibleTop, visibleTop + visibleHeight - sheetHeight);
         dialog.style.setProperty('--sheet-top', `${sheetTop}px`);
+        dialog.dataset.positioned = 'true';
       });
     };
     const resetAfterKeyboard = () => {
@@ -38,10 +39,14 @@ export function PaymentDialog() {
     };
 
     if (paymentTarget && !dialog.open) {
+      dialog.dataset.positioned = 'false';
       dialog.showModal();
       dialog.querySelector<HTMLInputElement>('input[name="amount"]')?.focus();
     }
-    if (!paymentTarget && dialog.open) dialog.close();
+    if (!paymentTarget && dialog.open) {
+      dialog.dataset.positioned = 'false';
+      dialog.close();
+    }
 
     syncViewport();
     viewport?.addEventListener('resize', syncViewport);

@@ -21,7 +21,11 @@
 }
 
 .dialog[open] {
-  animation: sheetIn 220ms ease-out;
+  animation: none;
+}
+
+.dialog[open][data-positioned='false'] {
+  visibility: hidden;
 }
 
 @keyframes sheetIn {
