@@ -61,13 +61,14 @@ export function ExecutivePortfolioView({
     const query = searchQuery.trim().toLowerCase();
     return credits.filter(credit => {
       const matchesQuery = `${credit.name} ${credit.id}`.toLowerCase().includes(query);
-        const matchesTab =
+      const hasApplicationPayment = paymentApplication?.items.some(item => item.creditNumber === credit.id) ?? false;
+      const matchesTab =
           tab === 'all' ||
-          (tab === 'due' && credit.balance > 0) ||
-          (tab === 'settled' && credit.balance <= 0);
+          (tab === 'due' && credit.balance > 0 && !hasApplicationPayment) ||
+          (tab === 'settled' && (credit.balance <= 0 || hasApplicationPayment));
       return matchesQuery && matchesTab;
     });
-  }, [credits, searchQuery, tab]);
+  }, [credits, paymentApplication, searchQuery, tab]);
 
   if (reviewOpen && paymentApplication?.status === 'draft') {
     return (
@@ -171,9 +172,9 @@ export function ExecutivePortfolioView({
                   <strong>{credit.name}</strong>
                   <span>{credit.id} · {credit.product}</span>
                 </div>
-                <span className={isSettled ? styles.settledStatus : status === 'overdue' ? styles.overdueStatus : styles.pendingStatus}>
+                <span className={isSettled || applicationItem ? styles.settledStatus : status === 'overdue' ? styles.overdueStatus : styles.pendingStatus}>
                   <i aria-hidden="true" />
-                  {isSettled ? 'Cobrado' : status === 'overdue' ? 'Vencido' : 'Pendiente'}
+                  {isSettled || applicationItem ? 'Cobrado' : status === 'overdue' ? 'Vencido' : 'Pendiente'}
                 </span>
               </div>
               <div className={styles.cardBottom}>
