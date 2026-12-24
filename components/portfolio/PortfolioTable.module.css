@@ -48,6 +48,21 @@
   box-shadow: none;
 }
 
+.executivePanel {
+  overflow: hidden;
+}
+
+.executiveToolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(150px, 0.8fr);
+  gap: 10px;
+}
+
+.executiveToolbar > * {
+  width: 100%;
+  min-width: 0;
+}
+
 /* Toolbar */
 
 .managerToolbar {
@@ -845,6 +860,48 @@
     gap: 8px;
     padding: 0 0 10px;
   }
+
+  .executivePanel {
+    border-radius: 16px;
+  }
+
+  .executiveToolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 0.72fr);
+    gap: 8px;
+    padding: 0 0 10px;
+  }
+
+  .executivePanel :global(table tbody tr) {
+    gap: 12px 10px;
+    margin: 10px 0;
+    padding: 14px;
+    border-color: #e5d8bf;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgb(74 54 18 / 6%);
+  }
+
+  .executivePanel :global(table tbody tr td:first-child) {
+    padding-bottom: 4px;
+    border-bottom: 1px solid #eee4d2;
+  }
+
+  .executivePanel :global(table tbody tr td:nth-child(2)),
+  .executivePanel :global(table tbody tr td:nth-child(6)) {
+    font-weight: 650;
+  }
+
+  .executivePanel :global(table tbody tr td:last-child) {
+    padding-top: 2px;
+  }
+
+  .executivePanel :global(table tbody tr td:last-child > button) {
+    min-height: 42px;
+    border: 1px solid #d4a13c;
+    border-radius: 10px;
+    background: #fff8e8;
+    color: #714d0c;
+    font-weight: 700;
+  }
 }
 
 /* Small screens: client and balance on top, status and progress, then a two-column detail grid. */
@@ -918,6 +975,10 @@
 
   .managerToolbar > div:last-child {
     grid-column: 1 / -1;
+  }
+
+  .executiveToolbar {
+    grid-template-columns: 1fr;
   }
 }
 

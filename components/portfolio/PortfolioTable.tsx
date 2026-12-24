@@ -98,13 +98,19 @@ export function PortfolioTable({
   const balanceLabel = 'Cartera actual';
 
   return (
-    <PanelCommon aria-label="Créditos de clientes" className={managerFilters ? styles.managerPanel : undefined}>
+    <PanelCommon
+      aria-label="Créditos de clientes"
+      className={managerFilters ? styles.managerPanel : styles.executivePanel}
+    >
       {managerFilters ? <h1 className={styles.visuallyHidden}>Cartera de créditos</h1> : <PanelHeaderCommon
         title="Créditos de clientes"
         description={`Vista de cartera al ${formatLongDate(today)}`}
       />}
 
-      <div className={classNames(styles.toolbar, managerFilters && styles.managerToolbar)}>
+      <div className={classNames(
+        styles.toolbar,
+        managerFilters ? styles.managerToolbar : styles.executiveToolbar,
+      )}>
         <SearchFieldCommon
           label="Buscar cliente o folio"
           placeholder="Cliente o folio…"
