@@ -42,7 +42,7 @@ export default function LoginPage() {
           <Image src="/brand/logo-mi-credito-mark.png" alt="" width={62} height={62} priority />
         </div>
         <h1>Bienvenido</h1>
-        <p className={styles.subtitle}>Inicia sesión para continuar.</p>
+        <p className={styles.subtitle}>Iniciar Sesión</p>
 
         <label className={styles.fieldLabel} htmlFor="employee-number">
           Número de colaborador
