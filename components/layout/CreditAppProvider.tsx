@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useReducer, useState, type ReactNode } from 'react';
+import { useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { DEFAULT_ROLE_ID, ROLE_CODES, ROLES } from '@/constants/common/roles';
 import { findSectionKeyByPath, isSectionAllowed } from '@/constants/common/sections';
 import { CreditAppContext, type CreditAppContextValue, type Notice } from '@/hooks/common/creditAppContext';
@@ -58,6 +58,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [paymentEditingItem, setPaymentEditingItem] = useState<PaymentApplicationItem | null>(null);
   const [paymentApplication, setPaymentApplication] = useState<PaymentApplication | null>(null);
   const [paymentApplicationResolved, setPaymentApplicationResolved] = useState(false);
+  const paymentApplicationRevision = useRef(0);
   const [roleResolved, setRoleResolved] = useState(false);
   const [catalog, setCatalog] = useState<{ products: CreditAppContextValue['products']; banks: string[]; holidays: string[] }>({
     products: [],
@@ -162,7 +163,9 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       }
 
       setPaymentApplicationResolved(false);
+      const loadRevision = paymentApplicationRevision.current;
       const localDraft = await loadLocalPaymentApplication(currentEmployee.id);
+      if (loadRevision !== paymentApplicationRevision.current) return;
       if (localDraft?.status === 'draft' && localDraft.items.length > 0) {
         if (!cancelled) {
           setPaymentApplication(localDraft);
@@ -179,11 +182,10 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .eq('status', 'submitted')
         .maybeSingle();
 
-      if (cancelled || !application) {
-        if (!cancelled) {
-          setPaymentApplication(null);
-          setPaymentApplicationResolved(true);
-        }
+      if (cancelled || loadRevision !== paymentApplicationRevision.current) return;
+      if (!application) {
+        setPaymentApplication(null);
+        setPaymentApplicationResolved(true);
         return;
       }
 
@@ -193,7 +195,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .eq('application_id', application.id)
         .order('created_at');
 
-      if (cancelled) return;
+      if (cancelled || loadRevision !== paymentApplicationRevision.current) return;
       const creditIds = (items ?? []).map(item => item.credit_id);
       const { data: creditRows } = creditIds.length > 0
         ? await client.from('credits').select('id,credit_number').in('id', creditIds)
@@ -417,7 +419,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         },
       }
     : ROLES[roleId];
-  if (!roleResolved || !remoteCredits || !catalogResolved) {
+  if (!roleResolved || !remoteCredits || !catalogResolved || !paymentApplicationResolved) {
     return <AppLoader />;
   }
   const sourceCredits = remoteCredits;
@@ -551,6 +553,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       ?? null;
 
     if (existingItem) {
+      paymentApplicationRevision.current += 1;
       setPaymentApplication(previous => previous ? {
         ...previous,
         items: previous.items.map(item => (
@@ -579,6 +582,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       date: input.date,
     };
 
+    paymentApplicationRevision.current += 1;
     setPaymentApplication(previous => previous ? {
       ...previous,
       items: [...previous.items, newItem],
@@ -598,6 +602,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
+    paymentApplicationRevision.current += 1;
     setPaymentApplication(previous => previous ? {
       ...previous,
       items: previous.items.filter(item => item.id !== itemId),
