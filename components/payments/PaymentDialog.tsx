@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type FormEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, type FormEvent, type MouseEvent, type PointerEvent } from 'react';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import { TextFieldCommon } from '@/components/common/TextFieldCommon';
@@ -12,6 +12,7 @@ import styles from '@/components/payments/PaymentDialog.module.css';
 export function PaymentDialog() {
   const { paymentTarget, today, notice, registerPayment, closePaymentDialog } = useCreditApp();
   const sheetRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef({ active: false, startY: 0, offset: 0 });
 
   useEffect(() => {
     if (!paymentTarget) return;
@@ -65,6 +66,39 @@ export function PaymentDialog() {
     if (event.target === event.currentTarget) closePaymentDialog();
   }
 
+  function handleDragStart(event: PointerEvent<HTMLSpanElement>) {
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    dragRef.current = { active: true, startY: event.clientY, offset: 0 };
+    sheet.style.transition = 'none';
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function handleDragMove(event: PointerEvent<HTMLSpanElement>) {
+    if (!dragRef.current.active) return;
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    const offset = Math.max(0, event.clientY - dragRef.current.startY);
+    dragRef.current.offset = offset;
+    sheet.style.transform = `translateY(${offset}px)`;
+    event.preventDefault();
+  }
+
+  function handleDragEnd() {
+    const sheet = sheetRef.current;
+    if (!sheet || !dragRef.current.active) return;
+    const shouldClose = dragRef.current.offset > 96;
+    dragRef.current = { active: false, startY: 0, offset: 0 };
+
+    if (shouldClose) {
+      closePaymentDialog();
+      return;
+    }
+
+    sheet.style.transition = 'transform 180ms ease-out';
+    sheet.style.transform = 'translateY(0)';
+  }
+
   return (
     <div className={styles.viewport} onClick={handleBackdropClick}>
       <div
@@ -75,7 +109,14 @@ export function PaymentDialog() {
         aria-labelledby="payment-dialog-title"
       >
         <form className={styles.form} onSubmit={handleSubmit}>
-          <span className={styles.handle} aria-hidden="true" />
+          <span
+            className={styles.handle}
+            aria-hidden="true"
+            onPointerDown={handleDragStart}
+            onPointerMove={handleDragMove}
+            onPointerUp={handleDragEnd}
+            onPointerCancel={handleDragEnd}
+          />
           <div className={styles.header}>
             <div>
               <h2 id="payment-dialog-title" className={styles.title}>Registrar cobro</h2>
