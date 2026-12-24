@@ -2,8 +2,10 @@
 
 import { useEffect, useState, type MouseEvent } from 'react';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
+import { IconCommon } from '@/components/common/IconCommon';
 import type { Credit, PaymentApplication } from '@/types/credit';
 import { formatCurrency } from '@/utils/common/formatCurrency';
+import { formatMediumDate } from '@/utils/common/formatDate';
 import styles from '@/components/portfolio/PaymentApplicationReviewSheet.module.css';
 
 interface PaymentApplicationReviewSheetProps {
@@ -45,52 +47,77 @@ export function PaymentApplicationReviewSheet({
     if (event.target === event.currentTarget) onClose();
   }
 
+  function getInitials(name: string): string {
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part[0])
+      .join('')
+      .toUpperCase();
+  }
+
   return (
     <div className={styles.viewport} onClick={handleBackdropClick}>
       <section className={styles.sheet} role="dialog" aria-modal="true" aria-labelledby="application-review-title">
-        <span className={styles.handle} aria-hidden="true" />
         <header className={styles.header}>
-          <div>
-            <h2 id="application-review-title">Revisar aplicación</h2>
-            <p>{application.items.length} pagos por enviar</p>
-          </div>
-          <button type="button" className={styles.close} onClick={onClose} aria-label="Cerrar revisión">
-            ×
+          <button type="button" className={styles.back} onClick={onClose} aria-label="Regresar">
+            <IconCommon name="arrowLeft" size={22} />
           </button>
+          <div>
+            <h2 id="application-review-title">Mis cobros</h2>
+            <p>Aplicación de pagos</p>
+          </div>
         </header>
+
+        <section className={styles.totalCard} aria-label="Resumen de aplicación">
+          <span>Total por enviar</span>
+          <strong>{formatCurrency(total)}</strong>
+          <em>{application.items.length} pagos registrados</em>
+        </section>
+
+        <div className={styles.detailHeader}>
+          <h3>Detalle de pagos</h3>
+          <span><i aria-hidden="true" /> Pendientes</span>
+        </div>
 
         <div className={styles.items}>
           {application.items.map(item => {
             const credit = credits.find(candidate => candidate.id === item.creditNumber);
             return (
               <article className={styles.item} key={item.id}>
-                <div>
-                  <span>Pago recibido</span>
-                  <strong>{formatCurrency(item.amount)}</strong>
-                  {credit && <small>{credit.name} · {credit.id}</small>}
+                <div className={styles.itemTop}>
+                  <span className={styles.avatar} aria-hidden="true">
+                    {getInitials(credit?.name ?? item.creditNumber)}
+                  </span>
+                  <div className={styles.client}>
+                    <strong>{credit?.name ?? item.creditNumber}</strong>
+                    <small>{credit?.id ?? 'Crédito'}</small>
+                  </div>
+                  <b>{formatCurrency(item.amount)}</b>
                 </div>
-                {credit && (
+                <div className={styles.itemBottom}>
+                  <time dateTime={item.date}>{formatMediumDate(item.date)}</time>
                   <div className={styles.itemActions}>
-                    <ButtonCommon type="button" variant="ghost" onClick={() => onEdit(credit, item)}>
-                      Editar
-                    </ButtonCommon>
-                    <button type="button" className={styles.remove} onClick={() => void onRemove(item.id)}>
-                      Eliminar
+                    {credit && (
+                      <ButtonCommon type="button" variant="ghost" onClick={() => onEdit(credit, item)}>
+                        Editar
+                      </ButtonCommon>
+                    )}
+                    <button type="button" className={styles.remove} onClick={() => void onRemove(item.id)} aria-label="Eliminar pago">
+                      <span aria-hidden="true">⌫</span>
                     </button>
                   </div>
-                )}
+                </div>
               </article>
             );
           })}
         </div>
 
         <div className={styles.footer}>
-          <div>
-            <span>Total a enviar</span>
-            <strong>{formatCurrency(total)}</strong>
-          </div>
           <ButtonCommon type="button" variant="primary" disabled={isSubmitting} onClick={() => void handleSubmit()}>
             {isSubmitting ? 'Enviando…' : 'Enviar aplicación'}
+            {!isSubmitting && ` · ${formatCurrency(total)}`}
           </ButtonCommon>
         </div>
       </section>
