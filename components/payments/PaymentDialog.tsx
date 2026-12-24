@@ -10,85 +10,71 @@ import { getPendingAmount } from '@/utils/credits/credit';
 import styles from '@/components/payments/PaymentDialog.module.css';
 
 export function PaymentDialog() {
-  const { paymentTarget, today, notice, registerPayment, closePaymentDialog, cancelPaymentDialog } =
-    useCreditApp();
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const { paymentTarget, today, notice, registerPayment, closePaymentDialog } = useCreditApp();
+  const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!paymentTarget) return;
 
+    const sheet = sheetRef.current;
+    const container = sheet?.parentElement;
     const viewport = window.visualViewport;
+    if (!sheet || !container) return;
+
     const syncViewport = () => {
       const visibleTop = viewport?.offsetTop ?? 0;
       const visibleHeight = viewport?.height ?? window.innerHeight;
-      dialog.style.maxHeight = `${Math.max(0, Math.min(640, visibleHeight - 12))}px`;
-
-      window.requestAnimationFrame(() => {
-        const sheetHeight = dialog.getBoundingClientRect().height;
-        const sheetTop = Math.max(visibleTop, visibleTop + visibleHeight - sheetHeight);
-        dialog.style.setProperty('--sheet-top', `${sheetTop}px`);
-        dialog.dataset.positioned = 'true';
-      });
+      container.style.top = `${visibleTop}px`;
+      container.style.bottom = 'auto';
+      container.style.height = `${visibleHeight}px`;
     };
-    const resetAfterKeyboard = () => {
-      window.setTimeout(() => {
-        dialog.style.maxHeight = 'min(640px, calc(100dvh - 12px))';
-        dialog.style.setProperty('--sheet-top', `${Math.max(0, window.innerHeight - dialog.getBoundingClientRect().height)}px`);
-      }, 80);
-    };
-
-    if (paymentTarget && !dialog.open) {
-      dialog.dataset.positioned = 'false';
-      dialog.showModal();
-      dialog.querySelector<HTMLInputElement>('input[name="amount"]')?.focus();
-    }
-    if (!paymentTarget && dialog.open) {
-      dialog.dataset.positioned = 'false';
-      dialog.close();
-    }
 
     syncViewport();
+    const focusTimer = window.setTimeout(() => {
+      sheet.querySelector<HTMLInputElement>('input[name="amount"]')?.focus();
+    }, 40);
+
     viewport?.addEventListener('resize', syncViewport);
     viewport?.addEventListener('scroll', syncViewport);
     window.addEventListener('resize', syncViewport);
-    dialog.querySelector<HTMLInputElement>('input[name="amount"]')?.addEventListener('blur', resetAfterKeyboard);
 
     return () => {
+      window.clearTimeout(focusTimer);
       viewport?.removeEventListener('resize', syncViewport);
       viewport?.removeEventListener('scroll', syncViewport);
       window.removeEventListener('resize', syncViewport);
-      dialog.querySelector<HTMLInputElement>('input[name="amount"]')?.removeEventListener('blur', resetAfterKeyboard);
     };
   }, [paymentTarget]);
 
-  const pendingAmount = paymentTarget ? getPendingAmount(paymentTarget) : 0;
+  if (!paymentTarget) return null;
+
+  const pendingAmount = getPendingAmount(paymentTarget);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
 
     registerPayment({
-      date: String(formData.get('date') ?? today),
+      date: today,
       amount: Number(formData.get('amount')),
       method: 'Efectivo',
     });
   }
 
-  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === event.currentTarget) cancelPaymentDialog();
+  function handleBackdropClick(event: MouseEvent<HTMLDivElement>) {
+    if (event.target === event.currentTarget) closePaymentDialog();
   }
 
   return (
-    <dialog
-      ref={dialogRef}
-      className={styles.dialog}
-      aria-labelledby="payment-dialog-title"
-      onClose={closePaymentDialog}
-      onClick={handleBackdropClick}
-    >
-      {paymentTarget && (
-        <form className={styles.form} onSubmit={handleSubmit} key={`${paymentTarget.id}-${paymentTarget.balance}`}>
+    <div className={styles.viewport} onClick={handleBackdropClick}>
+      <div
+        ref={sheetRef}
+        className={styles.dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="payment-dialog-title"
+      >
+        <form className={styles.form} onSubmit={handleSubmit}>
           <span className={styles.handle} aria-hidden="true" />
           <div className={styles.header}>
             <div>
@@ -114,7 +100,6 @@ export function PaymentDialog() {
               className={styles.amountInput}
               required
             />
-            <input type="hidden" name="date" value={today} />
           </div>
 
           {notice?.tone === 'error' && (
@@ -129,7 +114,7 @@ export function PaymentDialog() {
             </ButtonCommon>
           </div>
         </form>
-      )}
-    </dialog>
+      </div>
+    </div>
   );
 }
