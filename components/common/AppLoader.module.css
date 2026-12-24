@@ -17,29 +17,42 @@
 }
 
 .logoHalo {
+  position: relative;
   display: grid;
   place-items: center;
   width: 132px;
   height: 132px;
-  border: 1px solid rgb(216 167 68 / 35%);
   border-radius: 50%;
   background: radial-gradient(circle, rgb(216 167 68 / 16%), transparent 68%);
   box-shadow: 0 0 0 12px rgb(216 167 68 / 5%), 0 18px 60px rgb(0 0 0 / 30%);
 }
 
+.logoHalo::before,
+.logoHalo::after {
+  position: absolute;
+  border-radius: 50%;
+  content: '';
+}
+
+.logoHalo::before {
+  inset: -5px;
+  background: conic-gradient(#f0c45f 0deg, #d8a744 100deg, transparent 155deg, transparent 360deg);
+  animation: spin 1.2s linear infinite;
+}
+
+.logoHalo::after {
+  inset: 0;
+  border: 1px solid #11120f;
+  background: #11120f;
+  box-shadow: inset 0 0 0 1px rgb(216 167 68 / 18%);
+}
+
 .logo {
+  position: relative;
+  z-index: 1;
   width: 88px;
   height: 88px;
   object-fit: contain;
-}
-
-.spinner {
-  width: 24px;
-  height: 24px;
-  border: 2px solid rgb(247 230 181 / 25%);
-  border-top-color: #d8a744;
-  border-radius: 50%;
-  animation: spin 800ms linear infinite;
 }
 
 .content p {

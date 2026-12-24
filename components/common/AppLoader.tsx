@@ -7,7 +7,6 @@ export function AppLoader({ label = 'Cargando información…' }: { label?: stri
         <div className={styles.logoHalo}>
           <img src="/brand/logo-mi-credito-mark.png" alt="" className={styles.logo} />
         </div>
-        <span className={styles.spinner} aria-hidden="true" />
         <p>{label}</p>
       </div>
     </main>
