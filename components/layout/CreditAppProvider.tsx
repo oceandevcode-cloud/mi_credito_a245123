@@ -610,7 +610,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       ],
     } : previous);
     setPaymentTarget(null);
-    showNotice('Pago agregado a la aplicación del día.', 'success');
+    setNoticeState(null);
     return true;
   }
 
