@@ -56,19 +56,16 @@
 .headerSummary {
   display: flex;
   align-items: center;
-  gap: 12px;
   min-width: max-content;
   margin-left: auto;
-  padding: 9px 12px;
-  border-radius: 22px;
-  background: #0f4534;
-  color: #ffffff;
+  padding: 4px 0;
 }
 
 .headerSummary strong {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 17px;
   line-height: 1;
+  color: var(--color-leaf);
 }
 
 .headerAmount {
@@ -77,7 +74,7 @@
 }
 
 .headerAmount span {
-  color: #b9d0c2;
+  color: var(--color-muted);
   font-size: 10px;
   line-height: 1;
 }
@@ -89,7 +86,7 @@
 }
 
 .headerSummary .headerAmount span {
-  color: #b9d0c2;
+  color: var(--color-muted);
   font-size: 10px;
   font-weight: 400;
 }
