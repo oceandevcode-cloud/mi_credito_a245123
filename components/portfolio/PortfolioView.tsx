@@ -1,6 +1,5 @@
 'use client';
 
-import { PageHeaderCommon } from '@/components/common/PageHeaderCommon';
 import { ROLE_CODES } from '@/constants/common/roles';
 import { ManagerPortfolioSummary } from '@/components/portfolio/ManagerPortfolioSummary';
 import { PortfolioHero } from '@/components/portfolio/PortfolioHero';
@@ -12,7 +11,7 @@ import { getCreditStatus, getPartialPaymentAmount, getScheduledEndDate } from '@
 import { summarizePortfolio } from '@/utils/portfolio/summarizePortfolio';
 
 export function PortfolioView() {
-  const { roleId, role, portfolio, banks, payments, products, holidays, today, openPaymentDialog } = useCreditApp();
+  const { roleId, portfolio, banks, payments, products, holidays, today, openPaymentDialog } = useCreditApp();
   const {
     searchQuery, statusFilter, advisorFilter, branchFilter,
     setSearchQuery, setStatusFilter, setAdvisorFilter, setBranchFilter,
@@ -50,10 +49,6 @@ export function PortfolioView() {
 
   return (
     <>
-      {!isManager && <PageHeaderCommon
-        title={role.scopeLabel}
-        description={`${role.scope.promoterName}, banco ${role.scope.bank}.`}
-      />}
       {isManager ? <ManagerPortfolioSummary summary={summary} /> : (
         <>
           <PortfolioHero summary={summary} today={today} />

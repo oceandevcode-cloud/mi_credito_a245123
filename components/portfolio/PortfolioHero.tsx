@@ -19,7 +19,7 @@ export function PortfolioHero({ summary, today }: PortfolioHeroProps) {
   return (
     <section className={styles.hero} aria-label="Ruta de cobranza de hoy">
       <div className={styles.lead}>
-        <p className={styles.kicker}>Cobranza de hoy</p>
+        <p className={styles.kicker}>Hoy</p>
         <p className={styles.amount}>{formatCurrency(summary.amountDueNow)}</p>
         <p className={styles.caption}>
           {pendingLabel} · {formatLongDate(today)}
@@ -27,9 +27,9 @@ export function PortfolioHero({ summary, today }: PortfolioHeroProps) {
       </div>
 
       <div className={styles.mix}>
-        <p className={styles.mixLabel}>Saldo de cartera</p>
+        <p className={styles.mixLabel}>Saldo</p>
         <p className={styles.balance}>{formatCurrency(summary.totalBalance)}</p>
-        <p className={styles.balanceNote}>{summary.totalCredits - summary.settledCredits} créditos activos</p>
+        <p className={styles.balanceNote}>{summary.totalCredits - summary.settledCredits} activos</p>
       </div>
     </section>
   );
