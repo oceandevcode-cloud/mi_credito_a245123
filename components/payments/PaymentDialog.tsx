@@ -10,7 +10,14 @@ import { getPendingAmount } from '@/utils/credits/credit';
 import styles from '@/components/payments/PaymentDialog.module.css';
 
 export function PaymentDialog() {
-  const { paymentTarget, today, notice, registerPayment, closePaymentDialog } = useCreditApp();
+  const {
+    paymentTarget,
+    paymentEditingItem,
+    today,
+    notice,
+    registerPayment,
+    closePaymentDialog,
+  } = useCreditApp();
   const sheetRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ active: false, startY: 0, offset: 0 });
 
@@ -137,7 +144,7 @@ export function PaymentDialog() {
               step="0.01"
               min="0.01"
               max={pendingAmount}
-              defaultValue={pendingAmount}
+              defaultValue={paymentEditingItem?.amount ?? pendingAmount}
               className={styles.amountInput}
               required
             />
@@ -151,7 +158,9 @@ export function PaymentDialog() {
 
           <div className={styles.actions}>
             <ButtonCommon type="submit" variant="primary">
-              Agregar a aplicación · {formatCurrency(pendingAmount)}
+              {paymentEditingItem ? 'Actualizar pago' : 'Agregar a aplicación'}
+              {' · '}
+              {formatCurrency(paymentEditingItem?.amount ?? pendingAmount)}
             </ButtonCommon>
           </div>
         </form>

@@ -162,6 +162,70 @@
   color: var(--color-leaf);
 }
 
+.applicationItems {
+  display: grid;
+  gap: 8px;
+}
+
+.applicationItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.applicationItem > div:first-child {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.applicationItem span {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.applicationItem strong {
+  color: var(--color-leaf);
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.applicationItem small {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.applicationItemActions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.applicationItemActions button {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+
+.removeButton {
+  border: 0;
+  background: transparent;
+  color: #b66542;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
 .applicationBar div {
   display: grid;
   gap: 3px;
@@ -169,7 +233,8 @@
 }
 
 .applicationBar strong {
-  font-size: 14px;
+  font-family: var(--font-display);
+  font-size: 24px;
 }
 
 .applicationBar span {
@@ -373,6 +438,19 @@
   .applicationBar {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .applicationItem {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .applicationItemActions {
+    width: 100%;
+  }
+
+  .applicationItemActions button {
+    flex: 1;
   }
 
   .applicationBar button {

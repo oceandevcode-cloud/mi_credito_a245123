@@ -101,6 +101,7 @@ export interface PaymentApplicationItem {
   id: string;
   applicationId: string;
   creditId: string;
+  creditNumber: string;
   amount: number;
   date: string;
 }

@@ -6,6 +6,7 @@ import type {
   CreditProduct,
   Payment,
   PaymentApplication,
+  PaymentApplicationItem,
   PaymentInput,
   Promoter,
   PromoterDraft,
@@ -39,10 +40,13 @@ export interface CreditAppContextValue {
   createPromoter: (input: PromoterDraft) => boolean;
   activateCreditRequest: (creditId: string) => boolean;
   openPaymentDialog: (credit: Credit) => void;
+  openPaymentApplicationEditor: (credit: Credit, item: PaymentApplicationItem) => void;
   closePaymentDialog: () => void;
   cancelPaymentDialog: () => void;
   registerPayment: (input: PaymentInput) => Promise<boolean>;
+  paymentEditingItem: PaymentApplicationItem | null;
   paymentApplication: PaymentApplication | null;
+  removePaymentApplicationItem: (itemId: string) => Promise<boolean>;
   submitPaymentApplication: () => Promise<boolean>;
 }
 

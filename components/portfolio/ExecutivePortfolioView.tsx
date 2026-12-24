@@ -22,6 +22,8 @@ interface ExecutivePortfolioViewProps {
   onCollect: (credit: Credit) => void;
   paymentApplication: PaymentApplication | null;
   onSubmitApplication: () => Promise<boolean>;
+  onEditApplicationItem: (credit: Credit, item: PaymentApplication['items'][number]) => void;
+  onRemoveApplicationItem: (itemId: string) => Promise<boolean>;
 }
 
 function initials(name: string): string {
@@ -44,6 +46,8 @@ export function ExecutivePortfolioView({
   onCollect,
   paymentApplication,
   onSubmitApplication,
+  onEditApplicationItem,
+  onRemoveApplicationItem,
 }: ExecutivePortfolioViewProps) {
   const [tab, setTab] = useState<PortfolioTab>('due');
   const healthyShare = summary.totalBalance > 0
@@ -125,21 +129,55 @@ export function ExecutivePortfolioView({
       </div>
 
       {paymentApplication && (
-        <section className={styles.applicationBar} aria-label="Aplicación de pagos del día">
-          <div>
-            <strong>Aplicación del día</strong>
-            <span>
-              {paymentApplication.items.length} pagos · {formatCurrency(applicationTotal)}
-            </span>
-          </div>
-          {paymentApplication.status === 'draft' ? (
-            <ButtonCommon type="button" variant="primary" onClick={() => void onSubmitApplication()}>
-              Enviar aplicación
-            </ButtonCommon>
-          ) : (
-            <span className={styles.applicationSent}>Enviada al gerente</span>
+        <>
+          {paymentApplication.items.length > 0 && (
+            <div className={styles.applicationItems} aria-label="Pagos de la aplicación">
+              {paymentApplication.items.map(item => {
+                const credit = credits.find(candidate => candidate.id === item.creditNumber);
+                return (
+                  <article className={styles.applicationItem} key={item.id}>
+                    <div>
+                      <span>Pago recibido</span>
+                      <strong>{formatCurrency(item.amount)}</strong>
+                      {credit && <small>{credit.name} · {credit.id}</small>}
+                    </div>
+                    {paymentApplication.status === 'draft' && credit && (
+                      <div className={styles.applicationItemActions}>
+                        <ButtonCommon
+                          type="button"
+                          variant="ghost"
+                          onClick={() => onEditApplicationItem(credit, item)}
+                        >
+                          Editar
+                        </ButtonCommon>
+                        <button
+                          type="button"
+                          className={styles.removeButton}
+                          onClick={() => void onRemoveApplicationItem(item.id)}
+                        >
+                          Eliminar
+                        </button>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
           )}
-        </section>
+          <section className={styles.applicationBar} aria-label="Aplicación de pagos del día">
+            <div>
+              <strong>{formatCurrency(applicationTotal)}</strong>
+              <span>{paymentApplication.items.length} pagos por enviar</span>
+            </div>
+            {paymentApplication.status === 'draft' ? (
+              <ButtonCommon type="button" variant="primary" onClick={() => void onSubmitApplication()}>
+                Revisar
+              </ButtonCommon>
+            ) : (
+              <span className={styles.applicationSent}>Enviada al gerente</span>
+            )}
+          </section>
+        </>
       )}
 
       <section className={styles.cards} aria-label="Créditos de clientes">

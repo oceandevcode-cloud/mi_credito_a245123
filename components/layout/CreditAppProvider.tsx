@@ -50,6 +50,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [remotePayments, setRemotePayments] = useState<Payment[] | null>(null);
   const [remotePromoters, setRemotePromoters] = useState<Promoter[] | null>(null);
   const [currentEmployee, setCurrentEmployee] = useState<{ id: string; name: string; branch: string } | null>(null);
+  const [paymentEditingItem, setPaymentEditingItem] = useState<PaymentApplicationItem | null>(null);
   const [paymentApplication, setPaymentApplication] = useState<PaymentApplication | null>(null);
   const [roleResolved, setRoleResolved] = useState(false);
   const [catalog, setCatalog] = useState<{ products: CreditAppContextValue['products']; banks: string[]; holidays: string[] }>({
@@ -162,7 +163,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
 
       const { data: items } = await client
         .from('payment_application_items')
-        .select('id,application_id,credit_id,amount,payment_date')
+        .select('id,application_id,credit_id,amount,payment_date,credits(credit_number)')
         .eq('application_id', application.id)
         .order('created_at');
 
@@ -174,6 +175,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
           id: item.id,
           applicationId: item.application_id,
           creditId: item.credit_id,
+          creditNumber: item.credits?.[0]?.credit_number ?? '',
           amount: Number(item.amount),
           date: item.payment_date,
         })),
@@ -453,16 +455,25 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   }
 
   function openPaymentDialog(credit: Credit) {
+    setPaymentEditingItem(null);
+    setPaymentTarget(credit);
+    setNoticeState(null);
+  }
+
+  function openPaymentApplicationEditor(credit: Credit, item: PaymentApplicationItem) {
+    setPaymentEditingItem(item);
     setPaymentTarget(credit);
     setNoticeState(null);
   }
 
   function closePaymentDialog() {
+    setPaymentEditingItem(null);
     setPaymentTarget(null);
   }
 
   function cancelPaymentDialog() {
     setNoticeState(null);
+    setPaymentEditingItem(null);
     setPaymentTarget(null);
   }
 
@@ -493,6 +504,29 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     if (paymentApplication?.status === 'submitted') {
       showError('Ya existe una aplicación enviada al gerente. Espera su revisión.');
       return false;
+    }
+
+    if (paymentEditingItem) {
+      const { error: updateError } = await client
+        .from('payment_application_items')
+        .update({ amount })
+        .eq('id', paymentEditingItem.id);
+
+      if (updateError) {
+        showError('No fue posible actualizar el pago.');
+        return false;
+      }
+
+      setPaymentApplication(previous => previous ? {
+        ...previous,
+        items: previous.items.map(item => (
+          item.id === paymentEditingItem.id ? { ...item, amount } : item
+        )),
+      } : previous);
+      setPaymentEditingItem(null);
+      setPaymentTarget(null);
+      showNotice('Pago actualizado en la aplicación.', 'success');
+      return true;
     }
 
     if (!applicationId) {
@@ -553,6 +587,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
           id: item.id,
           applicationId: item.application_id,
           creditId: item.credit_id,
+          creditNumber: currentCredit.id,
           amount: Number(item.amount),
           date: item.payment_date,
         },
@@ -560,6 +595,31 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     } : previous);
     setPaymentTarget(null);
     showNotice('Pago agregado a la aplicación del día.', 'success');
+    return true;
+  }
+
+  async function removePaymentApplicationItem(itemId: string): Promise<boolean> {
+    if (!paymentApplication || paymentApplication.status !== 'draft') {
+      showError('La aplicación ya fue enviada al gerente.');
+      return false;
+    }
+
+    const { error } = await createClient()
+      .from('payment_application_items')
+      .delete()
+      .eq('id', itemId)
+      .eq('application_id', paymentApplication.id);
+
+    if (error) {
+      showError('No fue posible eliminar el pago.');
+      return false;
+    }
+
+    setPaymentApplication(previous => previous ? {
+      ...previous,
+      items: previous.items.filter(item => item.id !== itemId),
+    } : previous);
+    showNotice('Pago eliminado de la aplicación.', 'success');
     return true;
   }
 
@@ -607,14 +667,17 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     promoters: sourcePromoters,
     notice,
     paymentTarget,
+    paymentEditingItem,
     paymentApplication,
     switchRole,
     createPromoter,
     activateCreditRequest,
     openPaymentDialog,
+    openPaymentApplicationEditor,
     closePaymentDialog,
     cancelPaymentDialog,
     registerPayment,
+    removePaymentApplicationItem,
     submitPaymentApplication,
   };
 

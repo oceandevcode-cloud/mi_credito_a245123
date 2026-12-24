@@ -22,6 +22,8 @@ export function PortfolioView() {
     openPaymentDialog,
     paymentApplication,
     submitPaymentApplication,
+    openPaymentApplicationEditor,
+    removePaymentApplicationItem,
   } = useCreditApp();
   const {
     searchQuery, statusFilter, advisorFilter, branchFilter,
@@ -91,6 +93,8 @@ export function PortfolioView() {
           onCollect={openPaymentDialog}
           paymentApplication={paymentApplication}
           onSubmitApplication={submitPaymentApplication}
+          onEditApplicationItem={openPaymentApplicationEditor}
+          onRemoveApplicationItem={removePaymentApplicationItem}
         />
       )}
     </>
