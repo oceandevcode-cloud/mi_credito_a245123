@@ -164,6 +164,7 @@ export function ExecutivePortfolioView({
           const status = getCreditStatus(credit, today);
           const isSettled = credit.balance <= 0;
           const canCollect = !paymentApplication || paymentApplication.status === 'draft';
+          const applicationItem = paymentApplication?.items.find(item => item.creditNumber === credit.id);
           const pendingAmount = getPendingAmount(credit);
 
           return (
@@ -188,7 +189,18 @@ export function ExecutivePortfolioView({
                   <span>Saldo actual</span>
                   <strong>{formatCurrency(credit.balance)}</strong>
                 </div>
-                {!isSettled && canCollect && (
+                {!isSettled && canCollect && applicationItem && (
+                  <ButtonCommon
+                    type="button"
+                    variant="ghost"
+                    icon="edit"
+                    className={styles.collectButton}
+                    onClick={() => onEditApplicationItem(credit, applicationItem)}
+                  >
+                    Editar
+                  </ButtonCommon>
+                )}
+                {!isSettled && canCollect && !applicationItem && (
                   <ButtonCommon
                     type="button"
                     variant="ghost"

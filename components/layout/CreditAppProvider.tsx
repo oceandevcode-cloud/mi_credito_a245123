@@ -512,11 +512,15 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
-    if (paymentEditingItem) {
+    const existingItem = paymentEditingItem
+      ?? paymentApplication?.items.find(item => item.creditNumber === currentCredit.id)
+      ?? null;
+
+    if (existingItem) {
       const { error: updateError } = await client
         .from('payment_application_items')
         .update({ amount })
-        .eq('id', paymentEditingItem.id);
+        .eq('id', existingItem.id);
 
       if (updateError) {
         showError('No fue posible actualizar el pago.');
@@ -526,7 +530,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       setPaymentApplication(previous => previous ? {
         ...previous,
         items: previous.items.map(item => (
-          item.id === paymentEditingItem.id ? { ...item, amount } : item
+          item.id === existingItem.id ? { ...item, amount } : item
         )),
       } : previous);
       setPaymentEditingItem(null);
