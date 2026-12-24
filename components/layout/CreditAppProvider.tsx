@@ -608,7 +608,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       ...previous,
       items: [...previous.items, newItem],
     } : {
-      id: applicationId,
+      id: applicationId!,
       status: 'draft',
       items: [newItem],
     });
