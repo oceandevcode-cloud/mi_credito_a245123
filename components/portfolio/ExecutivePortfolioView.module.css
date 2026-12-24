@@ -355,10 +355,6 @@
   margin-top: 14px;
 }
 
-.cardBottomCollected {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-}
-
 .cardBottom div {
   display: grid;
   gap: 3px;

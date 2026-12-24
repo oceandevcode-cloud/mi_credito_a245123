@@ -179,7 +179,7 @@ export function ExecutivePortfolioView({
                   {isSettled ? 'Cobrado' : status === 'overdue' ? 'Vencido' : 'Pendiente'}
                 </span>
               </div>
-              <div className={`${styles.cardBottom} ${applicationItem ? styles.cardBottomCollected : ''}`}>
+              <div className={styles.cardBottom}>
                 <div>
                   <span>Pago moda</span>
                   <strong>{formatCurrency(pendingAmount)}</strong>
@@ -188,12 +188,6 @@ export function ExecutivePortfolioView({
                   <span>Saldo actual</span>
                   <strong>{formatCurrency(credit.balance)}</strong>
                 </div>
-                {applicationItem && (
-                  <div>
-                    <span>Recaudado</span>
-                    <strong>{formatCurrency(applicationItem.amount)}</strong>
-                  </div>
-                )}
                 {!isSettled && canCollect && applicationItem && (
                   <ButtonCommon
                     type="button"
@@ -202,7 +196,7 @@ export function ExecutivePortfolioView({
                     className={styles.collectButton}
                     onClick={() => onEditApplicationItem(credit, applicationItem)}
                   >
-                    Editar
+                    Editar · {formatCurrency(applicationItem.amount)}
                   </ButtonCommon>
                 )}
                 {!isSettled && canCollect && !applicationItem && (
