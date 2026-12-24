@@ -40,7 +40,7 @@ export interface CreditAppContextValue {
   openPaymentDialog: (credit: Credit) => void;
   closePaymentDialog: () => void;
   cancelPaymentDialog: () => void;
-  registerPayment: (input: PaymentInput) => boolean;
+  registerPayment: (input: PaymentInput) => Promise<boolean>;
 }
 
 export const CreditAppContext = createContext<CreditAppContextValue | null>(null);

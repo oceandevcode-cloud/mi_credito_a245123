@@ -14,10 +14,8 @@ import {
   activateCredit,
   creditsForScope,
   filterByScope,
-  getNextPaymentNumber,
   getPendingAmount,
   isBusinessDay,
-  nextPaymentDate,
 } from '@/utils/credits/credit';
 import {
   getFirstPromoterError,
@@ -43,7 +41,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [remoteCredits, setRemoteCredits] = useState<Credit[] | null>(null);
   const [remotePayments, setRemotePayments] = useState<Payment[] | null>(null);
   const [remotePromoters, setRemotePromoters] = useState<Promoter[] | null>(null);
-  const [currentEmployee, setCurrentEmployee] = useState<{ name: string; branch: string } | null>(null);
+  const [currentEmployee, setCurrentEmployee] = useState<{ id: string; name: string; branch: string } | null>(null);
   const [roleResolved, setRoleResolved] = useState(false);
   const [catalog, setCatalog] = useState<{ products: CreditAppContextValue['products']; banks: string[]; holidays: string[] }>({
     products: [],
@@ -99,7 +97,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
 
       const { data: employee, error: employeeError } = await client
         .from('employees')
-        .select('name,branch_id')
+        .select('id,name,branch_id')
         .eq('app_user_id', user.id)
         .eq('active', true)
         .maybeSingle();
@@ -118,6 +116,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       if (cancelled) return;
       setRoleId('promoter');
       setCurrentEmployee({
+        id: employee.id,
         name: employee.name,
         branch: branch?.name ?? '',
       });
@@ -410,7 +409,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     setPaymentTarget(null);
   }
 
-  function registerPayment(input: PaymentInput): boolean {
+  async function registerPayment(input: PaymentInput): Promise<boolean> {
     if (!paymentTarget) return false;
 
     if (!isBusinessDay(input.date, catalog.holidays)) {
@@ -426,42 +425,39 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       return false;
     }
 
-    const balance = Math.round((currentCredit.balance - amount) * 100) / 100;
-    const remainingAmount = Math.round((pendingAmount - amount) * 100) / 100;
-    const productPlan = catalog.products.find(product => product.name === currentCredit.product);
-    const dueDate =
-      remainingAmount === 0 && currentCredit.dueDate
-          ? nextPaymentDate(currentCredit.dueDate, productPlan?.intervalDays ?? 1, catalog.holidays)
-        : currentCredit.dueDate;
+    if (!currentEmployee?.id) {
+      showError('No se encontró el ejecutivo que registra la aplicación.');
+      return false;
+    }
 
-    const installmentNumber =
-      currentCredit.paymentNumber ??
-      payments.filter(payment => payment.creditId === currentCredit.id).length + 1;
-    const payment: Payment = {
-      id: `PAY-${String(payments.length + 1).padStart(3, '0')}`,
-      creditId: currentCredit.id,
-      clientName: currentCredit.name,
-      date: input.date,
-      dueDate: currentCredit.dueDate ?? undefined,
-      installmentNumber,
-      advisor: currentCredit.promoter,
-      amount,
-      method: input.method,
-    };
+    const client = createClient();
+    const { data: creditRow, error: creditError } = await client
+      .from('credits')
+      .select('id')
+      .eq('credit_number', currentCredit.id)
+      .maybeSingle();
 
-    dispatch({
-      type: 'payment/registered',
-      payload: {
-        creditId: currentCredit.id,
-        balance,
-        dueDate,
-        remainingInstallment: remainingAmount || currentCredit.installment,
-        paymentNumber: getNextPaymentNumber(currentCredit, amount),
-        payment,
-      },
-    });
+    if (creditError || !creditRow) {
+      showError('No se encontró el crédito en Supabase.');
+      return false;
+    }
+
+    const { error: applicationError } = await client
+      .from('payment_applications')
+      .insert({
+        credit_id: creditRow.id,
+        employee_id: currentEmployee.id,
+        amount,
+        payment_date: input.date,
+      });
+
+    if (applicationError) {
+      showError('No fue posible enviar la aplicación de pago.');
+      return false;
+    }
+
     setPaymentTarget(null);
-    showNotice('Pago registrado. El saldo del crédito se actualizó.', 'success');
+    showNotice('Aplicación de pago enviada al gerente.', 'success');
     return true;
   }
 

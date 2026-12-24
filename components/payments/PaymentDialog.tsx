@@ -55,7 +55,7 @@ export function PaymentDialog() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
 
-    registerPayment({
+    void registerPayment({
       date: today,
       amount: Number(formData.get('amount')),
       method: 'Efectivo',
