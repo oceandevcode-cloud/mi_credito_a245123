@@ -11,7 +11,7 @@ export default function LoginPage() {
   const [employeeNumber, setEmployeeNumber] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const touchPointerHandled = useRef(false);
+  const pointerHandled = useRef(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -81,12 +81,12 @@ export default function LoginPage() {
             onPointerDown={event => {
               event.preventDefault();
               event.stopPropagation();
-              touchPointerHandled.current = event.pointerType === 'touch';
+              pointerHandled.current = true;
               togglePasswordVisibility();
             }}
             onClick={event => {
-              if (touchPointerHandled.current) {
-                touchPointerHandled.current = false;
+              if (pointerHandled.current) {
+                pointerHandled.current = false;
                 return;
               }
               // Keep keyboard activation accessible without toggling pointer input twice.
