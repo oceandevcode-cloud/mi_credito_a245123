@@ -97,7 +97,9 @@ export function Sidebar({ navigationItems, isMenuOpen, onToggleMenu, onCloseMenu
             </li>
           ))}
         </ul>
-        <SidebarProfile />
+        <div className={styles.profileWrapper}>
+          <SidebarProfile />
+        </div>
       </nav>
     </aside>
   );

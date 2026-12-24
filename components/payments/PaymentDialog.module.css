@@ -1,10 +1,10 @@
 .dialog {
   position: fixed;
   right: 0;
-  bottom: 0;
+  bottom: var(--keyboard-offset, 0px);
   left: 0;
   width: min(620px, 100%);
-  max-height: min(640px, calc(100dvh - 12px));
+  max-height: min(640px, var(--sheet-height, calc(100dvh - 12px)));
   margin: 0 auto;
   padding: 0;
   overflow-y: auto;

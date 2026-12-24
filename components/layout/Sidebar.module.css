@@ -184,35 +184,75 @@
   }
 
   .menuToggle {
-    display: grid;
+    display: none;
   }
 
   .nav {
-    position: absolute;
-    top: 100%;
-    right: 12px;
-    left: 12px;
-    display: none;
-    max-height: calc(100dvh - 90px);
-    margin: 0;
-    padding: 12px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
-    background: #14120f;
-    box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.8);
-  }
-
-  .nav.menuOpen {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
     display: block;
+    max-height: none;
+    margin: 0;
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    background: #ffffff;
+    box-shadow: 0 -8px 24px rgba(16, 40, 29, 0.12);
   }
 
   .navLabel {
-    margin-bottom: 8px;
+    display: none;
   }
 
   .navList {
-    margin-bottom: var(--space-2);
+    display: flex;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .navList li {
+    flex: 1 0 64px;
+  }
+
+  .navLink {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 56px;
+    padding: 5px 4px;
+    border-radius: 10px;
+    color: #7b8a80;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .navLink svg {
+    color: #87968b;
+  }
+
+  .navLink[aria-current='page'] {
+    background: #edf4ee;
+    color: var(--color-leaf);
+  }
+
+  .navLink[aria-current='page']::before {
+    top: auto;
+    right: 22%;
+    bottom: 0;
+    left: 22%;
+    width: auto;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .navLink[aria-current='page'] svg {
+    color: var(--color-leaf);
+  }
+
+  .profileWrapper {
+    display: none;
   }
 }

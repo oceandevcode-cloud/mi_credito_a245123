@@ -18,11 +18,33 @@ export function PaymentDialog() {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
+    const viewport = window.visualViewport;
+    const syncViewport = () => {
+      if (!viewport) return;
+      const keyboardOffset = Math.max(
+        0,
+        window.innerHeight - viewport.height - viewport.offsetTop,
+      );
+      dialog.style.setProperty('--keyboard-offset', `${keyboardOffset}px`);
+      dialog.style.setProperty('--sheet-height', `${Math.max(0, viewport.height - 12)}px`);
+    };
+
     if (paymentTarget && !dialog.open) {
       dialog.showModal();
       dialog.querySelector<HTMLInputElement>('input[name="amount"]')?.focus();
     }
     if (!paymentTarget && dialog.open) dialog.close();
+
+    syncViewport();
+    viewport?.addEventListener('resize', syncViewport);
+    viewport?.addEventListener('scroll', syncViewport);
+    window.addEventListener('resize', syncViewport);
+
+    return () => {
+      viewport?.removeEventListener('resize', syncViewport);
+      viewport?.removeEventListener('scroll', syncViewport);
+      window.removeEventListener('resize', syncViewport);
+    };
   }, [paymentTarget]);
 
   const pendingAmount = paymentTarget ? getPendingAmount(paymentTarget) : 0;
