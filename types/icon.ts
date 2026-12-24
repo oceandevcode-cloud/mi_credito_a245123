@@ -13,6 +13,8 @@ export type IconName =
   | 'plus'
   | 'menu'
   | 'close'
+  | 'edit'
+  | 'trash'
   | 'chevronDown'
   | 'chevronRight'
   | 'user'

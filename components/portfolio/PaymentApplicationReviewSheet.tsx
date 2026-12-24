@@ -49,6 +49,11 @@ export function PaymentApplicationReviewSheet({
       .toUpperCase();
   }
 
+  async function handleRemove(itemId: string) {
+    const removed = await onRemove(itemId);
+    if (removed && application.items.length === 1) onClose();
+  }
+
   return (
     <div className={styles.viewport} onClick={handleBackdropClick}>
       <section className={styles.sheet} role="dialog" aria-modal="true" aria-labelledby="application-review-title">
@@ -92,12 +97,12 @@ export function PaymentApplicationReviewSheet({
                   <time dateTime={item.date}>{formatMediumDate(item.date)}</time>
                   <div className={styles.itemActions}>
                     {credit && (
-                      <ButtonCommon type="button" variant="ghost" onClick={() => onEdit(credit, item)}>
+                      <ButtonCommon type="button" variant="ghost" icon="edit" onClick={() => onEdit(credit, item)}>
                         Editar
                       </ButtonCommon>
                     )}
-                    <button type="button" className={styles.remove} onClick={() => void onRemove(item.id)} aria-label="Eliminar pago">
-                      <span aria-hidden="true">⌫</span>
+                    <button type="button" className={styles.remove} onClick={() => void handleRemove(item.id)} aria-label="Eliminar pago">
+                      <IconCommon name="trash" size={19} />
                     </button>
                   </div>
                 </div>
