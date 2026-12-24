@@ -34,9 +34,16 @@
   height: 48px;
   padding: 0;
   border: 0;
-  background: transparent;
+  border-radius: 50%;
+  background: #e5efe8;
   color: var(--color-leaf);
   cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.back:hover {
+  background: #d5e7dc;
+  transform: translateX(-2px);
 }
 
 .headerSummary {
