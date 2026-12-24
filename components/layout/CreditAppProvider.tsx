@@ -61,6 +61,12 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [catalogResolved, setCatalogResolved] = useState(false);
 
   useEffect(() => {
+    if (!noticeState) return;
+    const timeout = window.setTimeout(() => setNoticeState(null), 3500);
+    return () => window.clearTimeout(timeout);
+  }, [noticeState]);
+
+  useEffect(() => {
     let cancelled = false;
 
     async function loadCurrentRole() {
