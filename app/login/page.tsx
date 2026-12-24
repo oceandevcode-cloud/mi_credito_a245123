@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useRef, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { signInWithEmployeeNumber } from '@/lib/auth/employeeLogin';
@@ -11,7 +11,6 @@ export default function LoginPage() {
   const [employeeNumber, setEmployeeNumber] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const pointerHandled = useRef(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -78,19 +77,18 @@ export default function LoginPage() {
             type="button"
             aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
             aria-pressed={showPassword}
-            onPointerDown={event => {
+            onTouchStart={event => {
               event.preventDefault();
               event.stopPropagation();
-              pointerHandled.current = true;
               togglePasswordVisibility();
             }}
-            onClick={event => {
-              if (pointerHandled.current) {
-                pointerHandled.current = false;
-                return;
-              }
-              // Keep keyboard activation accessible without toggling pointer input twice.
-              if (event.detail === 0) {
+            onMouseDown={event => {
+              event.preventDefault();
+              togglePasswordVisibility();
+            }}
+            onKeyDown={event => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
                 togglePasswordVisibility();
               }
             }}
