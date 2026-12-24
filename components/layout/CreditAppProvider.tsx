@@ -541,7 +541,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       } : previous);
       setPaymentEditingItem(null);
       setPaymentTarget(null);
-      showNotice('Pago actualizado en la aplicación.', 'success');
+      setNoticeState(null);
       return true;
     }
 

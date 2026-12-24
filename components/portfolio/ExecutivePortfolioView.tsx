@@ -79,7 +79,6 @@ export function ExecutivePortfolioView({
         credits={credits}
         onClose={() => setReviewOpen(false)}
         onEdit={(credit, item) => {
-          setReviewOpen(false);
           onEditApplicationItem(credit, item);
         }}
         onRemove={onRemoveApplicationItem}
