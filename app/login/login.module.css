@@ -1,8 +1,11 @@
 .page {
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 32px 20px;
+  padding: 32px 25px;
   background:
     radial-gradient(circle at 50% 0%, rgba(240, 180, 74, 0.08), transparent 36%),
     #faf8f2;
@@ -10,6 +13,8 @@
 
 .card {
   width: min(100%, 560px);
+  min-width: 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   padding: 42px 54px 28px;
@@ -225,8 +230,13 @@
 }
 
 @media (max-width: 520px) {
+  .page {
+    padding: 24px 25px;
+  }
+
   .card {
-    padding: 28px 8px 20px;
+    width: 100%;
+    padding: 24px 0 18px;
   }
 
   .subtitle {
