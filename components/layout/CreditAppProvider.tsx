@@ -42,6 +42,68 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [paymentTarget, setPaymentTarget] = useState<Credit | null>(null);
   const [remoteCredits, setRemoteCredits] = useState<Credit[] | null>(null);
   const [remotePromoters, setRemotePromoters] = useState<Promoter[] | null>(null);
+  const [currentEmployee, setCurrentEmployee] = useState<{ name: string; branch: string } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadCurrentRole() {
+      const client = createClient();
+      const { data: { user } } = await client.auth.getUser();
+      if (!user) return;
+
+      const { data: appUser, error: appUserError } = await client
+        .from('app_users')
+        .select('role_id')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      if (cancelled || appUserError || !appUser) return;
+
+      const { data: roleRow, error: roleError } = await client
+        .from('roles')
+        .select('code')
+        .eq('id', appUser.role_id)
+        .maybeSingle();
+
+      if (cancelled || roleError || !roleRow) return;
+
+      if (roleRow.code === ROLE_CODES.MANAGER) {
+        setRoleId(ROLE_CODES.MANAGER);
+        setCurrentEmployee(null);
+        return;
+      }
+
+      if (roleRow.code !== ROLE_CODES.EXECUTIVE) return;
+
+      const { data: employee, error: employeeError } = await client
+        .from('employees')
+        .select('name,branch_id')
+        .eq('app_user_id', user.id)
+        .eq('active', true)
+        .maybeSingle();
+
+      if (cancelled || employeeError || !employee) return;
+
+      const { data: branch } = await client
+        .from('branches')
+        .select('name')
+        .eq('id', employee.branch_id)
+        .maybeSingle();
+
+      if (cancelled) return;
+      setRoleId('promoter');
+      setCurrentEmployee({
+        name: employee.name,
+        branch: branch?.name ?? '',
+      });
+    }
+
+    void loadCurrentRole();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -151,13 +213,20 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     };
   }, []);
 
-  const role = ROLES[roleId];
+  const role = roleId === 'promoter' && currentEmployee
+    ? {
+        ...ROLES.promoter,
+        scope: {
+          type: 'promoter' as const,
+          promoterName: currentEmployee.name,
+          bank: currentEmployee.branch,
+        },
+      }
+    : ROLES[roleId];
   const sourceCredits = remoteCredits ?? store.clients;
   const sourcePromoters = remotePromoters ?? store.promoters;
-  const { active: portfolio, requests } = remoteCredits
-    ? { active: sourceCredits, requests: [] as Credit[] }
-    : creditsForScope(sourceCredits, role.scope);
-  const clients = remoteCredits ? sourceCredits : filterByScope(sourceCredits, role.scope);
+  const { active: portfolio, requests } = creditsForScope(sourceCredits, role.scope);
+  const clients = filterByScope(sourceCredits, role.scope);
   const visibleClientIds = new Set(clients.map(client => client.id));
   const payments = store.payments.filter(payment => visibleClientIds.has(payment.creditId));
   const notice = noticeState && noticeState.pathname === pathname ? noticeState : null;
