@@ -63,13 +63,6 @@ export function PaymentApplicationReviewSheet({
           <div>
             <h2 id="application-review-title">Aplicación</h2>
           </div>
-          <div className={styles.headerSummary} aria-label="Resumen de aplicación">
-            <div className={styles.headerAmount}>
-              <span>Monto total</span>
-              <strong>{formatCurrency(total)}</strong>
-            </div>
-            <span>{application.items.length} pagos</span>
-          </div>
         </header>
 
         <div className={styles.detailHeader}>
@@ -111,8 +104,9 @@ export function PaymentApplicationReviewSheet({
 
         <div className={styles.footer}>
           <ButtonCommon type="button" variant="primary" icon="send" disabled={isSubmitting} onClick={() => void handleSubmit()}>
-            {isSubmitting ? 'Enviando…' : 'Enviar aplicación'}
-            {!isSubmitting && ` · ${formatCurrency(total)}`}
+            {isSubmitting
+              ? 'Enviando…'
+              : `Enviar · ${formatCurrency(total)} (${application.items.length} pagos)`}
           </ButtonCommon>
         </div>
       </section>
