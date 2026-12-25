@@ -178,7 +178,9 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .from('payment_applications')
         .select('id,status')
         .eq('employee_id', currentEmployee.id)
-        .eq('status', 'submitted')
+        .in('status', ['submitted', 'rejected'])
+        .order('created_at', { ascending: false })
+        .limit(1)
         .maybeSingle();
 
       if (cancelled) return;
@@ -203,7 +205,9 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
 
       setPaymentApplication({
         id: application.id,
-        status: application.status,
+        // A rejected application is returned to the executive as an editable
+        // draft. The rejected record remains in Supabase as history.
+        status: application.status === 'rejected' ? 'draft' : application.status,
         items: (items ?? []).map(item => ({
           id: item.id,
           applicationId: item.application_id,
