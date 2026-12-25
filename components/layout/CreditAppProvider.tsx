@@ -54,7 +54,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const [remoteCredits, setRemoteCredits] = useState<Credit[] | null>(null);
   const [remotePayments, setRemotePayments] = useState<Payment[] | null>(null);
   const [remotePromoters, setRemotePromoters] = useState<Promoter[] | null>(null);
-  const [currentEmployee, setCurrentEmployee] = useState<{ id: string; name: string; branch: string } | null>(null);
+  const [currentEmployee, setCurrentEmployee] = useState<{ id: string; name: string; employeeNumber: string; branch: string } | null>(null);
   const [paymentEditingItem, setPaymentEditingItem] = useState<PaymentApplicationItem | null>(null);
   const [paymentApplication, setPaymentApplication] = useState<PaymentApplication | null>(null);
   const [paymentApplicationResolved, setPaymentApplicationResolved] = useState(false);
@@ -119,7 +119,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
 
       const { data: employee, error: employeeError } = await client
         .from('employees')
-        .select('id,name,branch_id')
+        .select('id,name,employee_number,branch_id')
         .eq('app_user_id', user.id)
         .eq('active', true)
         .maybeSingle();
@@ -141,6 +141,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
       setCurrentEmployee({
         id: employee.id,
         name: employee.name,
+        employeeNumber: employee.employee_number,
         branch: branch?.name ?? '',
       });
       setRoleResolved(true);
@@ -686,6 +687,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
   const contextValue: CreditAppContextValue = {
     roleId,
     role,
+    employeeNumber: currentEmployee?.employeeNumber ?? null,
     today: new Date().toISOString().slice(0, 10),
     products: catalog.products,
     banks: catalog.banks,

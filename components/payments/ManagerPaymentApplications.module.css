@@ -125,6 +125,7 @@
 
 .listHeader strong {
   font-size: 17px;
+  text-transform: uppercase;
 }
 
 .listHeader span {
@@ -254,7 +255,7 @@
 .itemHeader,
 .paymentItem {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 110px;
+  grid-template-columns: minmax(0, 1fr) 110px;
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
@@ -413,7 +414,7 @@
 
   .itemHeader,
   .paymentItem {
-    grid-template-columns: 25px minmax(0, 1fr) 82px;
+    grid-template-columns: minmax(0, 1fr) 82px;
     gap: 8px;
     padding-right: 12px;
     padding-left: 12px;

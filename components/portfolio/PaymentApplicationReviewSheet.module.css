@@ -39,6 +39,13 @@
   font-size: 21px;
 }
 
+.employeeNumber {
+  display: block;
+  margin-top: 2px;
+  color: #7b857e;
+  font-size: 12px;
+}
+
 .back {
   display: grid;
   place-items: center;

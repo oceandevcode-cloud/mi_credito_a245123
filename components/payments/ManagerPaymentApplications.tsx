@@ -19,6 +19,7 @@ interface ApplicationItem {
 interface PaymentApplicationRow {
   id: string;
   employeeName: string;
+  employeeNumber: string;
   submittedAt: string | null;
   status: 'submitted' | 'accepted' | 'rejected';
   items: ApplicationItem[];
@@ -58,7 +59,7 @@ export function ManagerPaymentApplications() {
       .order('created_at');
     const creditIds = (items ?? []).map(item => item.credit_id);
     const [{ data: employees }, { data: creditRows }] = await Promise.all([
-      client.from('employees').select('id,name').in('id', employeeIds),
+      client.from('employees').select('id,name,employee_number').in('id', employeeIds),
       client.from('credits').select('id,credit_number').in('id', creditIds),
     ]);
     const creditNumbers = new Map((creditRows ?? []).map(credit => [credit.id, credit.credit_number]));
@@ -92,6 +93,7 @@ export function ManagerPaymentApplications() {
     const nextApplications = rows.map(row => ({
       id: row.id,
       employeeName: employeeNames.get(row.employee_id) ?? 'Ejecutivo',
+      employeeNumber: employees?.find(employee => employee.id === row.employee_id)?.employee_number ?? '',
       submittedAt: row.submitted_at,
       status: row.status as PaymentApplicationRow['status'],
       items: itemsByApplication.get(row.id) ?? [],
@@ -210,7 +212,9 @@ export function ManagerPaymentApplications() {
                       <span className={styles.avatar}>{application.employeeName.slice(0, 1).toUpperCase()}</span>
                       <span className={styles.executiveIdentity}>
                         <strong>{application.employeeName}</strong>
-                        <small>{application.items.length} créditos</small>
+                        <small>
+                          {application.employeeNumber || 'Sin número'} · {application.items.length} {application.items.length === 1 ? 'pago' : 'pagos'}
+                        </small>
                       </span>
                       <span className={styles.chevron}>›</span>
                     </span>
@@ -245,14 +249,12 @@ export function ManagerPaymentApplications() {
               </header>
 
               <div className={styles.itemHeader}>
-                <span>#</span>
                 <span>Cliente / Crédito</span>
                 <span>Pago</span>
               </div>
               <div className={styles.paymentList}>
-                {selectedApplication.items.map((item, index) => (
+                {selectedApplication.items.map(item => (
                   <div className={styles.paymentItem} key={item.id}>
-                    <span className={styles.itemNumber}>{String(index + 1).padStart(2, '0')}</span>
                     <span className={styles.clientInfo}>
                       <strong>{item.clientName}</strong>
                       <small>{item.creditNumber} · {item.productName}</small>
@@ -268,7 +270,7 @@ export function ManagerPaymentApplications() {
                   <div className={styles.actions}>
                     <ButtonCommon
                       type="button"
-                      variant="ghost"
+                      variant="secondary"
                       disabled={busyId === selectedApplication.id}
                       onClick={() => void reviewApplication('rejected')}
                     >

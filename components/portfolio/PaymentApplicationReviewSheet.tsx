@@ -3,6 +3,7 @@
 import { useLayoutEffect, useState, type MouseEvent } from 'react';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
+import { useCreditApp } from '@/hooks/common/useCreditApp';
 import type { Credit, PaymentApplication } from '@/types/credit';
 import { formatCurrency } from '@/utils/common/formatCurrency';
 import styles from '@/components/portfolio/PaymentApplicationReviewSheet.module.css';
@@ -24,6 +25,7 @@ export function PaymentApplicationReviewSheet({
   onRemove,
   onSubmit,
 }: PaymentApplicationReviewSheetProps) {
+  const { employeeNumber } = useCreditApp();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const total = application.items.reduce((sum, item) => sum + item.amount, 0);
 
@@ -77,6 +79,7 @@ export function PaymentApplicationReviewSheet({
         </button>
         <div>
           <h2 id="application-review-title">Aplicación</h2>
+          {employeeNumber && <small className={styles.employeeNumber}>Ejecutivo {employeeNumber}</small>}
         </div>
         <div className={styles.headerSummary} aria-label="Monto total">
           <div className={styles.headerAmount}>

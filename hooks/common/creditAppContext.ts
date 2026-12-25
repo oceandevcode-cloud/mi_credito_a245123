@@ -21,6 +21,7 @@ export interface Notice {
 export interface CreditAppContextValue {
   roleId: RoleId;
   role: Role;
+  employeeNumber: string | null;
   today: string;
   products: CreditProduct[];
   banks: string[];
