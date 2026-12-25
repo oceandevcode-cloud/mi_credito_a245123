@@ -107,7 +107,7 @@
 .workspace {
   display: grid;
   grid-template-columns: minmax(230px, 268px) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 20px;
 }
 
@@ -222,6 +222,8 @@
 
 .detail {
   min-width: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
 }
 
 .detailHeader {
@@ -281,7 +283,7 @@
 }
 
 .paymentList {
-  max-height: min(55vh, 520px);
+  max-height: min(42vh, 400px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
