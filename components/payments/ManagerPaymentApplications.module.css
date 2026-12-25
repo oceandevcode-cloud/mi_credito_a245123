@@ -274,7 +274,7 @@
   grid-template-columns: minmax(210px, 1fr) 110px 110px 92px;
   align-items: center;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 9px 16px;
 }
 
 .itemHeader {
@@ -288,7 +288,7 @@
 }
 
 .paymentItem {
-  min-height: 78px;
+  min-height: 54px;
   border-bottom: 1px solid #e8e8e1;
 }
 
