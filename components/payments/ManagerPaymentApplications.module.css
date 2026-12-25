@@ -241,19 +241,19 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  padding: 28px 22px 24px;
+  padding: 20px 20px 18px;
 }
 
 .detailHeader h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 23px;
 }
 
 .detailHeader p {
-  margin: 7px 0 0;
+  margin: 5px 0 0;
   color: #85877e;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .detailTotal {
@@ -265,7 +265,7 @@
 .detailTotal strong {
   color: #236448;
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 30px;
 }
 
 .itemHeader,
