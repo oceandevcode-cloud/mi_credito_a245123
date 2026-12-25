@@ -152,13 +152,7 @@ export function ManagerPaymentApplications() {
 
   return (
     <section className={styles.section} aria-labelledby="payment-approval-title">
-      <header className={styles.pageHeader}>
-        <div className={styles.pendingSummary}>
-          <span>Por autorizar</span>
-          <strong>{formatCurrency(pendingTotal)}</strong>
-        </div>
-      </header>
-
+      <div className={styles.topBar}>
       <div className={styles.tabs} role="tablist" aria-label="Control de cobranza">
         <button
           type="button"
@@ -184,6 +178,11 @@ export function ManagerPaymentApplications() {
         >
           Pagos aplicados
         </button>
+      </div>
+      <div className={styles.pendingSummary}>
+        <span>Por autorizar</span>
+        <strong>{formatCurrency(pendingTotal)}</strong>
+      </div>
       </div>
 
       {loading && <p className={styles.empty}>Cargando solicitudes…</p>}
