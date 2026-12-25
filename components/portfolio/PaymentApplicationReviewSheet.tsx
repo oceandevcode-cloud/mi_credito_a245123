@@ -11,6 +11,7 @@ import styles from '@/components/portfolio/PaymentApplicationReviewSheet.module.
 interface PaymentApplicationReviewSheetProps {
   application: PaymentApplication;
   credits: Credit[];
+  readOnly?: boolean;
   onClose: () => void;
   onEdit: (credit: Credit, item: PaymentApplication['items'][number]) => void;
   onRemove: (itemId: string) => Promise<boolean>;
@@ -20,6 +21,7 @@ interface PaymentApplicationReviewSheetProps {
 export function PaymentApplicationReviewSheet({
   application,
   credits,
+  readOnly = false,
   onClose,
   onEdit,
   onRemove,
@@ -109,16 +111,18 @@ export function PaymentApplicationReviewSheet({
                   <b>{formatCurrency(item.amount)}</b>
                 </div>
                 <div className={styles.itemBottom}>
-                  <div className={styles.itemActions}>
-                    <button type="button" className={styles.remove} onClick={() => void handleRemove(item.id)} aria-label="Eliminar pago">
-                      <IconCommon name="trash" size={19} />
-                    </button>
-                    {credit && (
-                      <ButtonCommon type="button" variant="ghost" icon="edit" onClick={() => onEdit(credit, item)}>
-                        Editar
-                      </ButtonCommon>
+                    {!readOnly && (
+                      <div className={styles.itemActions}>
+                        <button type="button" className={styles.remove} onClick={() => void handleRemove(item.id)} aria-label="Eliminar pago">
+                          <IconCommon name="trash" size={19} />
+                        </button>
+                        {credit && (
+                          <ButtonCommon type="button" variant="ghost" icon="edit" onClick={() => onEdit(credit, item)}>
+                            Editar
+                          </ButtonCommon>
+                        )}
+                      </div>
                     )}
-                  </div>
                 </div>
               </article>
             );
@@ -126,11 +130,18 @@ export function PaymentApplicationReviewSheet({
         </div>
 
         <div className={styles.footer}>
-          <ButtonCommon type="button" variant="primary" icon="send" disabled={isSubmitting} onClick={() => void handleSubmit()}>
-            {isSubmitting
-              ? 'Enviando…'
-              : `Enviar · ${formatCurrency(total)} (${application.items.length} pagos)`}
-          </ButtonCommon>
+          {readOnly ? (
+            <div className={styles.readOnlyStatus}>
+              <IconCommon name="clock" size={20} />
+              <span>Aplicación pendiente de aprobación</span>
+            </div>
+          ) : (
+            <ButtonCommon type="button" variant="primary" icon="send" disabled={isSubmitting} onClick={() => void handleSubmit()}>
+              {isSubmitting
+                ? 'Enviando…'
+                : `Enviar · ${formatCurrency(total)} (${application.items.length} pagos)`}
+            </ButtonCommon>
+          )}
         </div>
       </section>
     </div>

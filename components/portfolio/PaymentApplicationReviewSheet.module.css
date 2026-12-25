@@ -272,6 +272,19 @@
   color: #f0ca73;
 }
 
+.readOnlyStatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 58px;
+  border: 1px solid #c7a04d;
+  border-radius: 14px;
+  background: #0f4534;
+  color: #f0ca73;
+  font-weight: 700;
+}
+
 @media (max-width: 560px) {
   .sheet {
     padding: 0 0 100px;

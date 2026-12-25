@@ -21,6 +21,7 @@ export type IconName =
   | 'user'
   | 'users'
   | 'clock'
+  | 'eye'
   | 'alert'
   | 'check'
   | 'checkCircle'

@@ -75,6 +75,7 @@ export function ExecutivePortfolioView({
       <PaymentApplicationReviewSheet
         application={paymentApplication}
         credits={credits}
+        readOnly={paymentApplication.status === 'submitted'}
         onClose={() => setReviewOpen(false)}
         onEdit={(credit, item) => {
           onEditApplicationItem(credit, item);
@@ -164,6 +165,14 @@ export function ExecutivePortfolioView({
         <div className={styles.applicationSubmittedBar} role="status">
           <IconCommon name="clock" size={19} />
           <span>Aplicación pendiente de aprobación</span>
+          <ButtonCommon
+            type="button"
+            variant="ghost"
+            icon="eye"
+            onClick={() => setReviewOpen(true)}
+          >
+            Ver aplicación
+          </ButtonCommon>
         </div>
       )}
       <section className={styles.cards} aria-label="Créditos de clientes">
