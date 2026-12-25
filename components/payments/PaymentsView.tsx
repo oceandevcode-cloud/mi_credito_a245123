@@ -34,6 +34,10 @@ export function PaymentsView() {
   const [advisor, setAdvisor] = useState('');
   const [branch, setBranch] = useState('');
 
+  if (isAllScope) {
+    return <ManagerPaymentApplications />;
+  }
+
   const creditById = new Map(clients.map(credit => [credit.id, credit]));
   const movements = payments.map(payment => {
     const credit = creditById.get(payment.creditId);
@@ -59,7 +63,6 @@ export function PaymentsView() {
 
   return (
     <>
-    {isAllScope && <ManagerPaymentApplications />}
     <PanelCommon aria-label="Movimientos de cobranza" className={styles.panel}>
       <h1 className={styles.visuallyHidden}>{isAllScope ? 'Movimientos' : 'Mis cobros'}</h1>
       <PanelHeaderCommon

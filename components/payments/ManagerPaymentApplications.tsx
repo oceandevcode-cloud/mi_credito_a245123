@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import { formatCurrency } from '@/utils/common/formatCurrency';
@@ -21,6 +21,7 @@ interface PaymentApplicationRow {
   id: string;
   employeeName: string;
   submittedAt: string | null;
+  status: 'submitted' | 'accepted' | 'rejected';
   items: ApplicationItem[];
 }
 
@@ -28,14 +29,16 @@ export function ManagerPaymentApplications() {
   const [applications, setApplications] = useState<PaymentApplicationRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [tab, setTab] = useState<'pending' | 'history'>('pending');
+  const [query, setQuery] = useState('');
 
   async function loadApplications() {
     setLoading(true);
     const client = createClient();
     const { data: applicationRows } = await client
       .from('payment_applications')
-      .select('id,employee_id,submitted_at')
-      .eq('status', 'submitted')
+      .select('id,employee_id,submitted_at,status')
+      .in('status', ['submitted', 'accepted', 'rejected'])
       .order('submitted_at', { ascending: true });
 
     const rows = applicationRows ?? [];
@@ -86,6 +89,7 @@ export function ManagerPaymentApplications() {
       id: row.id,
       employeeName: employeeNames.get(row.employee_id) ?? 'Ejecutivo',
       submittedAt: row.submitted_at,
+      status: row.status,
       items: itemsByApplication.get(row.id) ?? [],
     })));
     setLoading(false);
@@ -94,6 +98,20 @@ export function ManagerPaymentApplications() {
   useEffect(() => {
     void loadApplications();
   }, []);
+
+  const visibleApplications = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return applications.filter(application => {
+      if (tab === 'pending' && application.status !== 'submitted') return false;
+      if (tab === 'history' && application.status === 'submitted') return false;
+      if (!normalizedQuery) return true;
+      return `${application.employeeName} ${application.items.map(item => `${item.clientName} ${item.creditNumber}`).join(' ')}`
+        .toLowerCase()
+        .includes(normalizedQuery);
+    });
+  }, [applications, query, tab]);
+
+  const pendingCount = applications.filter(application => application.status === 'submitted').length;
 
   async function reviewApplication(applicationId: string, status: 'accepted' | 'rejected') {
     setBusyId(applicationId);
@@ -117,24 +135,64 @@ export function ManagerPaymentApplications() {
 
   return (
     <section className={styles.section} aria-labelledby="payment-approval-title">
+      <div className={styles.breadcrumb}>Operación <span>/</span> Pagos</div>
       <div className={styles.sectionHeader}>
         <div>
-          <p className={styles.eyebrow}>Gerencia</p>
-          <h2 id="payment-approval-title">Aprobación de pagos</h2>
-          <p>Revisa las aplicaciones enviadas por los ejecutivos.</p>
+          <h1 id="payment-approval-title">Gestión de pagos</h1>
+          <p>Control y autorización de la cobranza.</p>
         </div>
-        <span className={styles.pendingCount}>{applications.length} pendientes</span>
+      </div>
+
+      <div className={styles.tabs} role="tablist" aria-label="Gestión de pagos">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'pending'}
+          className={tab === 'pending' ? styles.activeTab : undefined}
+          onClick={() => setTab('pending')}
+        >
+          Por autorizar <span>{pendingCount}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'history'}
+          className={tab === 'history' ? styles.activeTab : undefined}
+          onClick={() => setTab('history')}
+        >
+          Historial de pagos
+        </button>
+      </div>
+
+      <div className={styles.toolbar}>
+        <label className={styles.search}>
+          <IconCommon name="search" size={17} />
+          <span className={styles.visuallyHidden}>Buscar ejecutivo o cliente</span>
+          <input
+            type="search"
+            placeholder="Buscar ejecutivo o cliente"
+            value={query}
+            onChange={event => setQuery(event.target.value)}
+          />
+        </label>
+        <time dateTime={new Date().toISOString().slice(0, 10)}>
+          {formatMediumDate(new Date().toISOString().slice(0, 10))}
+        </time>
       </div>
 
       {loading && <p className={styles.empty}>Cargando aplicaciones…</p>}
-      {!loading && applications.length === 0 && (
+      {!loading && visibleApplications.length === 0 && (
         <div className={styles.empty}>
           <IconCommon name="checkCircle" size={24} />
-          <span>No hay aplicaciones pendientes de aprobación.</span>
+          <span>
+            {tab === 'pending'
+              ? 'No hay solicitudes pendientes de aprobación.'
+              : 'No hay pagos en el historial.'}
+          </span>
         </div>
       )}
       <div className={styles.list}>
-        {applications.map(application => {
+        {visibleApplications.map(application => {
           const total = application.items.reduce((sum, item) => sum + item.amount, 0);
           return (
             <article className={styles.card} key={application.id}>
@@ -146,6 +204,11 @@ export function ManagerPaymentApplications() {
                   </span>
                 </div>
                 <div className={styles.total}>
+                  {application.status !== 'submitted' && (
+                    <span className={application.status === 'accepted' ? styles.approved : styles.rejected}>
+                      {application.status === 'accepted' ? 'Aprobada' : 'Rechazada'}
+                    </span>
+                  )}
                   <small>Total</small>
                   <strong>{formatCurrency(total)}</strong>
                 </div>
@@ -164,24 +227,26 @@ export function ManagerPaymentApplications() {
                   </div>
                 ))}
               </div>
-              <div className={styles.actions}>
-                <ButtonCommon
-                  type="button"
-                  variant="ghost"
-                  disabled={busyId === application.id}
-                  onClick={() => void reviewApplication(application.id, 'rejected')}
-                >
-                  Rechazar
-                </ButtonCommon>
-                <ButtonCommon
-                  type="button"
-                  variant="primary"
-                  disabled={busyId === application.id}
-                  onClick={() => void reviewApplication(application.id, 'accepted')}
-                >
-                  Aprobar pagos
-                </ButtonCommon>
-              </div>
+              {application.status === 'submitted' && (
+                <div className={styles.actions}>
+                  <ButtonCommon
+                    type="button"
+                    variant="ghost"
+                    disabled={busyId === application.id}
+                    onClick={() => void reviewApplication(application.id, 'rejected')}
+                  >
+                    Rechazar
+                  </ButtonCommon>
+                  <ButtonCommon
+                    type="button"
+                    variant="primary"
+                    disabled={busyId === application.id}
+                    onClick={() => void reviewApplication(application.id, 'accepted')}
+                  >
+                    Aprobar pagos
+                  </ButtonCommon>
+                </div>
+              )}
             </article>
           );
         })}

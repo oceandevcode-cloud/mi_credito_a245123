@@ -6,6 +6,17 @@
   border: 1px solid #d8e3da;
   border-radius: 20px;
   background: #f7fbf8;
+  color: #173d31;
+}
+
+.breadcrumb {
+  color: #789087;
+  font-size: 13px;
+}
+
+.breadcrumb span {
+  margin: 0 7px;
+  color: #b5c2bb;
 }
 
 .sectionHeader {
@@ -24,11 +35,11 @@
   text-transform: uppercase;
 }
 
-.sectionHeader h2 {
+.sectionHeader h1 {
   margin: 0;
   color: #123d2f;
   font-family: var(--font-display);
-  font-size: 25px;
+  font-size: 30px;
 }
 
 .sectionHeader p {
@@ -37,13 +48,91 @@
   font-size: 14px;
 }
 
-.pendingCount {
-  padding: 8px 12px;
+.tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #d8e3da;
+}
+
+.tabs button {
+  position: relative;
+  padding: 10px 2px 13px;
+  border: 0;
+  background: transparent;
+  color: #71847b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs button span {
+  display: inline-grid;
+  min-width: 22px;
+  margin-left: 6px;
+  padding: 2px 6px;
   border-radius: 999px;
-  background: #f0ca73;
-  color: #604916;
-  font-size: 12px;
-  font-weight: 750;
+  background: #e6eee8;
+  color: #39745b;
+  font-size: 11px;
+}
+
+.tabs .activeTab {
+  color: #176e4e;
+}
+
+.tabs .activeTab::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #1b805a;
+  content: '';
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.toolbar time {
+  color: #657a70;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(360px, 100%);
+  padding: 10px 12px;
+  border: 1px solid #d5e2d9;
+  border-radius: 10px;
+  background: #fff;
+  color: #82958c;
+}
+
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #173d31;
+  font: inherit;
+  font-size: 13px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   white-space: nowrap;
 }
 
@@ -100,6 +189,20 @@
   font-size: 23px;
 }
 
+.approved,
+.rejected {
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.approved {
+  color: #198458;
+}
+
+.rejected {
+  color: #b04f4f;
+}
+
 .items {
   display: grid;
   gap: 8px;
@@ -152,8 +255,13 @@
     gap: 10px;
   }
 
-  .pendingCount {
-    align-self: flex-start;
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search {
+    width: 100%;
   }
 
   .actions {

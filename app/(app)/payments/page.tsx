@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PaymentsView } from '@/components/payments/PaymentsView';
 
 export const metadata: Metadata = {
-  title: 'Movimientos',
+  title: 'Aprobación de pagos',
 };
 
 export default function PaymentsPage() {
