@@ -199,10 +199,14 @@ export function ExecutivePortfolioView({
               <div className={styles.cardBottom}>
                 <div>
                   <span>Pago moda</span>
+                  <strong>{formatCurrency(credit.installment)}</strong>
+                </div>
+                <div>
+                  <span>Saldo pendiente</span>
                   <strong>{formatCurrency(pendingAmount)}</strong>
                 </div>
                 <div>
-                  <span>Saldo actual</span>
+                  <span>Cartera actual</span>
                   <strong>{formatCurrency(credit.balance)}</strong>
                 </div>
                 {!isSettled && canCollect && applicationItem && (

@@ -171,15 +171,16 @@ export function PortfolioTable({
             <th scope="col"><ManagerColumnLabel icon="calendar">Próximo pago</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="chart">Progreso</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="shieldCheck">Estatus</ManagerColumnLabel></th>
-            <th scope="col" className={styles.balanceHead}><ManagerColumnLabel icon="coins" end>Saldo actual</ManagerColumnLabel></th>
+             <th scope="col" className={styles.balanceHead}><ManagerColumnLabel icon="coins" end>Cartera actual</ManagerColumnLabel></th>
           </tr>
         ) : (
           <tr>
             <th scope="col">Cliente</th>
             <th scope="col">Producto</th>
             <th scope="col">Próximo pago</th>
-            <th scope="col" className={styles.amount}>{paymentLabel}</th>
-            <th scope="col" className={styles.amount}>{balanceLabel}</th>
+             <th scope="col" className={styles.amount}>{paymentLabel}</th>
+             <th scope="col" className={styles.amount}>Saldo pendiente</th>
+             <th scope="col" className={styles.amount}>{balanceLabel}</th>
             <th scope="col">Estado</th>
             <th scope="col">Acción</th>
           </tr>
@@ -313,6 +314,9 @@ export function PortfolioTable({
                 ) : '—'}
               </td>
               <td data-label={paymentLabel} className={tableStyles.numeric}>
+                {formatCurrency(credit.installment)}
+              </td>
+              <td data-label="Saldo pendiente" className={tableStyles.numeric}>
                 {formatCurrency(pendingAmount)}
               </td>
               <td data-label={balanceLabel} className={tableStyles.numeric}>

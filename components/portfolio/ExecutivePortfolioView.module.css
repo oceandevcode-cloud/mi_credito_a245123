@@ -379,7 +379,7 @@
 
 .cardBottom {
   display: grid;
-  grid-template-columns: minmax(100px, 0.8fr) minmax(120px, 1fr) auto;
+  grid-template-columns: repeat(3, minmax(100px, 1fr)) auto;
   gap: 16px;
   align-items: end;
   margin-top: 14px;
