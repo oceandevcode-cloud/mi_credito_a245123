@@ -62,13 +62,83 @@ export function ExecutivePortfolioView({
     return credits.filter(credit => {
       const matchesQuery = `${credit.name} ${credit.id}`.toLowerCase().includes(query);
       const hasApplicationPayment = paymentApplication?.items.some(item => item.creditNumber === credit.id) ?? false;
+      const isOverdue = !credit.dueDate || credit.dueDate < today;
+      const isDueToday = credit.dueDate === today;
       const matchesTab =
           tab === 'all' ||
-          (tab === 'due' && credit.balance > 0 && !hasApplicationPayment) ||
+          (tab === 'due' && credit.balance > 0 && !hasApplicationPayment && (isDueToday || isOverdue)) ||
           (tab === 'settled' && (credit.balance <= 0 || hasApplicationPayment));
       return matchesQuery && matchesTab;
     });
-  }, [credits, paymentApplication, searchQuery, tab]);
+  }, [credits, paymentApplication, searchQuery, tab, today]);
+
+  const dueTodayCredits = tab === 'due'
+    ? visibleCredits.filter(credit => credit.dueDate === today)
+    : [];
+  const overdueCredits = tab === 'due'
+    ? visibleCredits.filter(credit => !credit.dueDate || credit.dueDate < today)
+    : [];
+
+  const renderCreditCard = (credit: Credit) => {
+    const status = getCreditStatus(credit, today);
+    const isSettled = credit.balance <= 0;
+    const isOverdue = !credit.dueDate || credit.dueDate < today;
+    const canCollect = !paymentApplication || paymentApplication.status === 'draft';
+    const applicationItem = paymentApplication?.items.find(item => item.creditNumber === credit.id);
+    const pendingAmount = getPendingAmount(credit);
+
+    return (
+      <article className={styles.card} key={credit.id}>
+        <div className={styles.cardTop}>
+          <span className={styles.avatar} aria-hidden="true">{initials(credit.name)}</span>
+          <div className={styles.client}>
+            <strong>{credit.name}</strong>
+            <span>{credit.id} · {credit.product}</span>
+          </div>
+          <span className={isSettled || applicationItem ? styles.settledStatus : status === 'overdue' ? styles.overdueStatus : styles.pendingStatus}>
+            <i aria-hidden="true" />
+            {isSettled || applicationItem ? 'Cobrado' : status === 'overdue' ? 'Vencido' : 'Pendiente'}
+          </span>
+        </div>
+        <div className={styles.cardBottom}>
+          <div>
+            <span>{tab === 'due' ? (isOverdue ? 'Monto para regularizar' : 'Cobranza del día') : 'Pago moda'}</span>
+            <strong>{formatCurrency(tab === 'due' ? pendingAmount : credit.installment)}</strong>
+          </div>
+          <div>
+            <span>Saldo pendiente</span>
+            <strong>{formatCurrency(pendingAmount)}</strong>
+          </div>
+          <div>
+            <span>Cartera actual</span>
+            <strong>{formatCurrency(credit.balance)}</strong>
+          </div>
+          {!isSettled && canCollect && applicationItem && (
+            <ButtonCommon
+              type="button"
+              variant="ghost"
+              icon="edit"
+              className={styles.collectButton}
+              onClick={() => onEditApplicationItem(credit, applicationItem)}
+            >
+              Editar · {formatCurrency(applicationItem.amount)}
+            </ButtonCommon>
+          )}
+          {!isSettled && canCollect && !applicationItem && (
+            <ButtonCommon
+              type="button"
+              variant="ghost"
+              icon="coins"
+              className={styles.collectButton}
+              onClick={() => onCollect(credit)}
+            >
+              Cobrar
+            </ButtonCommon>
+          )}
+        </div>
+      </article>
+    );
+  };
 
   if (reviewOpen && paymentApplication) {
     return (
@@ -90,10 +160,10 @@ export function ExecutivePortfolioView({
     <div className={styles.view}>
       <section className={styles.summary} aria-label="Resumen de cartera">
         <div className={styles.summaryMetric}>
-          <p>Cobranza de hoy</p>
-          <div className={styles.amountRow}>
-            <strong>{formatCurrency(summary.amountDueNow)}</strong>
-            <span>{summary.dueNowCount}</span>
+            <p>Cobranza del día</p>
+            <div className={styles.amountRow}>
+              <strong>{formatCurrency(summary.dueTodayAmount)}</strong>
+              <span>{summary.dueTodayCount}</span>
           </div>
         </div>
         <div className={styles.summaryMetric}>
@@ -176,65 +246,26 @@ export function ExecutivePortfolioView({
         </div>
       )}
       <section className={styles.cards} aria-label="Créditos de clientes">
-        {visibleCredits.map(credit => {
-          const status = getCreditStatus(credit, today);
-          const isSettled = credit.balance <= 0;
-          const canCollect = !paymentApplication || paymentApplication.status === 'draft';
-          const applicationItem = paymentApplication?.items.find(item => item.creditNumber === credit.id);
-          const pendingAmount = getPendingAmount(credit);
-
-          return (
-            <article className={styles.card} key={credit.id}>
-              <div className={styles.cardTop}>
-                <span className={styles.avatar} aria-hidden="true">{initials(credit.name)}</span>
-                <div className={styles.client}>
-                  <strong>{credit.name}</strong>
-                  <span>{credit.id} · {credit.product}</span>
+        {tab === 'due' ? (
+          <>
+            {dueTodayCredits.length > 0 && (
+              <section className={styles.collectionSection}>
+                <div className={styles.collectionDivider}>
+                  <span>Cobranza del día</span>
                 </div>
-                <span className={isSettled || applicationItem ? styles.settledStatus : status === 'overdue' ? styles.overdueStatus : styles.pendingStatus}>
-                  <i aria-hidden="true" />
-                  {isSettled || applicationItem ? 'Cobrado' : status === 'overdue' ? 'Vencido' : 'Pendiente'}
-                </span>
-              </div>
-              <div className={styles.cardBottom}>
-                <div>
-                  <span>Pago moda</span>
-                  <strong>{formatCurrency(credit.installment)}</strong>
+                {dueTodayCredits.map(renderCreditCard)}
+              </section>
+            )}
+            {overdueCredits.length > 0 && (
+              <section className={styles.collectionSection}>
+                <div className={styles.collectionDivider}>
+                  <span>Atrasos</span>
                 </div>
-                <div>
-                  <span>Saldo pendiente</span>
-                  <strong>{formatCurrency(pendingAmount)}</strong>
-                </div>
-                <div>
-                  <span>Cartera actual</span>
-                  <strong>{formatCurrency(credit.balance)}</strong>
-                </div>
-                {!isSettled && canCollect && applicationItem && (
-                  <ButtonCommon
-                    type="button"
-                    variant="ghost"
-                    icon="edit"
-                    className={styles.collectButton}
-                    onClick={() => onEditApplicationItem(credit, applicationItem)}
-                  >
-                    Editar · {formatCurrency(applicationItem.amount)}
-                  </ButtonCommon>
-                )}
-                {!isSettled && canCollect && !applicationItem && (
-                  <ButtonCommon
-                    type="button"
-                    variant="ghost"
-                    icon="coins"
-                    className={styles.collectButton}
-                    onClick={() => onCollect(credit)}
-                  >
-                    Cobrar
-                  </ButtonCommon>
-                )}
-              </div>
-            </article>
-          );
-        })}
+                {overdueCredits.map(renderCreditCard)}
+              </section>
+            )}
+          </>
+        ) : visibleCredits.map(renderCreditCard)}
         {visibleCredits.length === 0 && (
           <div className={styles.empty}>
             No hay créditos que coincidan con la búsqueda.

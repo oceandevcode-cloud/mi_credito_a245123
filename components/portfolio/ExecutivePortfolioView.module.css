@@ -301,6 +301,31 @@
   gap: 10px;
 }
 
+.collectionSection {
+  display: grid;
+  gap: 10px;
+}
+
+.collectionDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 2px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.collectionDivider::before,
+.collectionDivider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+  content: '';
+}
+
 .card {
   padding: 14px;
   border: 1px solid var(--color-line);
