@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { createClient } from '@/lib/supabase/client';
 import { formatCurrency } from '@/utils/common/formatCurrency';
-import { formatLongDate, formatMediumDate } from '@/utils/common/formatDate';
+import { formatMediumDate } from '@/utils/common/formatDate';
 import styles from '@/components/payments/ManagerPaymentApplications.module.css';
 
 interface ApplicationItem {
@@ -150,12 +150,7 @@ export function ManagerPaymentApplications() {
 
   return (
     <section className={styles.section} aria-labelledby="payment-approval-title">
-      <div className={styles.breadcrumb}>Operación <span>/</span> Pagos</div>
       <header className={styles.pageHeader}>
-        <div>
-          <h1 id="payment-approval-title">Control de cobranza</h1>
-          <p>{formatLongDate(today)}</p>
-        </div>
         <div className={styles.pendingSummary}>
           <span>Por autorizar</span>
           <strong>{formatCurrency(pendingTotal)}</strong>
