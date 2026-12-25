@@ -12,6 +12,7 @@ import { classNames } from '@/utils/common/classNames';
 import { formatCurrency } from '@/utils/common/formatCurrency';
 import { formatMediumDate } from '@/utils/common/formatDate';
 import { getPaymentTiming, type PaymentTiming } from '@/utils/payments/movement';
+import { ManagerPaymentApplications } from '@/components/payments/ManagerPaymentApplications';
 import styles from '@/components/payments/PaymentsView.module.css';
 
 const TIMING_TONES: Record<PaymentTiming, BadgeTone> = {
@@ -57,6 +58,8 @@ export function PaymentsView() {
   });
 
   return (
+    <>
+    {isAllScope && <ManagerPaymentApplications />}
     <PanelCommon aria-label="Movimientos de cobranza" className={styles.panel}>
       <h1 className={styles.visuallyHidden}>{isAllScope ? 'Movimientos' : 'Mis cobros'}</h1>
       <PanelHeaderCommon
@@ -177,5 +180,6 @@ export function PaymentsView() {
         })}
       </TableCommon>
     </PanelCommon>
+    </>
   );
 }
