@@ -97,16 +97,19 @@ export function ManagerPaymentApplications() {
 
   async function reviewApplication(applicationId: string, status: 'accepted' | 'rejected') {
     setBusyId(applicationId);
-    const { error } = await createClient()
-      .from('payment_applications')
-      .update({
-        status,
-        reviewed_at: new Date().toISOString(),
-      })
-      .eq('id', applicationId)
-      .eq('status', 'submitted');
+    const client = createClient();
+    const result = status === 'accepted'
+      ? await client.rpc('approve_payment_application', { p_application_id: applicationId })
+      : await client
+        .from('payment_applications')
+        .update({
+          status,
+          reviewed_at: new Date().toISOString(),
+        })
+        .eq('id', applicationId)
+        .eq('status', 'submitted');
 
-    if (!error) {
+    if (!result.error) {
       setApplications(previous => previous.filter(application => application.id !== applicationId));
     }
     setBusyId(null);
