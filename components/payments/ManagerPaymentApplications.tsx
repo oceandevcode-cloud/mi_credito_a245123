@@ -280,7 +280,7 @@ export function ManagerPaymentApplications() {
                       disabled={busyId === selectedApplication.id}
                       onClick={() => void reviewApplication('accepted')}
                     >
-                      ✓&nbsp; Autorizar {selectedApplication.items.length} pagos
+                      ✓&nbsp; Autorizar {selectedApplication.items.length} {selectedApplication.items.length === 1 ? 'pago' : 'pagos'}
                     </ButtonCommon>
                   </div>
                 ) : (

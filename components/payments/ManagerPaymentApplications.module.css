@@ -275,6 +275,12 @@
   border-bottom: 1px solid #e8e8e1;
 }
 
+.paymentList {
+  max-height: min(55vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .itemNumber {
   color: #a0a198;
   font-size: 14px;
@@ -322,6 +328,19 @@
   min-height: 54px;
   border-radius: 11px;
   font-size: 16px;
+}
+
+.actions button:last-child {
+  border-color: #282722;
+  background: #282722;
+  color: #e7bd5d;
+  box-shadow: none;
+}
+
+.actions button:last-child:hover:not(:disabled) {
+  border-color: #161612;
+  background: #161612;
+  color: #f0cc77;
 }
 
 .approved,
