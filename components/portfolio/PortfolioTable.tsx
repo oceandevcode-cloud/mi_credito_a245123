@@ -127,7 +127,7 @@ export function PortfolioTable({
         >
           {STATUS_OPTIONS.map(status => (
             <option key={status} value={status}>
-              {STATUS_LABELS[status]}
+              {STATUS_LABELS[status as CreditStatus]}
             </option>
           ))}
         </PortfolioSelectFilter>
