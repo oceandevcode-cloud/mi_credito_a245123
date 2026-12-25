@@ -215,17 +215,17 @@ export function ManagerPaymentApplications() {
                       <span className={styles.avatar}>{application.employeeName.slice(0, 1).toUpperCase()}</span>
                       <span className={styles.executiveIdentity}>
                         <strong>{application.employeeName}</strong>
-                        <small>
-                          {application.employeeNumber || 'Sin número'} · {application.items.length} {application.items.length === 1 ? 'pago' : 'pagos'}
-                        </small>
                       </span>
+                      <strong className={styles.executiveTotal}>{formatCurrency(total)}</strong>
                       <span className={styles.chevron}>›</span>
                     </span>
                     <span className={styles.executiveBottom}>
+                      <small>
+                        {application.employeeNumber || 'Sin número'} · {application.items.length} {application.items.length === 1 ? 'pago' : 'pagos'}
+                      </small>
                       <time dateTime={application.submittedAt ?? today}>
                         {application.submittedAt ? formatMediumDate(application.submittedAt) : formatMediumDate(today)}
                       </time>
-                      <strong>{formatCurrency(total)}</strong>
                     </span>
                   </button>
                 );

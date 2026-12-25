@@ -214,14 +214,15 @@
   font-size: 15px;
 }
 
-.executiveIdentity small,
+.executiveBottom small,
 .executiveBottom time {
   color: #85877e;
   font-size: 13px;
 }
 
-.executiveBottom strong {
+.executiveTotal {
   font-size: 15px;
+  white-space: nowrap;
 }
 
 .chevron {
@@ -308,6 +309,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: 550;
 }
 
 .creditNumber,
