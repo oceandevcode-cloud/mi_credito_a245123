@@ -88,6 +88,16 @@ export function ExecutivePortfolioView({
     const applicationItem = paymentApplication?.items.find(item => item.creditNumber === credit.id);
     const isCollectible = isOverdue || isDueToday || Boolean(applicationItem);
     const pendingAmount = isCollectible ? getPendingAmount(credit) : 0;
+    const statusClass = status === 'settled'
+      ? styles.settledStatus
+      : status === 'overdue'
+        ? styles.overdueStatus
+        : styles.pendingStatus;
+    const statusLabel = status === 'settled'
+      ? 'Liquidado'
+      : status === 'overdue'
+        ? 'Mora'
+        : 'Sano';
 
     return (
       <article className={styles.card} key={credit.id}>
@@ -97,9 +107,9 @@ export function ExecutivePortfolioView({
             <strong>{credit.name}</strong>
             <span>{credit.id} · {credit.product}</span>
           </div>
-          <span className={isSettled || applicationItem ? styles.settledStatus : status === 'overdue' ? styles.overdueStatus : styles.pendingStatus}>
+          <span className={statusClass}>
             <i aria-hidden="true" />
-            {isSettled || applicationItem ? 'Cobrado' : status === 'overdue' ? 'Vencido' : 'Pendiente'}
+            {statusLabel}
           </span>
         </div>
         <div className={styles.cardBottom}>
