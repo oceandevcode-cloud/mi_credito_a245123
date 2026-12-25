@@ -83,9 +83,11 @@ export function ExecutivePortfolioView({
     const status = getCreditStatus(credit, today);
     const isSettled = credit.balance <= 0;
     const isOverdue = !credit.dueDate || credit.dueDate < today;
+    const isDueToday = credit.dueDate === today;
     const canCollect = !paymentApplication || paymentApplication.status === 'draft';
     const applicationItem = paymentApplication?.items.find(item => item.creditNumber === credit.id);
-    const pendingAmount = getPendingAmount(credit);
+    const isCollectible = isOverdue || isDueToday || Boolean(applicationItem);
+    const pendingAmount = isCollectible ? getPendingAmount(credit) : 0;
 
     return (
       <article className={styles.card} key={credit.id}>
@@ -124,7 +126,7 @@ export function ExecutivePortfolioView({
               Editar · {formatCurrency(applicationItem.amount)}
             </ButtonCommon>
           )}
-          {!isSettled && canCollect && !applicationItem && (
+          {!isSettled && canCollect && !applicationItem && isCollectible && (
             <ButtonCommon
               type="button"
               variant="ghost"
