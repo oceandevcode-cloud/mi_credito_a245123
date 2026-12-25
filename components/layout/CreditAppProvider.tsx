@@ -178,12 +178,18 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .from('payment_applications')
         .select('id,status')
         .eq('employee_id', currentEmployee.id)
-        .in('status', ['submitted', 'rejected'])
+        .in('status', ['submitted', 'accepted', 'rejected'])
         .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
 
       if (cancelled) return;
+      if (application?.status === 'accepted') {
+        setPaymentApplication(null);
+        setPaymentApplicationResolved(true);
+        return;
+      }
+
       if (!application) {
         setPaymentApplication(null);
         setPaymentApplicationResolved(true);
