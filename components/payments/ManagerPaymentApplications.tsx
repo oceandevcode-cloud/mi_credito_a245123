@@ -199,6 +199,7 @@ export function ManagerPaymentApplications() {
           <aside className={styles.executives} aria-label="Ejecutivos">
             <div className={styles.listHeader}>
               <strong>Ejecutivos</strong>
+              <span>{pendingApplications.length}</span>
             </div>
             <div className={styles.executiveList}>
               {visibleApplications.map(application => {
@@ -251,16 +252,17 @@ export function ManagerPaymentApplications() {
               </header>
 
               <div className={styles.itemHeader}>
-                <span>Cliente / Crédito</span>
+                <span>Cliente</span>
+                <span>Crédito</span>
+                <span>Producto</span>
                 <span>Pago</span>
               </div>
               <div className={styles.paymentList}>
                 {selectedApplication.items.map(item => (
                   <div className={styles.paymentItem} key={item.id}>
-                    <span className={styles.clientInfo}>
-                      <strong>{item.clientName}</strong>
-                      <small>{item.creditNumber} · {item.productName}</small>
-                    </span>
+                    <strong className={styles.clientName}>{item.clientName}</strong>
+                    <span className={styles.creditNumber}>{item.creditNumber}</span>
+                    <span className={styles.productName}>{item.productName}</span>
                     <strong className={styles.itemAmount}>{formatCurrency(item.amount)}</strong>
                   </div>
                 ))}
