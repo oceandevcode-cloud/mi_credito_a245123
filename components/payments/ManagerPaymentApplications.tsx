@@ -152,6 +152,14 @@ export function ManagerPaymentApplications() {
 
   return (
     <section className={styles.section} aria-labelledby="payment-approval-title">
+      <header className={styles.pageHeader}>
+        <h1>Cobranza</h1>
+        <div className={styles.pendingSummary}>
+          <span>Total pendiente</span>
+          <strong>{formatCurrency(pendingTotal)}</strong>
+        </div>
+      </header>
+
       <div className={styles.topBar}>
       <div className={styles.tabs} role="tablist" aria-label="Control de cobranza">
         <button
@@ -179,10 +187,6 @@ export function ManagerPaymentApplications() {
           Pagos aplicados
         </button>
       </div>
-      <div className={styles.pendingSummary}>
-        <span>Por autorizar</span>
-        <strong>{formatCurrency(pendingTotal)}</strong>
-      </div>
       </div>
 
       {loading && <p className={styles.empty}>Cargando solicitudes…</p>}
@@ -195,7 +199,6 @@ export function ManagerPaymentApplications() {
           <aside className={styles.executives} aria-label="Ejecutivos">
             <div className={styles.listHeader}>
               <strong>Ejecutivos</strong>
-              <span>{pendingApplications.length} pendientes</span>
             </div>
             <div className={styles.executiveList}>
               {visibleApplications.map(application => {
@@ -235,14 +238,14 @@ export function ManagerPaymentApplications() {
                 <div>
                   <h2>{selectedApplication.employeeName}</h2>
                   <p>
-                    {selectedApplication.items.length} pagos ·{' '}
+                    {selectedApplication.employeeNumber || 'Sin número'} ·{' '}
                     {selectedApplication.submittedAt
                       ? formatMediumDate(selectedApplication.submittedAt)
                       : formatMediumDate(today)}
                   </p>
                 </div>
                 <div className={styles.detailTotal}>
-                  <span>Total de cobranza</span>
+                  <span>Total de solicitud</span>
                   <strong>{formatCurrency(selectedTotal)}</strong>
                 </div>
               </header>
