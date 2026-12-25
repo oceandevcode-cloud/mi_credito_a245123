@@ -1,5 +1,6 @@
 .section {
   display: grid;
+  align-content: start;
   gap: 18px;
   min-height: calc(100vh - 64px);
   padding: 28px 36px 36px;
