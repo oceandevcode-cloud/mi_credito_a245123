@@ -45,6 +45,7 @@ export function getCreditTotal(credit: Pick<Credit, 'installment' | 'term'>): nu
 }
 
 export function getCreditStatus(credit: Credit, today: string): CreditStatus {
+  if (credit.statusCode === 'settled') return 'settled';
   if (credit.pending || !credit.balance) return 'healthy';
   if (!credit.dueDate || credit.dueDate < today) return 'overdue';
   return 'healthy';

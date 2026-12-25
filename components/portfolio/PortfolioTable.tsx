@@ -122,7 +122,7 @@ export function PortfolioTable({
           name="estado"
           label="Estatus"
           value={statusFilter}
-          onChange={value => onStatusChange(STATUS_OPTIONS.find(status => status === value) ?? '')}
+           onChange={value => onStatusChange(STATUS_OPTIONS.find(status => status === value) ?? '')}
           className={managerFilters ? styles.managerFilter : undefined}
         >
           {STATUS_OPTIONS.map(status => (

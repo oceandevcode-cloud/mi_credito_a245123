@@ -1,6 +1,6 @@
-export type CreditStatus = 'healthy' | 'overdue';
+export type CreditStatus = 'healthy' | 'overdue' | 'settled';
 
-export type CreditStatusFilter = CreditStatus | '';
+export type CreditStatusFilter = Exclude<CreditStatus, 'settled'> | '';
 
 export type PaymentMethod = 'Efectivo' | 'Transferencia';
 
@@ -33,6 +33,7 @@ export interface Credit {
   pending?: boolean;
   remainingInstallment?: number;
   paymentNumber?: number;
+  statusCode?: CreditStatus;
 }
 
 export interface CreditProduct {

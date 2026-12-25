@@ -317,6 +317,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         dueDate: row.next_payment_expected_date ?? null,
         paymentNumber: Number(row.payments_completed ?? 0),
         remainingInstallment: Number(row.next_payment_amount ?? row.payment_amount ?? 0),
+        statusCode: row.status_code,
       }));
 
       setRemoteCredits(credits);

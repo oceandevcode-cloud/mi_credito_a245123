@@ -30,11 +30,12 @@ export function PortfolioView() {
     setSearchQuery, setStatusFilter, setAdvisorFilter, setBranchFilter,
   } = usePortfolioFilters();
 
-  const summary = summarizePortfolio(portfolio, today);
+  const activePortfolio = portfolio.filter(credit => credit.statusCode !== 'settled');
+  const summary = summarizePortfolio(activePortfolio, today);
   const isManager = roleId === ROLE_CODES.MANAGER;
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const visibleCredits = portfolio.filter(credit => {
+  const visibleCredits = activePortfolio.filter(credit => {
     const matchesStatus = !statusFilter || getCreditStatus(credit, today) === statusFilter;
     const matchesQuery = `${credit.name} ${credit.id}`.toLowerCase().includes(normalizedQuery);
     const matchesAdvisor = !isManager || !advisorFilter || credit.promoter === advisorFilter;
@@ -42,7 +43,7 @@ export function PortfolioView() {
     return matchesStatus && matchesQuery && matchesAdvisor && matchesBranch;
   });
 
-  const advisors = Array.from(new Set(portfolio.flatMap(credit => credit.promoter ? [credit.promoter] : [])))
+  const advisors = Array.from(new Set(activePortfolio.flatMap(credit => credit.promoter ? [credit.promoter] : [])))
     .sort((first, second) => first.localeCompare(second, 'es-MX'));
   const lastPaymentDates = new Map<string, string>();
   for (const payment of payments) {
@@ -50,7 +51,7 @@ export function PortfolioView() {
     if (!previousDate || payment.date > previousDate) lastPaymentDates.set(payment.creditId, payment.date);
   }
   const partialPayments = new Map<string, number>();
-  for (const credit of portfolio) {
+  for (const credit of activePortfolio) {
     const partialAmount = getPartialPaymentAmount(credit, payments);
     if (partialAmount > 0) partialPayments.set(credit.id, partialAmount);
   }
@@ -67,7 +68,7 @@ export function PortfolioView() {
           <ManagerPortfolioSummary summary={summary} />
           <PortfolioTable
             credits={visibleCredits}
-            totalCount={portfolio.length}
+             totalCount={activePortfolio.length}
             today={today}
             managerFilters={{
               advisors, banks, advisorFilter, branchFilter, setAdvisorFilter, setBranchFilter,
@@ -84,7 +85,7 @@ export function PortfolioView() {
         </>
       ) : (
         <ExecutivePortfolioView
-          credits={portfolio}
+           credits={activePortfolio}
           summary={summary}
           today={today}
           searchQuery={searchQuery}
