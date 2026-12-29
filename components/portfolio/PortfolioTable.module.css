@@ -236,6 +236,14 @@
   justify-content: center;
 }
 
+.managerTable thead th:nth-child(5) {
+  text-align: center;
+}
+
+.managerTable thead th:nth-child(5) .thInner {
+  justify-content: center;
+}
+
 .managerTable thead th:first-child {
   padding-left: 17px;
   border-radius: 11px 0 0 11px;
@@ -485,6 +493,11 @@
 }
 
 .cellDelay {
+  justify-content: center;
+  text-align: center;
+}
+
+.cellPayments {
   justify-content: center;
   text-align: center;
 }
@@ -753,6 +766,12 @@
 
   .managerTable table tbody tr.managerRow td:first-child::before {
     content: none;
+  }
+
+  .managerTable table tbody tr.managerRow td.cellDelay,
+  .managerTable table tbody tr.managerRow td.cellPayments {
+    justify-content: flex-start;
+    text-align: left;
   }
 
   .managerTable table tbody tr.managerRow td[data-label]::before {
