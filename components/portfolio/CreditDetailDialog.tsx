@@ -86,7 +86,7 @@ export function CreditDetailDialog({
               <dt>Fecha fin</dt>
               <dd>{endDate ? <time dateTime={endDate}>{formatLongDate(endDate)}</time> : '—'}</dd>
             </div>
-            <div><dt>N.º de pago</dt><dd>{credit.paymentNumber ?? '—'}</dd></div>
+            <div><dt>Pagos realizados</dt><dd>{credit.paymentNumber ?? 0}</dd></div>
             <div>
               <dt>Fecha pago</dt>
               <dd>{dueDate ? <time dateTime={dueDate}>{formatLongDate(dueDate)}</time> : '—'}</dd>
