@@ -5,7 +5,6 @@ import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import { TextFieldCommon } from '@/components/common/TextFieldCommon';
 import { useCreditApp } from '@/hooks/common/useCreditApp';
-import { formatCurrency } from '@/utils/common/formatCurrency';
 import { getPendingAmount } from '@/utils/credits/credit';
 import styles from '@/components/payments/PaymentDialog.module.css';
 
@@ -159,8 +158,6 @@ export function PaymentDialog() {
           <div className={styles.actions}>
             <ButtonCommon type="submit" variant="primary">
               {paymentEditingItem ? 'Actualizar pago' : 'Agregar a aplicación'}
-              {' · '}
-              {formatCurrency(paymentEditingItem?.amount ?? pendingAmount)}
             </ButtonCommon>
           </div>
         </form>
