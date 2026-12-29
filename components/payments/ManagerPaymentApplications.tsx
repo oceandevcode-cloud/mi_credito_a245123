@@ -21,6 +21,7 @@ interface PaymentApplicationRow {
   employeeName: string;
   employeeNumber: string;
   submittedAt: string | null;
+  reviewedAt: string | null;
   status: 'submitted' | 'accepted' | 'rejected';
   items: ApplicationItem[];
 }
@@ -39,7 +40,7 @@ export function ManagerPaymentApplications() {
     const client = createClient();
     const { data: applicationRows } = await client
       .from('payment_applications')
-      .select('id,employee_id,submitted_at,status')
+      .select('id,employee_id,submitted_at,reviewed_at,status')
       .in('status', ['submitted', 'accepted', 'rejected'])
       .order('submitted_at', { ascending: true });
 
@@ -95,6 +96,7 @@ export function ManagerPaymentApplications() {
       employeeName: employeeNames.get(row.employee_id) ?? 'Ejecutivo',
       employeeNumber: employees?.find(employee => employee.id === row.employee_id)?.employee_number ?? '',
       submittedAt: row.submitted_at,
+      reviewedAt: row.reviewed_at,
       status: row.status as PaymentApplicationRow['status'],
       items: itemsByApplication.get(row.id) ?? [],
     }));
@@ -112,7 +114,15 @@ export function ManagerPaymentApplications() {
     [applications],
   );
   const historyApplications = useMemo(
-    () => applications.filter(application => application.status !== 'submitted'),
+    () => applications
+      .filter(application => application.status !== 'submitted')
+      .sort((first, second) => {
+        const firstReviewedAt = Date.parse(first.reviewedAt ?? first.submittedAt ?? '');
+        const secondReviewedAt = Date.parse(second.reviewedAt ?? second.submittedAt ?? '');
+        const firstTime = Number.isFinite(firstReviewedAt) ? firstReviewedAt : 0;
+        const secondTime = Number.isFinite(secondReviewedAt) ? secondReviewedAt : 0;
+        return secondTime - firstTime;
+      }),
     [applications],
   );
   const visibleApplications = tab === 'pending' ? pendingApplications : historyApplications;
@@ -130,11 +140,12 @@ export function ManagerPaymentApplications() {
     if (!selectedApplication) return;
     setBusyId(selectedApplication.id);
     const client = createClient();
+    const reviewedAt = new Date().toISOString();
     const result = status === 'accepted'
       ? await client.rpc('approve_payment_application', { p_application_id: selectedApplication.id })
       : await client
         .from('payment_applications')
-        .update({ status, reviewed_at: new Date().toISOString() })
+        .update({ status, reviewed_at: reviewedAt })
         .eq('id', selectedApplication.id)
         .eq('status', 'submitted');
 
@@ -142,7 +153,7 @@ export function ManagerPaymentApplications() {
       const remaining = pendingApplications.filter(item => item.id !== selectedApplication.id);
       setApplications(previous => previous.map(application => (
         application.id === selectedApplication.id
-          ? { ...application, status }
+          ? { ...application, status, reviewedAt }
           : application
       )));
       setSelectedId(remaining[0]?.id ?? null);
