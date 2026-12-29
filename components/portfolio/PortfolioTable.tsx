@@ -33,7 +33,6 @@ interface PortfolioTableProps {
   managerFilters: ManagerFilters;
   lastPaymentDates: ReadonlyMap<string, string>;
   partialPayments: ReadonlyMap<string, number>;
-  paymentCounts: ReadonlyMap<string, number>;
   getEndDate: (credit: Credit) => string | null;
   searchQuery: string;
   statusFilter: CreditStatusFilter;
@@ -59,7 +58,6 @@ export function PortfolioTable({
   managerFilters,
   lastPaymentDates,
   partialPayments,
-  paymentCounts,
   getEndDate,
   searchQuery,
   statusFilter,
@@ -184,7 +182,7 @@ export function PortfolioTable({
                 <span className={styles.metricValue}>{formatCurrency(credit.principal)}</span>
               </td>
               <td className={classNames(styles.cell, styles.cellPayments)} data-label="Pagos realizados">
-                <span className={styles.metricValue}>{paymentCounts.get(credit.id) ?? 0}</span>
+                <span className={styles.metricValue}>{credit.paymentNumber ?? 0}</span>
               </td>
               <td className={classNames(styles.cell, styles.cellValidity)} data-label="Inicio - fin">
                 <span className={styles.vigenciaRange}>
