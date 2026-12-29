@@ -176,13 +176,17 @@ export function PortfolioTable({
               </td>
               <td className={classNames(styles.cell, styles.cellValidity)} data-label="Inicio - fin">
                 <span className={styles.vigenciaRange}>
-                  {credit.startDate
-                    ? <time dateTime={credit.startDate}>{formatNumericDate(credit.startDate)}</time>
-                    : <span>—</span>}
-                  <span className={styles.vigenciaArrow} aria-hidden="true">→</span>
-                  {endDate
-                    ? <time dateTime={endDate}>{formatNumericDate(endDate)}</time>
-                    : <span>—</span>}
+                  <span className={styles.vigenciaLine}>
+                    {credit.startDate
+                      ? <time dateTime={credit.startDate}>{formatNumericDate(credit.startDate)}</time>
+                      : <span>—</span>}
+                  </span>
+                  <span className={classNames(styles.vigenciaLine, styles.vigenciaEnd)}>
+                    <span className={styles.vigenciaArrow} aria-hidden="true">→</span>
+                    {endDate
+                      ? <time dateTime={endDate}>{formatNumericDate(endDate)}</time>
+                      : <span>—</span>}
+                  </span>
                 </span>
               </td>
               <td className={classNames(styles.cell, styles.cellDelay)} data-label="Días de atraso">
