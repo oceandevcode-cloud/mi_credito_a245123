@@ -103,6 +103,27 @@ test('regularization amount is the pending installment for Mora and zero for San
   assert.equal(getRegularizationAmount({ balance: 900, installment: 500, dueDate: today } as Credit, today), 0);
   assert.equal(getRegularizationAmount({ balance: 900, installment: 500, dueDate: '2026-12-12' } as Credit, today), 0);
   assert.equal(getRegularizationAmount({ balance: 0, installment: 500, dueDate: '2026-12-10' } as Credit, today), 0);
+  assert.equal(
+    getRegularizationAmount(
+      { balance: 2000, installment: 500, remainingInstallment: 300, regularizationAmount: 1200, dueDate: '2026-12-10' } as Credit,
+      today,
+    ),
+    1200,
+  );
+  assert.equal(
+    getRegularizationAmount(
+      { balance: 2000, installment: 500, remainingInstallment: 300, regularizationAmount: 100, dueDate: '2026-12-10' } as Credit,
+      today,
+    ),
+    300,
+  );
+  assert.equal(
+    getRegularizationAmount(
+      { balance: 2000, installment: 500, regularizationAmount: 1200, dueDate: today } as Credit,
+      today,
+    ),
+    0,
+  );
 });
 
 test('partial payment sums what the client paid toward the pending installment', () => {

@@ -51,9 +51,14 @@ export function getCreditStatus(credit: Credit, today: string): CreditStatus {
   return 'healthy';
 }
 
-/** Amount needed to get out of mora; zero while the credit is healthy. */
+/**
+ * Amount needed to get out of mora; zero while the credit is healthy.
+ * Overdue credits include every unpaid installment due to date when the
+ * portfolio view provides it, never less than the pending installment.
+ */
 export function getRegularizationAmount(credit: Credit, today: string): number {
-  return getCreditStatus(credit, today) === 'overdue' ? getPendingAmount(credit) : 0;
+  if (getCreditStatus(credit, today) !== 'overdue') return 0;
+  return Math.max(credit.regularizationAmount ?? 0, getPendingAmount(credit));
 }
 
 /**
