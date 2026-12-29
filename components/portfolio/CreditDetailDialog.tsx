@@ -40,16 +40,17 @@ export function CreditDetailDialog({
   }, [credit]);
 
   const dueDate = credit && credit.balance > 0 ? credit.dueDate : null;
+  const status = credit ? getCreditStatus(credit, today) : null;
 
   return (
     <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="credit-detail-title" onClose={onClose}>
-      {credit && (
+      {credit && status && (
         <>
           <header className={styles.header}>
             <div>
               <p className={styles.reference}>Crédito {credit.id}</p>
               <h2 id="credit-detail-title">{credit.name}</h2>
-              <CreditStatusBadge status={getCreditStatus(credit, today)} />
+              <CreditStatusBadge status={status} />
             </div>
             <form method="dialog">
               <ButtonCommon
@@ -65,7 +66,10 @@ export function CreditDetailDialog({
           <dl className={styles.details}>
             <div><dt>Cartera actual</dt><dd>{formatCurrency(credit.balance)}</dd></div>
             <div><dt>Pago moda</dt><dd>{formatCurrency(credit.installment)}</dd></div>
-            <div><dt>Saldo pendiente</dt><dd>{formatCurrency(getPendingAmount(credit))}</dd></div>
+            <div>
+              <dt>{status === 'healthy' ? 'Cobranza del día' : 'Saldo pendiente'}</dt>
+              <dd>{formatCurrency(getPendingAmount(credit))}</dd>
+            </div>
             <div><dt>Para regularizar</dt><dd>{formatCurrency(getRegularizationAmount(credit, today))}</dd></div>
             {partialPaymentAmount > 0 && (
               <div><dt>Pago parcial</dt><dd>{formatCurrency(partialPaymentAmount)}</dd></div>
