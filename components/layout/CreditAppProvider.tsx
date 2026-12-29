@@ -544,8 +544,8 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     const currentCredit = sourceCredits.find(credit => credit.id === paymentTarget.id) ?? paymentTarget;
     const pendingAmount = getPendingAmount(currentCredit);
     const amount = Number(input.amount);
-    if (!Number.isFinite(amount) || amount <= 0 || amount > pendingAmount) {
-      showError('Ingresa un importe mayor a cero y hasta el pago moda pendiente.');
+    if (!Number.isFinite(amount) || amount < 1 || amount > currentCredit.balance) {
+      showError('Ingresa un importe mínimo de $1 y no mayor a la cartera pendiente.');
       return false;
     }
 

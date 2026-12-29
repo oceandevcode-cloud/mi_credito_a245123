@@ -142,8 +142,8 @@ export function PaymentDialog() {
               type="number"
               inputMode="decimal"
               step="0.01"
-              min="0.01"
-              max={pendingAmount}
+               min="1"
+               max={paymentTarget.balance}
               defaultValue={paymentEditingItem?.amount ?? pendingAmount}
               className={styles.amountInput}
               required
