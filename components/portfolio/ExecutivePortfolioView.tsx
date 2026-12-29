@@ -120,7 +120,7 @@ export function ExecutivePortfolioView({
           </span>
         </div>
         <div className={styles.cardBottom}>
-          {tab === 'due' && (
+          {(isOverdue || isDueToday) && (
             <div>
               <span>{isOverdue ? 'Regularizar' : 'Cobranza del día'}</span>
               <strong>{formatCurrency(collectionAmount)}</strong>
