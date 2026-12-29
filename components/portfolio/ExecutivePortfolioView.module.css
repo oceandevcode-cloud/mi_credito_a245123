@@ -500,8 +500,23 @@
 
 
   .cardBottom {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .cardBottom div span {
+    font-size: 11px;
+  }
+
+  .cardBottom div strong {
+    font-size: 17px;
+  }
+
+  .cardBottom .collectButton {
+    min-width: 0;
+    width: 100%;
+    padding-right: 8px;
+    padding-left: 8px;
   }
 
   .applicationBar {
