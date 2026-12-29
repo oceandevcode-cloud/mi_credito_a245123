@@ -88,7 +88,7 @@ export function CreditDetailDialog({
             </div>
             <div><dt>N.º de pago</dt><dd>{credit.paymentNumber ?? '—'}</dd></div>
             <div>
-              <dt>Fecha programada</dt>
+              <dt>Fecha pago</dt>
               <dd>{dueDate ? <time dateTime={dueDate}>{formatLongDate(dueDate)}</time> : '—'}</dd>
             </div>
             <div><dt>Días de atraso</dt><dd>{getBusinessDaysOverdue(credit.dueDate, today, holidays)}</dd></div>
