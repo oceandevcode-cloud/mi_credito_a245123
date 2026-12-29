@@ -124,7 +124,7 @@ export function PortfolioTable({
           <tr>
             <th scope="col"><ManagerColumnLabel icon="user">Cliente</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="users">Asignación</ManagerColumnLabel></th>
-            <th scope="col"><ManagerColumnLabel icon="layers">Crédito</ManagerColumnLabel></th>
+            <th scope="col"><ManagerColumnLabel icon="layers">Producto</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="calendar">Inicio - fin</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="clock">Días de atraso</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="coins">Monto a regularizar</ManagerColumnLabel></th>
@@ -170,9 +170,13 @@ export function PortfolioTable({
                 <span className={styles.cellStrong}>{credit.promoter ?? 'Sin asignar'}</span>
                 <span className={styles.cellMuted}>{credit.bank ?? 'Sin sucursal'}</span>
               </td>
-              <td className={classNames(styles.cell, styles.cellProduct)} data-label="Crédito">
+              <td className={classNames(styles.cell, styles.cellProduct)} data-label="Producto">
                 <span className={styles.cellStrong}>{credit.product}</span>
-                {credit.term ? <span className={styles.cellMuted}>{credit.term} plazos</span> : null}
+                {credit.term ? (
+                  <span className={styles.cellMuted}>
+                    Plazo <strong className={styles.termValue}>{credit.term}</strong>
+                  </span>
+                ) : null}
               </td>
               <td className={classNames(styles.cell, styles.cellValidity)} data-label="Inicio - fin">
                 <span className={styles.vigenciaRange}>

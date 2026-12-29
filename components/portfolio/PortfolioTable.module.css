@@ -419,6 +419,12 @@
   text-overflow: ellipsis;
 }
 
+.termValue {
+  color: #241e15;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
 .cell {
   min-width: 0;
 }
