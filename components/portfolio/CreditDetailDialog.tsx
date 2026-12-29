@@ -6,12 +6,13 @@ import { CreditStatusBadge } from '@/components/credits/CreditStatusBadge';
 import type { Credit } from '@/types/credit';
 import { formatCurrency } from '@/utils/common/formatCurrency';
 import { formatLongDate } from '@/utils/common/formatDate';
-import { getCreditStatus, getDaysOverdue, getPendingAmount, getRegularizationAmount } from '@/utils/credits/credit';
+import { getBusinessDaysOverdue, getCreditStatus, getPendingAmount, getRegularizationAmount } from '@/utils/credits/credit';
 import styles from '@/components/portfolio/CreditDetailDialog.module.css';
 
 interface CreditDetailDialogProps {
   credit: Credit | undefined;
   today: string;
+  holidays: string[];
   lastPaymentDate?: string;
   partialPaymentAmount?: number;
   endDate: string | null;
@@ -22,6 +23,7 @@ interface CreditDetailDialogProps {
 export function CreditDetailDialog({
   credit,
   today,
+  holidays,
   lastPaymentDate,
   partialPaymentAmount = 0,
   endDate,
@@ -85,7 +87,7 @@ export function CreditDetailDialog({
               <dt>Fecha programada</dt>
               <dd>{dueDate ? <time dateTime={dueDate}>{formatLongDate(dueDate)}</time> : '—'}</dd>
             </div>
-            <div><dt>Días de atraso</dt><dd>{getDaysOverdue(credit, today) ?? '—'}</dd></div>
+            <div><dt>Días de atraso</dt><dd>{getBusinessDaysOverdue(credit.dueDate, today, holidays)}</dd></div>
             <div>
               <dt>Último pago</dt>
               <dd>{lastPaymentDate ? <time dateTime={lastPaymentDate}>{formatLongDate(lastPaymentDate)}</time> : 'Sin registro'}</dd>

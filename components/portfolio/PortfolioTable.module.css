@@ -48,21 +48,6 @@
   box-shadow: none;
 }
 
-.executivePanel {
-  overflow: hidden;
-}
-
-.executiveToolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(150px, 0.8fr);
-  gap: 10px;
-}
-
-.executiveToolbar > * {
-  width: 100%;
-  min-width: 0;
-}
-
 /* Toolbar */
 
 .managerToolbar {
@@ -230,14 +215,16 @@
   content: '';
 }
 
-.managerTable thead th:nth-child(1) { width: 18%; }
-.managerTable thead th:nth-child(2) { width: 11%; }
-.managerTable thead th:nth-child(3) { width: 9%; }
-.managerTable thead th:nth-child(4) { width: 9.5%; }
-.managerTable thead th:nth-child(5) { width: 12.5%; }
-.managerTable thead th:nth-child(6) { width: 15%; }
-.managerTable thead th:nth-child(7) { width: 12%; }
-.managerTable thead th:nth-child(8) { width: 12.5%; }
+.managerTable thead th:nth-child(1) { width: 16%; }
+.managerTable thead th:nth-child(2) { width: 10%; }
+.managerTable thead th:nth-child(3) { width: 10%; }
+.managerTable thead th:nth-child(4) { width: 11%; }
+.managerTable thead th:nth-child(5) { width: 7%; }
+.managerTable thead th:nth-child(6) { width: 10%; }
+.managerTable thead th:nth-child(7) { width: 8.5%; }
+.managerTable thead th:nth-child(8) { width: 7.5%; }
+.managerTable thead th:nth-child(9) { width: 6.5%; }
+.managerTable thead th:nth-child(10) { width: 13.5%; }
 
 .managerTable thead th:first-child {
   padding-left: 17px;
@@ -251,14 +238,22 @@
 
 .thInner {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: left;
 }
 
 .thInner svg {
   flex: 0 0 auto;
+  margin-top: 1px;
   color: #7b6742;
+}
+
+.thText {
+  min-width: 0;
+  line-height: 1.15;
+  white-space: normal;
 }
 
 .thInnerEnd {
@@ -424,147 +419,67 @@
   text-overflow: ellipsis;
 }
 
-.cellTerm {
-  font-variant-numeric: tabular-nums;
-}
-
-.vigenciaStart,
-.vigenciaEnd {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.vigenciaStart {
-  color: #2c251b;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.4;
-}
-
-.vigenciaEnd {
-  color: #55493a;
-  font-size: 12px;
-  font-weight: 550;
-  line-height: 1.4;
-}
-
-.cellNext {
-  font-variant-numeric: tabular-nums;
-}
-
-.progressGroup {
-  display: block;
+.cell {
   min-width: 0;
 }
 
-.progressText {
-  display: block;
-  color: #2b2419;
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.3;
-}
-
-.progressTrack {
-  display: block;
-  width: 100%;
-  max-width: 92px;
-  height: 6px;
-  margin-top: 5px;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: #eee2cb;
-}
-
-.progressFill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #e0b052 0%, #c8912f 100%);
-}
-
-.regularizeAmount {
-  display: block;
-  margin-top: 1px;
-  overflow: hidden;
-  color: #7a5310;
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.3;
-  text-overflow: ellipsis;
+.vigenciaRow {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
   white-space: nowrap;
 }
 
-.regularizeZero {
-  color: #7c6d57;
+.vigenciaRow small {
+  color: var(--m-muted);
+  font-size: 10px;
   font-weight: 600;
+  line-height: 1.35;
 }
 
-.managerRow[data-overdue='true'] .regularizeAmount {
-  color: #9a2439;
-}
-
-.partialAmount {
-  display: block;
-  margin-top: 1px;
-  overflow: hidden;
-  color: #96631a;
-  font-size: 10.5px;
-  font-weight: 700;
+.vigenciaRow time,
+.vigenciaRow > span {
+  color: #2c251b;
+  font-size: 11.5px;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 
-.statusBlock {
+.metricValue {
+  display: block;
+  overflow: hidden;
+  color: #241e15;
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.statusPill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  max-width: 100%;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.3;
 }
 
-.statusIcon {
+.statusPill i {
   flex: 0 0 auto;
-  color: #b8882f;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
-.statusCopy {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
+.statusHealthy {
+  color: var(--color-leaf);
 }
 
-.statusLabel {
-  color: var(--m-strong);
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.statusDetail {
-  color: #7c6d57;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.managerRow[data-overdue='true'] .statusIcon {
-  color: var(--m-crimson);
-}
-
-.managerRow[data-overdue='true'] .statusLabel {
-  color: #8e2233;
-}
-
-.managerRow[data-overdue='true'] .statusDetail {
-  color: #9c5e68;
+.statusOverdue {
+  color: #b66542;
 }
 
 
@@ -628,10 +543,10 @@
   }
 }
 
-/* Compact the eight-column table before it turns into cards. */
-@media (max-width: 1320px) and (min-width: 1200px) {
+/* Compact the ten-column table before it turns into cards. */
+@media (max-width: 1480px) and (min-width: 1361px) {
   .managerTable thead th {
-    padding: 0 6px;
+    padding: 4px 6px;
     font-size: 11.5px;
   }
 
@@ -687,32 +602,30 @@
     font-size: 12px;
   }
 
-  .managerTable .cellMuted,
-  .managerTable .statusDetail {
+  .managerTable .cellMuted {
     font-size: 11px;
   }
 
-  .managerTable .regularizeAmount {
-    margin-top: 1px;
-    font-size: 10px;
+  .managerTable .vigenciaRow {
+    gap: 3px;
   }
 
-  .managerTable .partialAmount {
-    margin-top: 1px;
-    font-size: 10px;
+  .managerTable .vigenciaRow small {
+    font-size: 9.5px;
   }
 
-  .managerTable .progressTrack {
-    max-width: 96px;
+  .managerTable .vigenciaRow time,
+  .managerTable .vigenciaRow > span {
+    font-size: 11px;
   }
 
-  .managerTable .statusIcon {
-    width: 16px;
-    height: 16px;
+  .managerTable .metricValue {
+    font-size: 12px;
   }
 
-  .managerTable .statusBlock {
-    gap: 6px;
+  .managerTable .statusPill {
+    gap: 4px;
+    font-size: 11.5px;
   }
 
   .managerTable .balanceValue {
@@ -725,8 +638,8 @@
   }
 }
 
-/* Below 1200px the eight columns become a horizontal summary card per credit. */
-@media (max-width: 1199px) {
+/* Below 1361px the ten columns become a summary card per credit. */
+@media (max-width: 1360px) {
   .managerTable table {
     display: block;
     width: 100%;
@@ -827,14 +740,16 @@
     content: attr(data-label);
   }
 
-  .managerTable table tbody tr.managerRow td.cellClient { grid-column: 1 / span 5; grid-row: 1; align-self: center; }
-  .managerTable table tbody tr.managerRow td.cellStatus { grid-column: 6 / span 4; grid-row: 1; align-self: center; }
-  .managerTable table tbody tr.managerRow td.cellBalance { grid-column: 10 / span 3; grid-row: 1; align-self: center; justify-self: end; text-align: right; }
-  .managerTable table tbody tr.managerRow td.cellAssignment { grid-column: 1 / span 3; grid-row: 2; }
-  .managerTable table tbody tr.managerRow td.cellProduct { grid-column: 4 / span 2; grid-row: 2; }
-  .managerTable table tbody tr.managerRow td.cellTerm { grid-column: 6 / span 2; grid-row: 2; }
-  .managerTable table tbody tr.managerRow td.cellNext { grid-column: 8 / span 2; grid-row: 2; }
-  .managerTable table tbody tr.managerRow td.cellProgress { grid-column: 10 / span 3; grid-row: 2; }
+  .managerTable table tbody tr.managerRow td.cellClient { grid-column: 1 / span 6; grid-row: 1; align-self: center; }
+  .managerTable table tbody tr.managerRow td.cellStatus { grid-column: 7 / span 2; grid-row: 1; align-self: center; }
+  .managerTable table tbody tr.managerRow td.cellBalance { grid-column: 9 / span 4; grid-row: 1; align-self: center; justify-self: end; text-align: right; }
+  .managerTable table tbody tr.managerRow td.cellAssignment { grid-column: 1 / span 4; grid-row: 2; }
+  .managerTable table tbody tr.managerRow td.cellProduct { grid-column: 5 / span 3; grid-row: 2; }
+  .managerTable table tbody tr.managerRow td.cellValidity { grid-column: 8 / span 5; grid-row: 2; }
+  .managerTable table tbody tr.managerRow td.cellDelay { grid-column: 1 / span 3; grid-row: 3; }
+  .managerTable table tbody tr.managerRow td.cellRegularize { grid-column: 4 / span 3; grid-row: 3; }
+  .managerTable table tbody tr.managerRow td.cellPayment { grid-column: 7 / span 3; grid-row: 3; }
+  .managerTable table tbody tr.managerRow td.cellPaymentDate { grid-column: 10 / span 3; grid-row: 3; }
 
   .managerTable table tbody tr.managerRow td.cellClient::before,
   .managerTable table tbody tr.managerRow td.cellStatus::before,
@@ -860,51 +775,9 @@
     gap: 8px;
     padding: 0 0 10px;
   }
-
-  .executivePanel {
-    border-radius: 16px;
-  }
-
-  .executiveToolbar {
-    grid-template-columns: minmax(0, 1fr) minmax(130px, 0.72fr);
-    gap: 8px;
-    padding: 0 0 10px;
-  }
-
-  .executivePanel :global(table tbody tr) {
-    gap: 12px 10px;
-    margin: 10px 0;
-    padding: 14px;
-    border-color: #e5d8bf;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px rgb(74 54 18 / 6%);
-  }
-
-  .executivePanel :global(table tbody tr td:first-child) {
-    padding-bottom: 4px;
-    border-bottom: 1px solid #eee4d2;
-  }
-
-  .executivePanel :global(table tbody tr td:nth-child(2)),
-  .executivePanel :global(table tbody tr td:nth-child(6)) {
-    font-weight: 650;
-  }
-
-  .executivePanel :global(table tbody tr td:last-child) {
-    padding-top: 2px;
-  }
-
-  .executivePanel :global(table tbody tr td:last-child > button) {
-    min-height: 42px;
-    border: 1px solid #d4a13c;
-    border-radius: 10px;
-    background: #fff8e8;
-    color: #714d0c;
-    font-weight: 700;
-  }
 }
 
-/* Small screens: client and balance on top, status and progress, then a two-column detail grid. */
+/* Small screens: client and balance on top, status and validity, then a two-column detail grid. */
 @media (max-width: 640px) {
   .managerTable table tbody tr.managerRow {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -921,14 +794,14 @@
   .managerTable table tbody tr.managerRow td.cellClient { grid-column: 1 / span 8; grid-row: 1; align-self: center; }
   .managerTable table tbody tr.managerRow td.cellBalance { grid-column: 9 / span 4; grid-row: 1; align-self: center; justify-self: end; padding: 0; border: 0; text-align: right; }
   .managerTable table tbody tr.managerRow td.cellStatus {
-    grid-column: 1 / span 7;
+    grid-column: 1 / span 4;
     grid-row: 2;
     align-self: stretch;
     padding: 0 0 10px;
     border-bottom: 1px solid var(--m-divider);
   }
-  .managerTable table tbody tr.managerRow td.cellProgress {
-    grid-column: 8 / span 5;
+  .managerTable table tbody tr.managerRow td.cellValidity {
+    grid-column: 5 / span 8;
     grid-row: 2;
     align-self: stretch;
     padding: 0 0 10px;
@@ -936,16 +809,14 @@
   }
   .managerTable table tbody tr.managerRow td.cellAssignment { grid-column: 1 / span 6; grid-row: 3; }
   .managerTable table tbody tr.managerRow td.cellProduct { grid-column: 7 / span 6; grid-row: 3; }
-  .managerTable table tbody tr.managerRow td.cellTerm { grid-column: 1 / span 6; grid-row: 4; }
-  .managerTable table tbody tr.managerRow td.cellNext { grid-column: 7 / span 6; grid-row: 4; }
+  .managerTable table tbody tr.managerRow td.cellDelay { grid-column: 1 / span 6; grid-row: 4; }
+  .managerTable table tbody tr.managerRow td.cellRegularize { grid-column: 7 / span 6; grid-row: 4; }
+  .managerTable table tbody tr.managerRow td.cellPayment { grid-column: 1 / span 6; grid-row: 5; }
+  .managerTable table tbody tr.managerRow td.cellPaymentDate { grid-column: 7 / span 6; grid-row: 5; }
 
   .managerTable table tbody tr.managerRow[data-overdue='true'] td.cellStatus,
-  .managerTable table tbody tr.managerRow[data-overdue='true'] td.cellProgress {
+  .managerTable table tbody tr.managerRow[data-overdue='true'] td.cellValidity {
     border-bottom-color: var(--m-overdue-border);
-  }
-
-  .managerTable table tbody tr.managerRow td.cellProgress::before {
-    display: none;
   }
 
   .managerTable .clientAvatar {
@@ -975,10 +846,6 @@
 
   .managerToolbar > div:last-child {
     grid-column: 1 / -1;
-  }
-
-  .executiveToolbar {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1035,21 +902,8 @@
     font-size: 11px;
   }
 
-  .managerTable .statusLabel {
-    font-size: 12px;
-  }
-
-  .managerTable .statusDetail {
-    font-size: 10.5px;
-  }
-
-  .managerTable .statusIcon {
-    width: 16px;
-    height: 16px;
-  }
-
-  .managerTable .statusBlock {
-    gap: 5px;
+  .managerTable .vigenciaRow small {
+    font-size: 9px;
   }
 
   .managerTable .balanceValue {

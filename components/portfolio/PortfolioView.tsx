@@ -70,6 +70,7 @@ export function PortfolioView() {
             credits={visibleCredits}
              totalCount={activePortfolio.length}
             today={today}
+            holidays={holidays}
             managerFilters={{
               advisors, banks, advisorFilter, branchFilter, setAdvisorFilter, setBranchFilter,
             }}

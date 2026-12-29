@@ -7,6 +7,7 @@ import {
   creditsForScope,
   filterByScope,
   getCreditStatus,
+  getBusinessDaysOverdue,
   getCurpCheckDigit,
   getDaysOverdue,
   getNextPaymentNumber,
@@ -124,6 +125,13 @@ test('regularization amount is the pending installment for Mora and zero for San
     ),
     0,
   );
+});
+
+test('business days overdue skip weekends and holidays', () => {
+  assert.equal(getBusinessDaysOverdue('2026-12-11', '2026-12-14', []), 1);
+  assert.equal(getBusinessDaysOverdue('2026-12-18', '2026-12-28', ['2026-12-25']), 5);
+  assert.equal(getBusinessDaysOverdue('2026-12-14', '2026-12-14', []), 0);
+  assert.equal(getBusinessDaysOverdue(null, '2026-12-14', []), 0);
 });
 
 test('partial payment sums what the client paid toward the pending installment', () => {
