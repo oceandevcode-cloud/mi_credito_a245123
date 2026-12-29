@@ -27,6 +27,7 @@ export interface Credit {
   principal: number;
   installment: number;
   balance: number;
+  regularizationAmount?: number;
   term?: number;
   startDate?: string;
   dueDate: string | null;

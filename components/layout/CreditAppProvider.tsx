@@ -312,6 +312,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         principal: Number(row.principal ?? 0),
         installment: Number(row.payment_amount ?? 0),
         balance: Number(row.balance ?? 0),
+        regularizationAmount: Number(row.regularization_amount ?? 0),
         term: Number(row.term ?? 0),
         startDate: row.disbursed_date ?? undefined,
         dueDate: row.next_payment_expected_date ?? null,

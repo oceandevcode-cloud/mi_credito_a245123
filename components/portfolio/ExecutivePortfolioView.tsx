@@ -88,6 +88,9 @@ export function ExecutivePortfolioView({
     const applicationItem = paymentApplication?.items.find(item => item.creditNumber === credit.id);
     const isCollectible = isOverdue || isDueToday || Boolean(applicationItem);
     const pendingAmount = isCollectible ? getPendingAmount(credit) : 0;
+    const collectionAmount = status === 'overdue'
+      ? Math.max(credit.regularizationAmount ?? pendingAmount, pendingAmount)
+      : pendingAmount;
     const statusClass = status === 'settled'
       ? styles.settledStatus
       : status === 'overdue'
@@ -115,7 +118,7 @@ export function ExecutivePortfolioView({
         <div className={styles.cardBottom}>
           <div>
             <span>{tab === 'due' ? (isOverdue ? 'Monto para regularizar' : 'Cobranza del día') : 'Pago moda'}</span>
-            <strong>{formatCurrency(tab === 'due' ? pendingAmount : credit.installment)}</strong>
+            <strong>{formatCurrency(tab === 'due' ? collectionAmount : credit.installment)}</strong>
           </div>
           <div>
             <span>Saldo pendiente</span>
