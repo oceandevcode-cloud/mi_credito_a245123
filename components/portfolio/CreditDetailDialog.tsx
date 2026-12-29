@@ -79,7 +79,7 @@ export function CreditDetailDialog({
             <div><dt>Producto</dt><dd>{credit.product}</dd></div>
             <div><dt>Plazo</dt><dd>{credit.term ?? '—'}</dd></div>
             <div>
-              <dt>Fecha de inicio</dt>
+              <dt>Fecha inicio</dt>
               <dd>{credit.startDate ? <time dateTime={credit.startDate}>{formatLongDate(credit.startDate)}</time> : '—'}</dd>
             </div>
             <div>
