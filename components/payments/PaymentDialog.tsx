@@ -127,7 +127,6 @@ export function PaymentDialog() {
             <div>
               <h2 id="payment-dialog-title" className={styles.title}>Registrar cobro</h2>
               <p className={styles.subtitle}>{paymentTarget.name}</p>
-              <p className={styles.currency}>Importe recibido · MXN</p>
             </div>
             <button type="button" className={styles.closeButton} aria-label="Cerrar" onClick={closePaymentDialog}>
               <IconCommon name="close" size={25} />
