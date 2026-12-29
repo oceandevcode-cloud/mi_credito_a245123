@@ -114,6 +114,25 @@ export interface PaymentApplication {
   items: PaymentApplicationItem[];
 }
 
+export interface PaymentApplicationReviewItem {
+  id: string;
+  creditNumber: string;
+  clientName: string;
+  productName: string;
+  amount: number;
+  date: string;
+}
+
+export interface PaymentApplicationReview {
+  id: string;
+  employeeName: string;
+  employeeNumber: string;
+  submittedAt: string | null;
+  reviewedAt: string | null;
+  status: Exclude<PaymentApplicationStatus, 'draft'>;
+  items: PaymentApplicationReviewItem[];
+}
+
 export interface DemoCatalog {
   banks: string[];
   holidays: string[];

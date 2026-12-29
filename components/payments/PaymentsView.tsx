@@ -13,6 +13,7 @@ import { formatCurrency } from '@/utils/common/formatCurrency';
 import { formatMediumDate } from '@/utils/common/formatDate';
 import { getPaymentTiming, type PaymentTiming } from '@/utils/payments/movement';
 import { ManagerPaymentApplications } from '@/components/payments/ManagerPaymentApplications';
+import type { PaymentApplicationReview } from '@/types/credit';
 import styles from '@/components/payments/PaymentsView.module.css';
 
 const TIMING_TONES: Record<PaymentTiming, BadgeTone> = {
@@ -27,7 +28,11 @@ function uniqueSorted(values: Array<string | null | undefined>): string[] {
     .sort((first, second) => first.localeCompare(second, 'es-MX'));
 }
 
-export function PaymentsView() {
+interface PaymentsViewProps {
+  initialPaymentApplications?: PaymentApplicationReview[];
+}
+
+export function PaymentsView({ initialPaymentApplications = [] }: PaymentsViewProps) {
   const { role, clients, payments } = useCreditApp();
   const isAllScope = role.scope.type === 'all';
   const [query, setQuery] = useState('');
@@ -35,7 +40,7 @@ export function PaymentsView() {
   const [branch, setBranch] = useState('');
 
   if (isAllScope) {
-    return <ManagerPaymentApplications />;
+    return <ManagerPaymentApplications initialApplications={initialPaymentApplications} />;
   }
 
   const creditById = new Map(clients.map(credit => [credit.id, credit]));

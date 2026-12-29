@@ -1,113 +1,24 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { createClient } from '@/lib/supabase/client';
 import { formatCurrency } from '@/utils/common/formatCurrency';
 import { formatMediumDate } from '@/utils/common/formatDate';
+import type { PaymentApplicationReview } from '@/types/credit';
 import styles from '@/components/payments/ManagerPaymentApplications.module.css';
 
-interface ApplicationItem {
-  id: string;
-  creditNumber: string;
-  clientName: string;
-  productName: string;
-  amount: number;
-  date: string;
-}
-
-interface PaymentApplicationRow {
-  id: string;
-  employeeName: string;
-  employeeNumber: string;
-  submittedAt: string | null;
-  reviewedAt: string | null;
-  status: 'submitted' | 'accepted' | 'rejected';
-  items: ApplicationItem[];
+interface ManagerPaymentApplicationsProps {
+  initialApplications: PaymentApplicationReview[];
 }
 
 type ApplicationTab = 'pending' | 'history';
 
-export function ManagerPaymentApplications() {
-  const [applications, setApplications] = useState<PaymentApplicationRow[]>([]);
-  const [loading, setLoading] = useState(true);
+export function ManagerPaymentApplications({ initialApplications }: ManagerPaymentApplicationsProps) {
+  const [applications, setApplications] = useState<PaymentApplicationReview[]>(initialApplications);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [tab, setTab] = useState<ApplicationTab>('pending');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  async function loadApplications() {
-    setLoading(true);
-    const client = createClient();
-    const { data: applicationRows } = await client
-      .from('payment_applications')
-      .select('id,employee_id,submitted_at,reviewed_at,status')
-      .in('status', ['submitted', 'accepted', 'rejected'])
-      .order('submitted_at', { ascending: true });
-
-    const rows = applicationRows ?? [];
-    if (rows.length === 0) {
-      setApplications([]);
-      setLoading(false);
-      return;
-    }
-
-    const applicationIds = rows.map(row => row.id);
-    const employeeIds = rows.map(row => row.employee_id);
-    const { data: items } = await client
-      .from('payment_application_items')
-      .select('id,application_id,credit_id,amount,payment_date')
-      .in('application_id', applicationIds)
-      .order('created_at');
-    const creditIds = (items ?? []).map(item => item.credit_id);
-    const [{ data: employees }, { data: creditRows }] = await Promise.all([
-      client.from('employees').select('id,name,employee_number').in('id', employeeIds),
-      client.from('credits').select('id,credit_number').in('id', creditIds),
-    ]);
-    const creditNumbers = new Map((creditRows ?? []).map(credit => [credit.id, credit.credit_number]));
-    const numbers = Array.from(creditNumbers.values());
-    const { data: portfolioRows } = numbers.length > 0
-      ? await client
-        .from('cartera_general')
-        .select('credit_number,client_name,product_name')
-        .in('credit_number', numbers)
-      : { data: [] };
-    const portfolioByNumber = new Map((portfolioRows ?? []).map(credit => [credit.credit_number, credit]));
-    const employeeNames = new Map((employees ?? []).map(employee => [employee.id, employee.name]));
-    const itemsByApplication = new Map<string, ApplicationItem[]>();
-
-    for (const item of items ?? []) {
-      const creditNumber = creditNumbers.get(item.credit_id) ?? '';
-      const portfolio = portfolioByNumber.get(creditNumber);
-      const applicationItem: ApplicationItem = {
-        id: item.id,
-        creditNumber,
-        clientName: portfolio?.client_name ?? creditNumber,
-        productName: portfolio?.product_name ?? 'Crédito',
-        amount: Number(item.amount),
-        date: item.payment_date,
-      };
-      const current = itemsByApplication.get(item.application_id) ?? [];
-      current.push(applicationItem);
-      itemsByApplication.set(item.application_id, current);
-    }
-
-    const nextApplications = rows.map(row => ({
-      id: row.id,
-      employeeName: employeeNames.get(row.employee_id) ?? 'Ejecutivo',
-      employeeNumber: employees?.find(employee => employee.id === row.employee_id)?.employee_number ?? '',
-      submittedAt: row.submitted_at,
-      reviewedAt: row.reviewed_at,
-      status: row.status as PaymentApplicationRow['status'],
-      items: itemsByApplication.get(row.id) ?? [],
-    }));
-    setApplications(nextApplications);
-    setSelectedId(current => current ?? nextApplications.find(item => item.status === 'submitted')?.id ?? nextApplications[0]?.id ?? null);
-    setLoading(false);
-  }
-
-  useEffect(() => {
-    void loadApplications();
-  }, []);
 
   const pendingApplications = useMemo(
     () => applications.filter(application => application.status === 'submitted'),
@@ -200,12 +111,11 @@ export function ManagerPaymentApplications() {
       </div>
       </div>
 
-      {loading && <p className={styles.empty}>Cargando solicitudes…</p>}
-      {!loading && visibleApplications.length === 0 && (
+      {visibleApplications.length === 0 && (
         <div className={styles.empty}>No hay solicitudes en esta sección.</div>
       )}
 
-      {!loading && visibleApplications.length > 0 && (
+      {visibleApplications.length > 0 && (
         <div className={styles.workspace}>
           <aside className={styles.executives} aria-label="Ejecutivos">
             <div className={styles.listHeader}>
