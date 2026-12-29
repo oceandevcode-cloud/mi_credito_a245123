@@ -513,6 +513,7 @@
   }
 
   .cardBottom .collectButton {
+    grid-column: 1 / -1;
     min-width: 0;
     width: 100%;
     padding-right: 8px;
