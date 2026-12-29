@@ -127,6 +127,7 @@ export function PortfolioTable({
             <th scope="col"><ManagerColumnLabel icon="user">Cliente</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="users">Asignación</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="layers">Producto</ManagerColumnLabel></th>
+            <th scope="col"><ManagerColumnLabel icon="coins">Capital</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="checkCircle">Pagos realizados</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="calendar">Inicio - fin</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="clock">Días de atraso</ManagerColumnLabel></th>
@@ -178,6 +179,9 @@ export function PortfolioTable({
               <td className={classNames(styles.cell, styles.cellProduct)} data-label="Producto">
                 <span className={styles.cellStrong}>{credit.product}</span>
                 <span className={styles.termLine}>Plazo: {credit.term ?? '—'}</span>
+              </td>
+              <td className={classNames(styles.cell, styles.cellCapital)} data-label="Capital">
+                <span className={styles.metricValue}>{formatCurrency(credit.principal)}</span>
               </td>
               <td className={classNames(styles.cell, styles.cellPayments)} data-label="Pagos realizados">
                 <span className={styles.metricValue}>{paymentCounts.get(credit.id) ?? 0}</span>
