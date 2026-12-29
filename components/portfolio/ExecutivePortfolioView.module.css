@@ -384,7 +384,10 @@
   font-size: 12px;
 }
 
-.pendingStatus,
+.pendingStatus {
+  color: var(--color-leaf);
+}
+
 .overdueStatus {
   color: #b66542;
 }
