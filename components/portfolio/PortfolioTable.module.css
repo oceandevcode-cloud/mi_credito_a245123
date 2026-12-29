@@ -423,27 +423,25 @@
   min-width: 0;
 }
 
-.vigenciaRow {
-  display: flex;
+.vigenciaRange {
+  display: inline-flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 5px;
   white-space: nowrap;
 }
 
-.vigenciaRow small {
-  color: var(--m-muted);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.vigenciaRow time,
-.vigenciaRow > span {
+.vigenciaRange time,
+.vigenciaRange > span {
   color: #2c251b;
   font-size: 11.5px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
+}
+
+.vigenciaRange .vigenciaArrow {
+  color: var(--m-muted);
+  font-weight: 600;
 }
 
 .metricValue {
@@ -606,16 +604,12 @@
     font-size: 11px;
   }
 
-  .managerTable .vigenciaRow {
-    gap: 3px;
+  .managerTable .vigenciaRange {
+    gap: 4px;
   }
 
-  .managerTable .vigenciaRow small {
-    font-size: 9.5px;
-  }
-
-  .managerTable .vigenciaRow time,
-  .managerTable .vigenciaRow > span {
+  .managerTable .vigenciaRange time,
+  .managerTable .vigenciaRange > span {
     font-size: 11px;
   }
 
@@ -902,8 +896,9 @@
     font-size: 11px;
   }
 
-  .managerTable .vigenciaRow small {
-    font-size: 9px;
+  .managerTable .vigenciaRange time,
+  .managerTable .vigenciaRange > span {
+    font-size: 10.5px;
   }
 
   .managerTable .balanceValue {

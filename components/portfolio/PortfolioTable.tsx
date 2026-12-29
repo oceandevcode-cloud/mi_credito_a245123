@@ -125,7 +125,7 @@ export function PortfolioTable({
             <th scope="col"><ManagerColumnLabel icon="user">Cliente</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="users">Asignación</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="layers">Crédito</ManagerColumnLabel></th>
-            <th scope="col"><ManagerColumnLabel icon="calendar">Vigencia</ManagerColumnLabel></th>
+            <th scope="col"><ManagerColumnLabel icon="calendar">Inicio - fin</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="clock">Días de atraso</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="coins">Monto a regularizar</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="wallet">Pago moda</ManagerColumnLabel></th>
@@ -174,15 +174,12 @@ export function PortfolioTable({
                 <span className={styles.cellStrong}>{credit.product}</span>
                 {credit.term ? <span className={styles.cellMuted}>{credit.term} plazos</span> : null}
               </td>
-              <td className={classNames(styles.cell, styles.cellValidity)} data-label="Vigencia">
-                <span className={styles.vigenciaRow}>
-                  <small>Fecha inicio</small>
+              <td className={classNames(styles.cell, styles.cellValidity)} data-label="Inicio - fin">
+                <span className={styles.vigenciaRange}>
                   {credit.startDate
                     ? <time dateTime={credit.startDate}>{formatNumericDate(credit.startDate)}</time>
                     : <span>—</span>}
-                </span>
-                <span className={styles.vigenciaRow}>
-                  <small>Fecha fin</small>
+                  <span className={styles.vigenciaArrow} aria-hidden="true">→</span>
                   {endDate
                     ? <time dateTime={endDate}>{formatNumericDate(endDate)}</time>
                     : <span>—</span>}
