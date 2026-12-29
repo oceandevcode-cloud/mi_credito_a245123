@@ -35,6 +35,7 @@ import {
   removeLocalPaymentApplication,
   saveLocalPaymentApplication,
 } from '@/utils/storage/paymentApplicationDb';
+import { mapPaymentRows } from '@/utils/payments/paymentRows';
 
 interface CreditAppProviderProps {
   children: ReactNode;
@@ -327,19 +328,9 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
         .from('payments')
         .select('id,credit_id,amount,payment_date')
         .order('payment_date', { ascending: false });
+      const creditNumbersById = new Map(data.map(row => [row.credit_id, row.credit_number]));
       const creditsById = new Map(credits.map(credit => [credit.id, credit]));
-      setRemotePayments((paymentRows ?? []).map(row => {
-        const credit = creditsById.get(row.credit_id);
-        return {
-          id: row.id,
-          creditId: row.credit_id,
-          clientName: credit?.name ?? '',
-          date: row.payment_date,
-          amount: Number(row.amount ?? 0),
-          method: 'Efectivo' as const,
-          advisor: credit?.promoter ?? null,
-        };
-      }));
+      setRemotePayments(mapPaymentRows(paymentRows ?? [], creditNumbersById, creditsById));
     }
 
     void loadPortfolio();
