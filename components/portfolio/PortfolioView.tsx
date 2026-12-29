@@ -86,9 +86,10 @@ export function PortfolioView() {
       ) : (
         <ExecutivePortfolioView
            credits={activePortfolio}
-          summary={summary}
-          today={today}
-          searchQuery={searchQuery}
+           summary={summary}
+           today={today}
+           holidays={holidays}
+           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onCollect={openPaymentDialog}
           paymentApplication={paymentApplication}

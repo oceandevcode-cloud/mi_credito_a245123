@@ -89,6 +89,27 @@ export function getDaysOverdue(credit: Credit, today: string): number | null {
   return Math.max(0, (todayTime - dueTime) / 86_400_000);
 }
 
+export function getBusinessDaysOverdue(
+  dueDate: string | null,
+  today: string,
+  holidays: string[],
+): number {
+  if (!dueDate || dueDate >= today) return 0;
+
+  const current = new Date(`${dueDate}T00:00:00Z`);
+  const end = new Date(`${today}T00:00:00Z`);
+  let businessDays = 0;
+
+  current.setUTCDate(current.getUTCDate() + 1);
+  while (current <= end) {
+    const date = current.toISOString().slice(0, 10);
+    if (isBusinessDay(date, holidays)) businessDays += 1;
+    current.setUTCDate(current.getUTCDate() + 1);
+  }
+
+  return businessDays;
+}
+
 export function getNextPaymentNumber(credit: Credit, amount: number): number | undefined {
   if (credit.paymentNumber === undefined || amount !== getPendingAmount(credit) || amount >= credit.balance) {
     return credit.paymentNumber;

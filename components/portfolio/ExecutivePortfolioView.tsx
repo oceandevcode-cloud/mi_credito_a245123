@@ -5,7 +5,8 @@ import type { Credit, PaymentApplication } from '@/types/credit';
 import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { IconCommon } from '@/components/common/IconCommon';
 import { formatCurrency } from '@/utils/common/formatCurrency';
-import { getCreditStatus, getPendingAmount } from '@/utils/credits/credit';
+import { formatShortDate } from '@/utils/common/formatDate';
+import { getBusinessDaysOverdue, getCreditStatus, getPendingAmount } from '@/utils/credits/credit';
 import type { PortfolioSummary } from '@/utils/portfolio/summarizePortfolio';
 import { PaymentApplicationReviewSheet } from '@/components/portfolio/PaymentApplicationReviewSheet';
 import styles from '@/components/portfolio/ExecutivePortfolioView.module.css';
@@ -16,6 +17,7 @@ interface ExecutivePortfolioViewProps {
   credits: Credit[];
   summary: PortfolioSummary;
   today: string;
+  holidays: string[];
   searchQuery: string;
   onSearchChange: (value: string) => void;
   onCollect: (credit: Credit) => void;
@@ -39,6 +41,7 @@ export function ExecutivePortfolioView({
   credits,
   summary,
   today,
+  holidays,
   searchQuery,
   onSearchChange,
   onCollect,
@@ -91,6 +94,7 @@ export function ExecutivePortfolioView({
     const collectionAmount = status === 'overdue'
       ? Math.max(credit.regularizationAmount ?? pendingAmount, pendingAmount)
       : pendingAmount;
+    const businessDaysOverdue = getBusinessDaysOverdue(credit.dueDate, today, holidays);
     const statusClass = status === 'settled'
       ? styles.settledStatus
       : status === 'overdue'
@@ -125,6 +129,14 @@ export function ExecutivePortfolioView({
           <div>
             <span>Pago moda</span>
             <strong>{formatCurrency(credit.installment)}</strong>
+          </div>
+          <div>
+            <span>Fecha de pago</span>
+            <strong>{formatShortDate(credit.dueDate ?? '')}</strong>
+          </div>
+          <div>
+            <span>Días de atraso</span>
+            <strong>{businessDaysOverdue}</strong>
           </div>
           <div>
             <span>Cartera actual</span>
