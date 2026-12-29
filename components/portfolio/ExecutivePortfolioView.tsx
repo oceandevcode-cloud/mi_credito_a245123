@@ -116,13 +116,15 @@ export function ExecutivePortfolioView({
           </span>
         </div>
         <div className={styles.cardBottom}>
+          {tab === 'due' && (
+            <div>
+              <span>{isOverdue ? 'Monto para regularizar' : 'Cobranza del día'}</span>
+              <strong>{formatCurrency(collectionAmount)}</strong>
+            </div>
+          )}
           <div>
-            <span>{tab === 'due' ? (isOverdue ? 'Monto para regularizar' : 'Cobranza del día') : 'Pago moda'}</span>
-            <strong>{formatCurrency(tab === 'due' ? collectionAmount : credit.installment)}</strong>
-          </div>
-          <div>
-            <span>Saldo pendiente</span>
-            <strong>{formatCurrency(pendingAmount)}</strong>
+            <span>Pago moda</span>
+            <strong>{formatCurrency(credit.installment)}</strong>
           </div>
           <div>
             <span>Cartera actual</span>
