@@ -242,6 +242,7 @@ export function PortfolioTable({
         lastPaymentDate={detailId ? lastPaymentDates.get(detailId) : undefined}
         partialPaymentAmount={detailId ? partialPayments.get(detailId) ?? 0 : 0}
         endDate={detailCredit ? getEndDate(detailCredit) : null}
+        showCollect={false}
         onClose={() => setDetailId(null)}
         onCollect={onCollect}
       />

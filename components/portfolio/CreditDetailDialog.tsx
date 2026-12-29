@@ -16,6 +16,7 @@ interface CreditDetailDialogProps {
   lastPaymentDate?: string;
   partialPaymentAmount?: number;
   endDate: string | null;
+  showCollect?: boolean;
   onClose: () => void;
   onCollect: (credit: Credit) => void;
 }
@@ -27,6 +28,7 @@ export function CreditDetailDialog({
   lastPaymentDate,
   partialPaymentAmount = 0,
   endDate,
+  showCollect = true,
   onClose,
   onCollect,
 }: CreditDetailDialogProps) {
@@ -97,7 +99,7 @@ export function CreditDetailDialog({
               <dd>{lastPaymentDate ? <time dateTime={lastPaymentDate}>{formatLongDate(lastPaymentDate)}</time> : 'Sin registro'}</dd>
             </div>
           </dl>
-          {credit.balance > 0 && (
+          {showCollect && credit.balance > 0 && (
             <div className={styles.actions}>
               <ButtonCommon variant="primary" onClick={() => {
                 dialogRef.current?.close();
