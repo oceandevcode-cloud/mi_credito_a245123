@@ -228,6 +228,13 @@
 .managerTable thead th:nth-child(11) { width: 6.5%; }
 .managerTable thead th:nth-child(12) { width: 6.5%; }
 .managerTable thead th:nth-child(13) { width: 10.5%; }
+.managerTable thead th:nth-child(7) {
+  text-align: center;
+}
+
+.managerTable thead th:nth-child(7) .thInner {
+  justify-content: center;
+}
 
 .managerTable thead th:first-child {
   padding-left: 17px;
@@ -475,6 +482,11 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
   text-overflow: ellipsis;
+}
+
+.cellDelay {
+  justify-content: center;
+  text-align: center;
 }
 
 .statusPill {
