@@ -51,9 +51,13 @@ export function PortfolioView() {
     if (!previousDate || payment.date > previousDate) lastPaymentDates.set(payment.creditId, payment.date);
   }
   const partialPayments = new Map<string, number>();
+  const paymentCounts = new Map<string, number>();
   for (const credit of activePortfolio) {
     const partialAmount = getPartialPaymentAmount(credit, payments);
     if (partialAmount > 0) partialPayments.set(credit.id, partialAmount);
+  }
+  for (const payment of payments) {
+    paymentCounts.set(payment.creditId, (paymentCounts.get(payment.creditId) ?? 0) + 1);
   }
 
   function getEndDate(credit: Credit): string | null {
@@ -76,6 +80,7 @@ export function PortfolioView() {
             }}
             lastPaymentDates={lastPaymentDates}
             partialPayments={partialPayments}
+            paymentCounts={paymentCounts}
             getEndDate={getEndDate}
             searchQuery={searchQuery}
             statusFilter={statusFilter}

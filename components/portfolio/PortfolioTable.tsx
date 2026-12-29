@@ -33,6 +33,7 @@ interface PortfolioTableProps {
   managerFilters: ManagerFilters;
   lastPaymentDates: ReadonlyMap<string, string>;
   partialPayments: ReadonlyMap<string, number>;
+  paymentCounts: ReadonlyMap<string, number>;
   getEndDate: (credit: Credit) => string | null;
   searchQuery: string;
   statusFilter: CreditStatusFilter;
@@ -58,6 +59,7 @@ export function PortfolioTable({
   managerFilters,
   lastPaymentDates,
   partialPayments,
+  paymentCounts,
   getEndDate,
   searchQuery,
   statusFilter,
@@ -125,6 +127,8 @@ export function PortfolioTable({
             <th scope="col"><ManagerColumnLabel icon="user">Cliente</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="users">Asignación</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="layers">Producto</ManagerColumnLabel></th>
+            <th scope="col"><ManagerColumnLabel icon="calendar">Plazo</ManagerColumnLabel></th>
+            <th scope="col"><ManagerColumnLabel icon="checkCircle">Pagos realizados</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="calendar">Inicio - fin</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="clock">Días de atraso</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="coins">Monto a regularizar</ManagerColumnLabel></th>
@@ -172,11 +176,12 @@ export function PortfolioTable({
               </td>
               <td className={classNames(styles.cell, styles.cellProduct)} data-label="Producto">
                 <span className={styles.cellStrong}>{credit.product}</span>
-                {credit.term ? (
-                  <span className={styles.cellMuted}>
-                    Plazo <strong className={styles.termValue}>{credit.term}</strong>
-                  </span>
-                ) : null}
+              </td>
+              <td className={classNames(styles.cell, styles.cellTerm)} data-label="Plazo">
+                <span className={styles.metricValue}>{credit.term ?? '—'}</span>
+              </td>
+              <td className={classNames(styles.cell, styles.cellPayments)} data-label="Pagos realizados">
+                <span className={styles.metricValue}>{paymentCounts.get(credit.id) ?? 0}</span>
               </td>
               <td className={classNames(styles.cell, styles.cellValidity)} data-label="Inicio - fin">
                 <span className={styles.vigenciaRange}>
