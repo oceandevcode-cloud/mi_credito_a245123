@@ -195,7 +195,7 @@
 
 .managerTable thead th {
   height: 42px;
-  padding: 0 8px;
+  padding: 0 6px;
   border: 0;
   background: #f0e5d0;
   box-shadow: none;
@@ -215,18 +215,18 @@
   content: '';
 }
 
-.managerTable thead th:nth-child(1) { width: 14.5%; }
-.managerTable thead th:nth-child(2) { width: 8.5%; }
-.managerTable thead th:nth-child(3) { width: 8.5%; }
-.managerTable thead th:nth-child(4) { width: 6%; }
-.managerTable thead th:nth-child(5) { width: 7%; }
-.managerTable thead th:nth-child(6) { width: 7.5%; }
-.managerTable thead th:nth-child(7) { width: 6.5%; }
-.managerTable thead th:nth-child(8) { width: 9%; }
-.managerTable thead th:nth-child(9) { width: 8%; }
+.managerTable thead th:nth-child(1) { width: 12%; }
+.managerTable thead th:nth-child(2) { width: 9%; }
+.managerTable thead th:nth-child(3) { width: 7.5%; }
+.managerTable thead th:nth-child(4) { width: 8.5%; }
+.managerTable thead th:nth-child(5) { width: 7.5%; }
+.managerTable thead th:nth-child(6) { width: 6.5%; }
+.managerTable thead th:nth-child(7) { width: 9%; }
+.managerTable thead th:nth-child(8) { width: 7%; }
+.managerTable thead th:nth-child(9) { width: 8.5%; }
 .managerTable thead th:nth-child(10) { width: 7%; }
-.managerTable thead th:nth-child(11) { width: 6.5%; }
-.managerTable thead th:nth-child(12) { width: 11%; }
+.managerTable thead th:nth-child(11) { width: 7%; }
+.managerTable thead th:nth-child(12) { width: 10.5%; }
 
 .managerTable thead th:first-child {
   padding-left: 17px;
@@ -410,6 +410,16 @@
   text-overflow: ellipsis;
 }
 
+.termLine {
+  display: block;
+  color: #241e15;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
 .cellMuted {
   display: block;
   margin-top: 1px;
@@ -552,7 +562,7 @@
   }
 }
 
-/* Compact the ten-column table before it turns into cards. */
+/* Compact the twelve-column table before it turns into cards. */
 @media (max-width: 1480px) and (min-width: 1361px) {
   .managerTable thead th {
     padding: 4px 6px;
@@ -643,7 +653,7 @@
   }
 }
 
-/* Below 1361px the ten columns become a summary card per credit. */
+/* Below 1361px the twelve columns become a summary card per credit. */
 @media (max-width: 1360px) {
   .managerTable table {
     display: block;
@@ -751,11 +761,11 @@
   .managerTable table tbody tr.managerRow td.cellAssignment { grid-column: 1 / span 4; grid-row: 2; }
   .managerTable table tbody tr.managerRow td.cellProduct { grid-column: 5 / span 4; grid-row: 2; }
   .managerTable table tbody tr.managerRow td.cellValidity { grid-column: 9 / span 4; grid-row: 2; }
-  .managerTable table tbody tr.managerRow td.cellTerm { grid-column: 1 / span 4; grid-row: 3; }
-  .managerTable table tbody tr.managerRow td.cellPayments { grid-column: 5 / span 4; grid-row: 3; }
-  .managerTable table tbody tr.managerRow td.cellDelay { grid-column: 9 / span 4; grid-row: 3; }
-  .managerTable table tbody tr.managerRow td.cellRegularize { grid-column: 1 / span 4; grid-row: 4; }
-  .managerTable table tbody tr.managerRow td.cellPayment { grid-column: 5 / span 4; grid-row: 4; }
+  .managerTable table tbody tr.managerRow td.cellPayments { grid-column: 1 / span 4; grid-row: 3; }
+  .managerTable table tbody tr.managerRow td.cellDelay { grid-column: 5 / span 4; grid-row: 3; }
+  .managerTable table tbody tr.managerRow td.cellRegularize { grid-column: 9 / span 4; grid-row: 3; }
+  .managerTable table tbody tr.managerRow td.cellPayment { grid-column: 1 / span 4; grid-row: 4; }
+  .managerTable table tbody tr.managerRow td.cellCollection { grid-column: 5 / span 4; grid-row: 4; }
   .managerTable table tbody tr.managerRow td.cellPaymentDate { grid-column: 9 / span 4; grid-row: 4; }
 
   .managerTable table tbody tr.managerRow td.cellClient::before,
@@ -816,11 +826,11 @@
   }
   .managerTable table tbody tr.managerRow td.cellAssignment { grid-column: 1 / span 6; grid-row: 3; }
   .managerTable table tbody tr.managerRow td.cellProduct { grid-column: 7 / span 6; grid-row: 3; }
-  .managerTable table tbody tr.managerRow td.cellTerm { grid-column: 1 / span 6; grid-row: 4; }
-  .managerTable table tbody tr.managerRow td.cellPayments { grid-column: 7 / span 6; grid-row: 4; }
-  .managerTable table tbody tr.managerRow td.cellDelay { grid-column: 1 / span 6; grid-row: 5; }
-  .managerTable table tbody tr.managerRow td.cellRegularize { grid-column: 7 / span 6; grid-row: 5; }
-  .managerTable table tbody tr.managerRow td.cellPayment { grid-column: 1 / span 6; grid-row: 6; }
+  .managerTable table tbody tr.managerRow td.cellPayments { grid-column: 1 / span 6; grid-row: 4; }
+  .managerTable table tbody tr.managerRow td.cellDelay { grid-column: 7 / span 6; grid-row: 4; }
+  .managerTable table tbody tr.managerRow td.cellRegularize { grid-column: 1 / span 6; grid-row: 5; }
+  .managerTable table tbody tr.managerRow td.cellPayment { grid-column: 7 / span 6; grid-row: 5; }
+  .managerTable table tbody tr.managerRow td.cellCollection { grid-column: 1 / span 6; grid-row: 6; }
   .managerTable table tbody tr.managerRow td.cellPaymentDate { grid-column: 7 / span 6; grid-row: 6; }
 
   .managerTable table tbody tr.managerRow[data-overdue='true'] td.cellStatus,

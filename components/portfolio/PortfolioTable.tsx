@@ -13,7 +13,7 @@ import { STATUS_LABELS, STATUS_OPTIONS } from '@/constants/credits/creditStatus'
 import { formatCurrency } from '@/utils/common/formatCurrency';
 import { formatNumericDate, formatShortDate } from '@/utils/common/formatDate';
 import { classNames } from '@/utils/common/classNames';
-import { getBusinessDaysOverdue, getCreditStatus, getRegularizationAmount } from '@/utils/credits/credit';
+import { getBusinessDaysOverdue, getCreditStatus, getPendingAmount, getRegularizationAmount } from '@/utils/credits/credit';
 import styles from '@/components/portfolio/PortfolioTable.module.css';
 
 interface ManagerFilters {
@@ -127,12 +127,12 @@ export function PortfolioTable({
             <th scope="col"><ManagerColumnLabel icon="user">Cliente</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="users">Asignación</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="layers">Producto</ManagerColumnLabel></th>
-            <th scope="col"><ManagerColumnLabel icon="calendar">Plazo</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="checkCircle">Pagos realizados</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="calendar">Inicio - fin</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="clock">Días de atraso</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="coins">Monto a regularizar</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="wallet">Pago moda</ManagerColumnLabel></th>
+            <th scope="col"><ManagerColumnLabel icon="coins">Cobranza del día</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="calendar">Fecha de pago</ManagerColumnLabel></th>
             <th scope="col"><ManagerColumnLabel icon="shieldCheck">Estatus</ManagerColumnLabel></th>
             <th scope="col" className={styles.balanceHead}>
@@ -146,6 +146,7 @@ export function PortfolioTable({
           const endDate = getEndDate(credit);
           const businessDaysOverdue = getBusinessDaysOverdue(credit.dueDate, today, holidays);
           const regularizationAmount = getRegularizationAmount(credit, today);
+          const collectionToday = getPendingAmount(credit);
           const isOverdue = status === 'overdue';
 
           return (
@@ -176,9 +177,7 @@ export function PortfolioTable({
               </td>
               <td className={classNames(styles.cell, styles.cellProduct)} data-label="Producto">
                 <span className={styles.cellStrong}>{credit.product}</span>
-              </td>
-              <td className={classNames(styles.cell, styles.cellTerm)} data-label="Plazo">
-                <span className={styles.metricValue}>{credit.term ?? '—'}</span>
+                <span className={styles.termLine}>Plazo: {credit.term ?? '—'}</span>
               </td>
               <td className={classNames(styles.cell, styles.cellPayments)} data-label="Pagos realizados">
                 <span className={styles.metricValue}>{paymentCounts.get(credit.id) ?? 0}</span>
@@ -206,6 +205,9 @@ export function PortfolioTable({
               </td>
               <td className={classNames(styles.cell, styles.cellPayment)} data-label="Pago moda">
                 <span className={styles.metricValue}>{formatCurrency(credit.installment)}</span>
+              </td>
+              <td className={classNames(styles.cell, styles.cellCollection)} data-label="Cobranza del día">
+                <span className={styles.metricValue}>{formatCurrency(collectionToday)}</span>
               </td>
               <td className={classNames(styles.cell, styles.cellPaymentDate)} data-label="Fecha de pago">
                 <span className={styles.metricValue}>
