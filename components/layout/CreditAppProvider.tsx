@@ -36,6 +36,7 @@ import {
   saveLocalPaymentApplication,
 } from '@/utils/storage/paymentApplicationDb';
 import { mapPaymentRows } from '@/utils/payments/paymentRows';
+import { getMexicoToday } from '@/utils/common/today';
 
 interface CreditAppProviderProps {
   children: ReactNode;
@@ -691,7 +692,7 @@ export function CreditAppProvider({ children }: CreditAppProviderProps) {
     roleId,
     role,
     employeeNumber: currentEmployee?.employeeNumber ?? null,
-    today: new Date().toISOString().slice(0, 10),
+    today: getMexicoToday(),
     products: catalog.products,
     banks: catalog.banks,
     holidays: catalog.holidays,
