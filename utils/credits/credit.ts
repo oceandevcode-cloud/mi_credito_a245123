@@ -45,14 +45,20 @@ export function getCreditTotal(credit: Pick<Credit, 'installment' | 'term'>): nu
 }
 
 export function getCreditStatus(credit: Credit, today: string): CreditStatus {
+  if (credit.statusCode === 'settled') return 'settled';
   if (credit.pending || !credit.balance) return 'healthy';
   if (!credit.dueDate || credit.dueDate < today) return 'overdue';
   return 'healthy';
 }
 
-/** Amount needed to get out of mora; zero while the credit is healthy. */
+/**
+ * Amount needed to get out of mora; zero while the credit is healthy.
+ * Overdue credits include every unpaid installment due to date when the
+ * portfolio view provides it, never less than the pending installment.
+ */
 export function getRegularizationAmount(credit: Credit, today: string): number {
-  return getCreditStatus(credit, today) === 'overdue' ? getPendingAmount(credit) : 0;
+  if (getCreditStatus(credit, today) !== 'overdue') return 0;
+  return Math.max(credit.regularizationAmount ?? 0, getPendingAmount(credit));
 }
 
 /**
@@ -86,6 +92,27 @@ export function getDaysOverdue(credit: Credit, today: string): number | null {
   const dueTime = Date.parse(`${credit.dueDate}T00:00:00Z`);
   const todayTime = Date.parse(`${today}T00:00:00Z`);
   return Math.max(0, (todayTime - dueTime) / 86_400_000);
+}
+
+export function getBusinessDaysOverdue(
+  dueDate: string | null,
+  today: string,
+  holidays: string[],
+): number {
+  if (!dueDate || dueDate >= today) return 0;
+
+  const current = new Date(`${dueDate}T00:00:00Z`);
+  const end = new Date(`${today}T00:00:00Z`);
+  let businessDays = 0;
+
+  current.setUTCDate(current.getUTCDate() + 1);
+  while (current <= end) {
+    const date = current.toISOString().slice(0, 10);
+    if (isBusinessDay(date, holidays)) businessDays += 1;
+    current.setUTCDate(current.getUTCDate() + 1);
+  }
+
+  return businessDays;
 }
 
 export function getNextPaymentNumber(credit: Credit, amount: number): number | undefined {

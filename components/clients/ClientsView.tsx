@@ -1,11 +1,9 @@
 'use client';
 
-import { PageHeaderCommon } from '@/components/common/PageHeaderCommon';
 import { ClientsTable, type ClientFilters } from '@/components/clients/ClientsTable';
 import { useClientDirectory } from '@/hooks/clients/useClientDirectory';
 import { useCreditApp } from '@/hooks/common/useCreditApp';
 import { buildDirectorySearch, filterDirectoryClients, getDirectoryFilterOptions } from '@/utils/clients/clientDirectory';
-import styles from '@/components/clients/ClientsView.module.css';
 
 export function ClientsView() {
   const { clients, role } = useCreditApp();
@@ -32,16 +30,6 @@ export function ClientsView() {
 
   return (
     <>
-      {isManager ? (
-        <header className={styles.header}>
-          <h1 className={styles.title}>Clientes</h1>
-        </header>
-      ) : (
-        <PageHeaderCommon
-          title="Clientes"
-          description={`${role.scope.promoterName}, banco ${role.scope.bank}.`}
-        />
-      )}
       <ClientsTable
         clients={visibleClients}
         totalCount={clients.length}

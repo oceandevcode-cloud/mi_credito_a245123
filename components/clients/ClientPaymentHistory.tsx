@@ -40,7 +40,7 @@ export function ClientPaymentHistory({ payments, creditCount }: ClientPaymentHis
           <div className={styles.emptyState}>
             <p className={styles.emptyTitle}>Sin pagos registrados</p>
             <p className={styles.emptyText}>
-              Cuando registres un pago del crédito actual aparecerá aquí con su fecha, importe y método.
+              Cuando registres un pago del crédito actual aparecerá aquí con su fecha e importe.
             </p>
           </div>
         ) : (
@@ -58,7 +58,6 @@ export function ClientPaymentHistory({ payments, creditCount }: ClientPaymentHis
                 <div className={styles.paymentInfo}>
                   <span className={styles.paymentAmount}>{formatCurrency(payment.amount)}</span>
                   <span className={styles.paymentMeta}>
-                    <span>{payment.method}</span>
                     <span>Recibo {payment.id}</span>
                   </span>
                 </div>

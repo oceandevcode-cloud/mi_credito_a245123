@@ -12,6 +12,8 @@ import { classNames } from '@/utils/common/classNames';
 import { formatCurrency } from '@/utils/common/formatCurrency';
 import { formatMediumDate } from '@/utils/common/formatDate';
 import { getPaymentTiming, type PaymentTiming } from '@/utils/payments/movement';
+import { ManagerPaymentApplications } from '@/components/payments/ManagerPaymentApplications';
+import type { PaymentApplicationReview } from '@/types/credit';
 import styles from '@/components/payments/PaymentsView.module.css';
 
 const TIMING_TONES: Record<PaymentTiming, BadgeTone> = {
@@ -26,12 +28,20 @@ function uniqueSorted(values: Array<string | null | undefined>): string[] {
     .sort((first, second) => first.localeCompare(second, 'es-MX'));
 }
 
-export function PaymentsView() {
+interface PaymentsViewProps {
+  initialPaymentApplications?: PaymentApplicationReview[];
+}
+
+export function PaymentsView({ initialPaymentApplications = [] }: PaymentsViewProps) {
   const { role, clients, payments } = useCreditApp();
   const isAllScope = role.scope.type === 'all';
   const [query, setQuery] = useState('');
   const [advisor, setAdvisor] = useState('');
   const [branch, setBranch] = useState('');
+
+  if (isAllScope) {
+    return <ManagerPaymentApplications initialApplications={initialPaymentApplications} />;
+  }
 
   const creditById = new Map(clients.map(credit => [credit.id, credit]));
   const movements = payments.map(payment => {
@@ -57,6 +67,7 @@ export function PaymentsView() {
   });
 
   return (
+    <>
     <PanelCommon aria-label="Movimientos de cobranza" className={styles.panel}>
       <h1 className={styles.visuallyHidden}>{isAllScope ? 'Movimientos' : 'Mis cobros'}</h1>
       <PanelHeaderCommon
@@ -177,5 +188,6 @@ export function PaymentsView() {
         })}
       </TableCommon>
     </PanelCommon>
+    </>
   );
 }

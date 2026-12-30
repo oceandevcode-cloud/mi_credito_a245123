@@ -5,6 +5,7 @@ import type { CreditStatus } from '@/types/credit';
 const STATUS_TONES: Record<CreditStatus, BadgeTone> = {
   healthy: 'success',
   overdue: 'danger',
+  settled: 'info',
 };
 
 interface CreditStatusBadgeProps {

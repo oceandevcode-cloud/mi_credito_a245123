@@ -123,7 +123,7 @@ export function ClientsTable({
           <tr>
             <th scope="col">Cliente</th>
             <th scope="col">Teléfono</th>
-            <th scope="col">{managerView ? 'Sucursal' : 'Banco'}</th>
+            <th scope="col">Sucursal</th>
             <th scope="col">Ejecutivo</th>
             <th scope="col">Producto</th>
             {managerView && <th scope="col">Plazo</th>}
@@ -147,7 +147,7 @@ export function ClientsTable({
               </Link>
             </td>
             <td data-label="Teléfono">{client.phone ?? 'Sin registro'}</td>
-            <td data-label={managerView ? 'Sucursal' : 'Banco'}>{client.bank ?? 'Sin banco'}</td>
+            <td data-label="Sucursal">{client.bank ?? 'Sin sucursal'}</td>
             <td data-label="Ejecutivo">{client.promoter ?? 'Sin ejecutivo'}</td>
             <td data-label="Producto">{client.product}</td>
             {managerView && (

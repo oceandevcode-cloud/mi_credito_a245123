@@ -109,7 +109,7 @@ export function CurrentCreditPanel({
         <div className={styles.balanceBlock}>
           <p className={styles.balanceLabel}>
             <span className={styles.balanceDot} aria-hidden="true" />
-            Saldo actual
+             Cartera actual
           </p>
           <p className={styles.balanceAmount}>{formatCurrency(credit.balance)}</p>
           <p className={styles.balanceFoot}>
@@ -144,7 +144,7 @@ export function CurrentCreditPanel({
           <dl className={styles.metrics}>
             <div className={styles.metric}>
               <dt>Pago moda</dt>
-              <dd className={styles.metricValue}>{formatCurrency(pendingAmount)}</dd>
+              <dd className={styles.metricValue}>{formatCurrency(credit.installment)}</dd>
               <dd className={styles.metricNote}>
                 {credit.balance <= 0
                   ? 'Sin adeudo'
@@ -152,6 +152,10 @@ export function CurrentCreditPanel({
                     ? `Pago ${installmentNumber} de ${progress.total}`
                     : 'Por cubrir'}
               </dd>
+            </div>
+            <div className={styles.metric}>
+              <dt>Saldo pendiente</dt>
+              <dd className={styles.metricValue}>{formatCurrency(pendingAmount)}</dd>
             </div>
 
             <div className={styles.metric}>

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { DEMO_CATALOG } from '@/data/demoData';
 import { ProductsView } from '@/components/products/ProductsView';
 
 export const metadata: Metadata = {
@@ -7,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  return <ProductsView products={DEMO_CATALOG.products} holidays={DEMO_CATALOG.holidays} />;
+  return <ProductsView />;
 }

@@ -13,7 +13,7 @@
   gap: 16px;
   padding: 14px 20px 12px;
   border-bottom: 1px solid var(--color-line);
-  background: linear-gradient(105deg, var(--color-forest) 0 48%, var(--color-forest-soft) 100%);
+  background: #171918;
   color: #ffffff;
 }
 

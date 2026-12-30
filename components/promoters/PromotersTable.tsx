@@ -7,7 +7,6 @@ import { TableCommon } from '@/components/common/TableCommon';
 import { PortfolioSelectFilter } from '@/components/portfolio/PortfolioSelectFilter';
 import type { Promoter } from '@/types/credit';
 import { getInitials } from '@/utils/common/getInitials';
-import { formatShortDate } from '@/utils/common/formatDate';
 import styles from '@/components/promoters/PromotersTable.module.css';
 
 interface PromotersTableProps {
@@ -104,12 +103,10 @@ export function PromotersTable({
             <td>
               <div className={styles.person}>
                 <span className={styles.initials} aria-hidden="true">{getInitials(promoter.name)}</span>
-                <span className={styles.personInfo}>
-                  <span className={styles.name}>{promoter.name}</span>
-                  <small className={styles.meta}>
-                    {promoter.id} · Nac. {formatShortDate(promoter.birthDate)}
-                  </small>
-                </span>
+                  <span className={styles.personInfo}>
+                    <span className={styles.name}>{promoter.name}</span>
+                    <small className={styles.meta}>{promoter.employeeNumber}</small>
+                  </span>
               </div>
             </td>
             <td data-label="CURP" className={styles.curp}>{promoter.curp}</td>

@@ -9,6 +9,7 @@ export interface PortfolioSummary {
   /** Pending installments that are due today or already overdue. */
   amountDueNow: number;
   dueNowCount: number;
+  dueTodayCount: number;
   overdueAmount: number;
   dueTodayAmount: number;
   scheduledAmount: number;
@@ -29,6 +30,7 @@ export function summarizePortfolio(credits: Credit[], today: string): PortfolioS
     overdueBalance: 0,
     amountDueNow: 0,
     dueNowCount: 0,
+    dueTodayCount: 0,
     overdueAmount: 0,
     dueTodayAmount: 0,
     scheduledAmount: 0,
@@ -58,6 +60,7 @@ export function summarizePortfolio(credits: Credit[], today: string): PortfolioS
     } else if (credit.dueDate === today) {
       summary.dueTodayAmount += pendingAmount;
       summary.dueNowCount += 1;
+      summary.dueTodayCount += 1;
     } else {
       summary.scheduledAmount += pendingAmount;
     }

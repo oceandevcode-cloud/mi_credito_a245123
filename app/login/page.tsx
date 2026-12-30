@@ -19,7 +19,7 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
 
-    const { error: signInError } = await signInWithEmployeeNumber(employeeNumber, password);
+    const { error: signInError } = await signInWithEmployeeNumber(employeeNumber.trim(), password.trim());
     if (signInError) {
       setError('Número de colaborador o contraseña incorrectos.');
       setLoading(false);
@@ -37,7 +37,7 @@ export default function LoginPage() {
           <Image src="/brand/logo-mi-credito-mark.png" alt="" width={62} height={62} priority />
         </div>
         <h1>Bienvenido</h1>
-        <p className={styles.subtitle}>Inicia sesión para continuar.</p>
+        <p className={styles.subtitle}>Iniciar Sesión</p>
 
         <label className={styles.fieldLabel} htmlFor="employee-number">
           Número de colaborador

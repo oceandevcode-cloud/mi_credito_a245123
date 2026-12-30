@@ -26,7 +26,7 @@ const SECTION_CONFIG: Record<SectionKey, SectionConfig> = {
   payments: {
     path: '/payments',
     icon: 'payments',
-    label: role => (role.scope.type === 'all' ? 'Movimientos' : 'Mis cobros'),
+    label: role => (role.scope.type === 'all' ? 'Aprobación de pagos' : 'Mis cobros'),
   },
   promoters: {
     path: '/promoters',
@@ -41,7 +41,7 @@ const SECTION_CONFIG: Record<SectionKey, SectionConfig> = {
   banks: {
     path: '/banks',
     icon: 'banks',
-    label: () => 'Bancos',
+    label: () => 'Sucursales',
   },
 };
 

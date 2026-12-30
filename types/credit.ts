@@ -1,6 +1,6 @@
-export type CreditStatus = 'healthy' | 'overdue';
+export type CreditStatus = 'healthy' | 'overdue' | 'settled';
 
-export type CreditStatusFilter = CreditStatus | '';
+export type CreditStatusFilter = Exclude<CreditStatus, 'settled'> | '';
 
 export type PaymentMethod = 'Efectivo' | 'Transferencia';
 
@@ -27,12 +27,14 @@ export interface Credit {
   principal: number;
   installment: number;
   balance: number;
+  regularizationAmount?: number;
   term?: number;
   startDate?: string;
   dueDate: string | null;
   pending?: boolean;
   remainingInstallment?: number;
   paymentNumber?: number;
+  statusCode?: CreditStatus;
 }
 
 export interface CreditProduct {
@@ -93,6 +95,42 @@ export interface PaymentInput {
   date: string;
   amount: number;
   method: PaymentMethod;
+}
+
+export type PaymentApplicationStatus = 'draft' | 'submitted' | 'accepted' | 'rejected';
+
+export interface PaymentApplicationItem {
+  id: string;
+  applicationId: string;
+  creditId: string;
+  creditNumber: string;
+  amount: number;
+  date: string;
+}
+
+export interface PaymentApplication {
+  id: string;
+  status: PaymentApplicationStatus;
+  items: PaymentApplicationItem[];
+}
+
+export interface PaymentApplicationReviewItem {
+  id: string;
+  creditNumber: string;
+  clientName: string;
+  productName: string;
+  amount: number;
+  date: string;
+}
+
+export interface PaymentApplicationReview {
+  id: string;
+  employeeName: string;
+  employeeNumber: string;
+  submittedAt: string | null;
+  reviewedAt: string | null;
+  status: Exclude<PaymentApplicationStatus, 'draft'>;
+  items: PaymentApplicationReviewItem[];
 }
 
 export interface DemoCatalog {

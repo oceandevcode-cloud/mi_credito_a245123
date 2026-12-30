@@ -1,31 +1,35 @@
 'use client';
 
 import { ButtonLinkCommon } from '@/components/common/ButtonLinkCommon';
-import { PageHeaderCommon } from '@/components/common/PageHeaderCommon';
-import { PanelCommon, PanelHeaderCommon } from '@/components/common/PanelCommon';
+import { PanelCommon } from '@/components/common/PanelCommon';
 import { TableCommon } from '@/components/common/TableCommon';
 import tableStyles from '@/components/common/TableCommon.module.css';
 import { useCreditApp } from '@/hooks/common/useCreditApp';
+import styles from '@/components/banks/BanksView.module.css';
 
 export function BanksView() {
   const { banks, clients, requests } = useCreditApp();
 
   return (
-    <>
-      <PageHeaderCommon
-        title="Bancos"
-        description="Clientes y solicitudes de crédito por banco."
-      />
-      <PanelCommon aria-label="Bancos">
-        <PanelHeaderCommon
-          title="Cobertura por banco"
-          description="Consulta cuántos clientes y solicitudes tiene cada banco."
-        />
+    <PanelCommon aria-label="Sucursales" className={styles.dashboardPanel}>
+      <div className={styles.directoryIntro}>
+        <div>
+          <p className={styles.directoryKicker}>Directorio</p>
+          <h1 className={styles.directoryTitle}>Sucursales</h1>
+          <p className={styles.directoryDescription}>
+            Consulta la cartera y las solicitudes pendientes por sucursal.
+          </p>
+        </div>
+        <div className={styles.directoryCount} aria-label={`${banks.length} sucursales visibles`}>
+          <strong>{banks.length}</strong>
+          <span>visibles</span>
+        </div>
+      </div>
         <TableCommon
-          label="Bancos"
+          label="Sucursales"
           header={
             <tr>
-              <th scope="col">Banco</th>
+              <th scope="col">Sucursal</th>
               <th scope="col">Clientes registrados</th>
               <th scope="col">Solicitudes pendientes</th>
               <th scope="col">Acción</th>
@@ -63,7 +67,6 @@ export function BanksView() {
             );
           })}
         </TableCommon>
-      </PanelCommon>
-    </>
+    </PanelCommon>
   );
 }

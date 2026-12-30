@@ -42,7 +42,7 @@ export function Sidebar({ navigationItems, isMenuOpen, onToggleMenu, onCloseMenu
   return (
     <aside className={styles.sidebar}>
       <div className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Mi Crédito, ir a Cartera general" onClick={onCloseMenu}>
+          <Link href="/" className={styles.brand} aria-label="Mi Crédito, ir a Cartera general" onClick={onCloseMenu}>
           <Image
             src="/brand/logo-mi-credito.png"
             alt="Mi Crédito, crecemos juntos"
@@ -62,7 +62,18 @@ export function Sidebar({ navigationItems, isMenuOpen, onToggleMenu, onCloseMenu
             />
             <span className={styles.brandCompactName}>Mi Crédito</span>
           </span>
-        </Link>
+          </Link>
+          <button type="button" className={styles.mobileBrand} aria-label="Abrir menú" onClick={onToggleMenu}>
+            <Image
+              src="/brand/logo-mi-credito-mark.png"
+              alt=""
+              width={160}
+              height={158}
+              priority
+              className={styles.brandMark}
+            />
+            <span className={styles.mobileBrandName}>Mi Crédito</span>
+          </button>
         <button
           ref={menuButtonRef}
           type="button"
@@ -74,6 +85,9 @@ export function Sidebar({ navigationItems, isMenuOpen, onToggleMenu, onCloseMenu
         >
           <IconCommon name={isMenuOpen ? 'close' : 'menu'} size={20} />
         </button>
+        <div className={styles.mobileProfile}>
+          <SidebarProfile compact onCompactClick={onToggleMenu} />
+        </div>
       </div>
 
       <nav
@@ -97,7 +111,9 @@ export function Sidebar({ navigationItems, isMenuOpen, onToggleMenu, onCloseMenu
             </li>
           ))}
         </ul>
-        <SidebarProfile />
+        <div className={styles.profileWrapper}>
+          <SidebarProfile />
+        </div>
       </nav>
     </aside>
   );

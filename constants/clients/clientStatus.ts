@@ -3,8 +3,8 @@ import type { Credit } from '@/types/credit';
 export type ClientStatus = 'active' | 'pending' | 'settled';
 
 export const CLIENT_STATUS_LABELS: Record<ClientStatus, string> = {
-  active: 'Activo',
-  pending: 'Pendiente',
+  active: 'Sano',
+  pending: 'Mora',
   settled: 'Liquidado',
 };
 
