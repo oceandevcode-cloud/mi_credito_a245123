@@ -5,6 +5,7 @@ import { ButtonCommon } from '@/components/common/ButtonCommon';
 import { createClient } from '@/lib/supabase/client';
 import { formatCurrency } from '@/utils/common/formatCurrency';
 import { formatMediumDate } from '@/utils/common/formatDate';
+import { getMexicoToday } from '@/utils/common/today';
 import type { PaymentApplicationReview } from '@/types/credit';
 import styles from '@/components/payments/ManagerPaymentApplications.module.css';
 
@@ -44,7 +45,7 @@ export function ManagerPaymentApplications({ initialApplications }: ManagerPayme
     (total, application) => total + application.items.reduce((sum, item) => sum + item.amount, 0),
     0,
   );
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getMexicoToday();
   const selectedTotal = selectedApplication?.items.reduce((sum, item) => sum + item.amount, 0) ?? 0;
 
   async function reviewApplication(status: 'accepted' | 'rejected') {
